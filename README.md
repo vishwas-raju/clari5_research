@@ -22,4 +22,4 @@ vault/                 Generated Obsidian notes (git-ignored)
 1. Read `docs/specs/Clari5_Setup_Guide.html` (Python 3.12, uv, Claude Code, keys).
 2. See `Clari5_Intelligence/README.md` for how a weekly run works, the CLI and the tests.
 
-Secrets (`.env`), databases, `data/` and `vault/` are never committed.
+Copy `.env.example` to `data/.env` and fill in your keys. Secrets (`.env`), databases, `data/` and `vault/` are never committed.
