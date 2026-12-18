@@ -1,6 +1,6 @@
 # Source register: Watchlist and Sources (product spec §5, architecture spec §6).
 # 115 names. Tier 1 is searched every run; Tier 2 rotates (about a quarter each run, each at least once in 4 runs).
-# Homepages come from sourcesinfo.xlsx (verified URLs). Feeds and listing pages are filled in during the spike.
+# Homepages come from docs/reference/sourcesinfo.xlsx (verified URLs). Feeds and listing pages are filled in during the spike.
 # Add a name here once; no code change is needed. Each id and name must be unique.
 entries:
 - id: rbi

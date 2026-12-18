@@ -5,7 +5,7 @@ regulators, banks, competitors, analysts and journals. Every sentence in the Rep
 Finding, every Finding has a quote that matches a saved copy of its page, and every number comes
 from a quote.
 
-Specs (one folder up): `Clari5_Weekly_Intelligence_Product_Spec.html` (product v1.4),
+Specs (`..\docs\specs\`): `Clari5_Weekly_Intelligence_Product_Spec.html` (product v1.4),
 `Clari5_Agent_Architecture_Spec.html` (architecture v0.5), `Clari5_Setup_Guide.html` (v1.3).
 OpenSpec change: `..\openspec\changes\build-clari5-intelligence-v1\`.
 
@@ -56,7 +56,7 @@ C:\Projects\Clari5\
 
 ## Setup
 
-Follow `..\Clari5_Setup_Guide.html` for Python 3.12, uv, Claude Code, Obsidian and the keys. Then:
+Follow `..\docs\specs\Clari5_Setup_Guide.html` for Python 3.12, uv, Claude Code, Obsidian and the keys. Then:
 
 ```powershell
 cd C:\Projects\Clari5\Clari5_Intelligence

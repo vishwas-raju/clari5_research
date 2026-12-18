@@ -1,6 +1,6 @@
 # Clari5_Intelligence
 
-Clari5 Weekly Intelligence v1. Specs: `..\Clari5_Weekly_Intelligence_Product_Spec.html` (product v1.4), `..\Clari5_Agent_Architecture_Spec.html` (architecture v0.6), `..\Clari5_Setup_Guide.html` (v1.4). OpenSpec change: `..\openspec\changes\build-clari5-intelligence-v1\`.
+Clari5 Weekly Intelligence v1. Specs: `..\docs\specs\Clari5_Weekly_Intelligence_Product_Spec.html` (product v1.4), `..\docs\specs\Clari5_Agent_Architecture_Spec.html` (architecture v0.6), `..\docs\specs\Clari5_Setup_Guide.html` (v1.4). OpenSpec change: `..\openspec\changes\build-clari5-intelligence-v1\`.
 
 ## Roles in a weekly run
 - Python run controller does the research. Research extraction runs on OpenRouter models (`OPENROUTER_MODELS`) with Claude Haiku as fallback (no tools, no keys). Code gates decide what is allowed.
