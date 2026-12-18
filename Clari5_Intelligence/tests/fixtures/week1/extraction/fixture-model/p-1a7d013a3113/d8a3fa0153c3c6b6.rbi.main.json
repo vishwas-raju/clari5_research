@@ -1,0 +1,7 @@
+{
+ "answer": "{\"findings\": [{\"claim\": \"RBI issued final Master Directions on mule accounts with penalties per lapse\", \"quotes\": [\"The Reserve Bank of India on 15/12/2026 issued final Master Directions on mule accounts to all banks.\", \"Banks that fail to report mule accounts face a penalty of up to ₹2.5 crore for each lapse.\"], \"event_date_text\": \"15/12/2026\", \"published_date_text\": null, \"number_texts\": [\"₹2.5 crore\"], \"status\": \"final\", \"category\": \"regulatory\", \"relevance\": 5, \"relevance_reason\": \"direct_regulation\", \"asks_reader_to_act\": false}, {\"claim\": \"Banks must comply with the RBI mule account directions by 31 March 2027\", \"quotes\": [\"Banks must comply with the directions by 31/03/2027.\"], \"event_date_text\": \"31/03/2027\", \"published_date_text\": null, \"number_texts\": [], \"status\": \"final\", \"category\": \"regulatory\", \"relevance\": 5, \"relevance_reason\": \"direct_regulation\", \"asks_reader_to_act\": false}]}",
+ "tokens_in": 1800,
+ "tokens_out": 400,
+ "refused": false,
+ "error": ""
+}

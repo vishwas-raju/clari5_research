@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(../data/.env)",
+      "Read(**/.env)",
+      "Edit(clari5/gates/**)",
+      "Edit(clari5/rules/**)",
+      "Edit(tests/gates/**)",
+      "Edit(config/rules.yaml)"
+    ],
+    "allow": [
+      "mcp__clari5-evidence__*"
+    ],
+    "additionalDirectories": [
+      "../vault/Research"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "clari5-evidence"
+  ],
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "WebFetch|WebSearch|Edit|Write|MultiEdit|NotebookEdit|Read|Grep|Glob|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-sync python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

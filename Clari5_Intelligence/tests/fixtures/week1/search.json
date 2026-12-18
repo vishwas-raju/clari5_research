@@ -1,0 +1,38 @@
+{
+ "Monetary Authority of Singapore scams": [
+  {
+   "url": "https://www.mas.gov.sg/news/scam-losses-consultation",
+   "title": "MAS consults"
+  }
+ ],
+ "State Bank of India fraud": [
+  {
+   "url": "https://sbi.bank.in/news/upi-fraud-shield",
+   "title": "SBI fraud shield"
+  }
+ ],
+ "HDFC Bank penalty": [
+  {
+   "url": "https://www.hdfcbank.com/blog/penalties-look-back",
+   "title": "Penalties look back"
+  }
+ ],
+ "Emirates NBD fraud": [
+  {
+   "url": "https://www.emiratesnbd.com/en/news/biometric-card-controls",
+   "title": "ENBD biometric"
+  }
+ ],
+ "Featurespace ARIC": [
+  {
+   "url": "https://www.featurespace.com/news/aric-5",
+   "title": "ARIC 5"
+  }
+ ],
+ "Gartner fraud detection market guide": [
+  {
+   "url": "https://www.gartner.com/en/documents/fraud-detection-market-guide",
+   "title": "Market Guide"
+  }
+ ]
+}

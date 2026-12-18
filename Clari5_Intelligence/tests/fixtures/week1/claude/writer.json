@@ -1,0 +1,185 @@
+[
+ {
+  "tool": "write_draft_card",
+  "args": {
+   "category": "regulatory",
+   "title": "RBI issues final rules on mule accounts",
+   "what_happened": [
+    "RBI issued final Master Directions on mule accounts, with penalties of up to {{value:F2:0}} for each lapse [F2].",
+    "Banks must comply by 31 March 2027 [F3]."
+   ],
+   "finding_ids": [
+    "F2",
+    "F3"
+   ],
+   "tag": "Pitch-Ready",
+   "confidence": "High",
+   "status_label": "Final",
+   "tile_type": "Deadline",
+   "regions": [
+    "India"
+   ],
+   "module": "Payments Fraud Reporting",
+   "why_it_matters": [
+    "Mule account detection is a core use of Clari5 fraud monitoring for Indian banks [F2]."
+   ],
+   "compliance": {
+    "change": "Banks must report mule accounts or face penalties [F2].",
+    "by_when": "31 March 2027",
+    "status": "final",
+    "module": "Payments Fraud Reporting"
+   },
+   "actions": [
+    {
+     "text": "Map the mule account directions to Clari5 alert scenarios",
+     "team": "Product",
+     "priority": 1
+    },
+    {
+     "text": "Brief Indian bank customers on the 31 March 2027 deadline",
+     "team": "Sales",
+     "priority": 2
+    }
+   ]
+  }
+ },
+ {
+  "tool": "write_draft_card",
+  "args": {
+   "category": "regulatory",
+   "title": "RBI allows video KYC through licensed agents",
+   "what_happened": [
+    "RBI amended the video KYC rules so banks may use a licensed agent [F4]."
+   ],
+   "finding_ids": [
+    "F4"
+   ],
+   "tag": "Roadmap Signal",
+   "confidence": "Medium",
+   "status_label": "Final",
+   "regions": [
+    "India"
+   ]
+  }
+ },
+ {
+  "tool": "write_draft_card",
+  "args": {
+   "category": "regulatory",
+   "title": "MAS finalises scam loss sharing",
+   "what_happened": [
+    "MAS issued a consultation paper on sharing phishing scam losses [F5]."
+   ],
+   "finding_ids": [
+    "F5"
+   ],
+   "tag": "Pitch-Ready",
+   "confidence": "High",
+   "status_label": "Final",
+   "regions": [
+    "APAC"
+   ]
+  }
+ },
+ {
+  "tool": "write_draft_card",
+  "args": {
+   "category": "top_banks",
+   "title": "SBI launches a UPI fraud shield",
+   "what_happened": [
+    "State Bank of India, a Clari5 customer, launched a real-time fraud shield for UPI payments [F6]."
+   ],
+   "finding_ids": [
+    "F6"
+   ],
+   "tag": "Pitch-Ready",
+   "confidence": "Medium",
+   "regions": [
+    "India"
+   ],
+   "accounts": [
+    "SBI"
+   ],
+   "tile_type": "Event"
+  }
+ },
+ {
+  "tool": "write_draft_card",
+  "args": {
+   "category": "top_banks",
+   "title": "RBI fine on HDFC Bank",
+   "what_happened": [
+    "RBI fined HDFC Bank {{value:F8:0}} this week for KYC lapses [F8]."
+   ],
+   "finding_ids": [
+    "F8"
+   ],
+   "tag": "Parking Lot",
+   "confidence": "Low",
+   "regions": [
+    "India"
+   ],
+   "accounts": [
+    "HDFC Bank"
+   ]
+  }
+ },
+ {
+  "tool": "write_draft_card",
+  "args": {
+   "category": "top_competitors",
+   "title": "Featurespace releases ARIC 5",
+   "what_happened": [
+    "Featurespace released ARIC 5 and says it cuts false positives by {{value:F10:0}} [F10]."
+   ],
+   "finding_ids": [
+    "F10"
+   ],
+   "tag": "Demo-Worthy",
+   "confidence": "Medium",
+   "competitor_fit": "partial",
+   "module": "Enterprise Fraud Management",
+   "actions": [
+    {
+     "text": "Compare ARIC 5 false positive claims with Clari5 EFM results",
+     "team": "Product"
+    }
+   ]
+  }
+ },
+ {
+  "tool": "write_draft_card",
+  "args": {
+   "category": "top_analysts",
+   "title": "Gartner links fraud and AML monitoring",
+   "what_happened": [
+    "Gartner says real-time payments push banks to combine fraud and AML monitoring [F9]."
+   ],
+   "finding_ids": [
+    "F9"
+   ],
+   "tag": "Roadmap Signal",
+   "confidence": "Medium",
+   "module": "FRAML"
+  }
+ },
+ {
+  "tool": "write_draft_card",
+  "args": {
+   "category": "fraud_trends",
+   "title": "Deepfake voice scams target payment approvals",
+   "what_happened": [
+    "Banks in Asia report a sharp rise in deepfake voice scams that target payment approvals [F1]."
+   ],
+   "finding_ids": [
+    "F1"
+   ],
+   "tag": "Pitch-Ready",
+   "confidence": "Medium",
+   "regions": [
+    "APAC"
+   ],
+   "tile_type": "Event"
+  }
+ }
+]

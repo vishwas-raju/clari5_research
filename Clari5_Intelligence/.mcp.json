@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "clari5-evidence": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--no-sync", "python", "-m", "clari5.tools_server"],
+      "env": {
+        "CLARI5_ROLE": "${CLARI5_ROLE:-none}",
+        "CLARI5_RUN_KEY": "${CLARI5_RUN_KEY:-}",
+        "CLARI5_DATA_DIR": "${CLARI5_DATA_DIR:-../data}"
+      }
+    }
+  }
+}

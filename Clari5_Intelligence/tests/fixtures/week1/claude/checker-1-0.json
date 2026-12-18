@@ -1,0 +1,74 @@
+[
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-1",
+   "sentence_index": 0,
+   "verdict": "supported",
+   "note": ""
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-1",
+   "sentence_index": 1,
+   "verdict": "supported",
+   "note": ""
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-1",
+   "sentence_index": 2,
+   "verdict": "supported",
+   "note": ""
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-1",
+   "sentence_index": 3,
+   "verdict": "supported",
+   "note": ""
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-2",
+   "sentence_index": 0,
+   "verdict": "supported",
+   "note": ""
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-5",
+   "sentence_index": 0,
+   "verdict": "not supported",
+   "note": "the fine was in March 2025, not this week"
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-7",
+   "sentence_index": 0,
+   "verdict": "supported",
+   "note": ""
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-8",
+   "sentence_index": 0,
+   "verdict": "supported",
+   "note": ""
+  }
+ }
+]

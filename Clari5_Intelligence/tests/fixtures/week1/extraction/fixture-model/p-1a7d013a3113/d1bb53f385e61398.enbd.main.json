@@ -1,0 +1,7 @@
+{
+ "answer": "{\"findings\": [{\"claim\": \"Emirates NBD reported a 60% fall in card fraud\", \"quotes\": [\"Emirates NBD reported a 60% fall in card fraud after the launch.\"], \"event_date_text\": \"14 December 2026\", \"published_date_text\": null, \"number_texts\": [\"60%\"], \"status\": \"reported\", \"category\": \"top_banks\", \"relevance\": 4, \"relevance_reason\": \"bank_initiative\", \"asks_reader_to_act\": false}]}",
+ "tokens_in": 1800,
+ "tokens_out": 400,
+ "refused": false,
+ "error": ""
+}

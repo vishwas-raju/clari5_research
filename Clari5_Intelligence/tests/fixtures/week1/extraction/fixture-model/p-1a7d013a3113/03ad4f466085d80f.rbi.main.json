@@ -1,0 +1,7 @@
+{
+ "answer": "{\"findings\": [{\"claim\": \"RBI amended video KYC rules to allow licensed agents\", \"quotes\": [\"By a circular dated 12/11/2026, the Reserve Bank of India amended the rules for video KYC.\", \"Banks may now complete video KYC through a licensed agent.\"], \"event_date_text\": \"12/11/2026\", \"published_date_text\": null, \"number_texts\": [], \"status\": \"final\", \"category\": \"regulatory\", \"relevance\": 4, \"relevance_reason\": \"direct_regulation\", \"asks_reader_to_act\": false}]}",
+ "tokens_in": 1800,
+ "tokens_out": 400,
+ "refused": false,
+ "error": ""
+}

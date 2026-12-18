@@ -1,0 +1,74 @@
+[
+ {
+  "name_id": "fca",
+  "coverage": "failed",
+  "word": "Failed",
+  "result_code": "dead_link",
+  "pages_tried": 1,
+  "pages_read": 0
+ },
+ {
+  "name_id": "mas",
+  "coverage": "found",
+  "word": "Found",
+  "result_code": "found",
+  "pages_tried": 1,
+  "pages_read": 1
+ },
+ {
+  "name_id": "rbi",
+  "coverage": "found",
+  "word": "Found",
+  "result_code": "found",
+  "pages_tried": 2,
+  "pages_read": 2
+ },
+ {
+  "name_id": "enbd",
+  "coverage": "nothing_new",
+  "word": "Nothing new",
+  "result_code": "quote_not_found",
+  "pages_tried": 1,
+  "pages_read": 1
+ },
+ {
+  "name_id": "hdfc",
+  "coverage": "found",
+  "word": "Found",
+  "result_code": "found",
+  "pages_tried": 1,
+  "pages_read": 1
+ },
+ {
+  "name_id": "sbi",
+  "coverage": "found",
+  "word": "Found",
+  "result_code": "found",
+  "pages_tried": 1,
+  "pages_read": 1
+ },
+ {
+  "name_id": "featurespace",
+  "coverage": "found",
+  "word": "Found",
+  "result_code": "found",
+  "pages_tried": 1,
+  "pages_read": 1
+ },
+ {
+  "name_id": "gartner",
+  "coverage": "found",
+  "word": "Found",
+  "result_code": "paywall_teaser",
+  "pages_tried": 1,
+  "pages_read": 1
+ },
+ {
+  "name_id": "nice",
+  "coverage": "nothing_new",
+  "word": "Nothing new",
+  "result_code": "no_new_items",
+  "pages_tried": 0,
+  "pages_read": 0
+ }
+]

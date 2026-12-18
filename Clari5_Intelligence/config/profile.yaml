@@ -1,0 +1,11 @@
+# Clari5 product profile (product spec §2). From the Clari5 website; a product owner must confirm it.
+# Sent to Claude steps only. Never sent to the extraction model or the search API.
+areas:
+  - area: Fraud
+    modules: [Enterprise Fraud Management, Digital TrustArmour, Payments Fraud Reporting, Customer Looped Alert]
+  - area: AML and compliance
+    modules: [Anti-Money Laundering, AML for Insurance, FRAML, Customer Due Diligence, Regulatory Reporting]
+  - area: Investigation and AI
+    modules: [Genie, Maestro, Graph Intelligence, Identity Resolution]
+  - area: Operations and customer
+    modules: [Cybercrime Complaint Processing, Customer Experience Management]

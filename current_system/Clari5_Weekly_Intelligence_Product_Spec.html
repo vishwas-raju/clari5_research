@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clari5 Weekly Intelligence: Product Spec</title>
+<meta name="claude:search" content="An interactive product specification for a weekly fraud and AML intelligence report. It has workflow diagrams, screen sketches, user stories, requirements, a phase two priority calculator and open questions.">
+<style>
+:root{--bg:#f7f8fc;--card:#fff;--ink:#1b1f33;--mut:#5a6078;--line:#dfe2ee;--p:#1a237e;--a:#0d47a1;--soft:#e8ecfb;--warn:#fff4d6;--warnl:#c98a00}
+@media (prefers-color-scheme:dark){:root{--bg:#10121c;--card:#191c2a;--ink:#e8eaf6;--mut:#a3a9c4;--line:#2e3248;--p:#9fa8ff;--a:#82b1ff;--soft:#232845;--warn:#3a2f10;--warnl:#e0aa2e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Segoe UI",sans-serif}
+header{padding:28px 20px 18px;max-width:1040px;margin:auto}
+h1{margin:0;color:var(--p);font-size:28px;line-height:1.2}
+h2{color:var(--p);font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:18px 0 6px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-block:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 20px}
+nav a{color:var(--a);text-decoration:none;margin-right:16px;font-size:14px}
+main{max-width:1040px;margin:auto;padding:0 20px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px;scroll-margin-top:48px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.tw{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.box b{color:var(--p)}
+.note{background:var(--warn);border-left:4px solid var(--warnl);padding:10px 14px;border-radius:6px;margin:12px 0}
+.mermaid{background:#fff;color:#1b1f33;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;margin:10px 0;font-size:13px}
+figure{margin:12px 0}figcaption{color:var(--mut);font-size:13px}
+svg.ui{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+input{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:8px}
+button,select{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer}
+button[aria-pressed=true]{background:var(--p);color:var(--card);border-color:var(--p)}
+.story{margin:8px 0}
+.tag{display:inline-block;font-size:12px;background:var(--soft);border-radius:20px;padding:1px 9px;margin-right:6px}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.calc label{display:inline-block;margin:4px 14px 4px 0}
+#score{font-size:22px;color:var(--p);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>Clari5 Weekly Intelligence</h1>
+<p>Product specification, version 1.4, 12 December 2026. Status: draft for review.</p>
+<p>One weekly place for Clari5 teams to see what changed outside the company and what to do about it. It is an internal tool. Leadership is the first reader.</p>
+</header>
+<nav><a href="#goals">Opportunity and goals</a><a href="#users">Users</a><a href="#flow">Workflow</a><a href="#screens">Screens and categories</a><a href="#sources">Sources</a><a href="#req">Requirements</a><a href="#chat">Chatbot</a><a href="#data">Data</a><a href="#build">Build and evals</a><a href="#phase2">Phase 2</a><a href="#plan">Plan</a><a href="#open">Open items</a></nav>
+<main>
+
+<section id="goals">
+<h2>1. Opportunity and goals</h2>
+<p>The tool gathers information from chosen sources. It reports actions, opportunities, competitor features, regulatory updates and compliance help.</p>
+
+<div class="tw"><table>
+<tr><th>Goal</th><th>Measure</th><th>Target (proposed)</th></tr>
+<tr><td>Make one weekly report for the last week</td><td>Report ready on the agreed day</td><td>Every week</td></tr>
+<tr><td>Let users query and filter the report</td><td>Filters for region, account, vertical, tag, date</td><td>All work without a model</td></tr>
+<tr><td>Let the owner refine the report</td><td>Changes go into a new version</td><td>No manual HTML edit</td></tr>
+<tr><td>Make a report or a slide deck</td><td>Deck uses approved cards only</td><td>100%</td></tr>
+<tr><td>Answer questions in a chat panel (later release)</td><td>Answers that cite a card</td><td>100% of factual answers</td></tr>
+<tr><td>Keep the last month active and archive older editions</td><td>Editions in the active view and in the archive</td><td>Active: 31 days. Archive: all older editions</td></tr>
+<tr><td>Help leaders decide</td><td>Actions or opportunities that teams accept, after three months</td><td>At least 3 each week</td></tr>
+<tr><td>Be read</td><td>Intended readers who open the report</td><td>Most of them each week</td></tr>
+<tr><td>Make claims checkable</td><td>Cards with link, publish date and event date</td><td>100%</td></tr>
+</table></div>
+<h3>Not in phase 1</h3>
+<ul>
+<li>The product does not send reports outside Clari5 automatically.</li>
+<li>The product does not use bank internal data or customer data.</li>
+<li>The product does not go around a paywall or a sign-in without permission.</li>
+<li>The product does not make engineering stories. Phase 2 does this.</li>
+<li>The product does not have team chat. A later release adds it.</li>
+</ul>
+</section>
+
+<section id="users">
+<h2>2. Users and user stories</h2>
+<p>Departments find their information through the category menu. Leadership is the first reader. Other departments join in a later release.</p>
+<pre class="mermaid">
+flowchart LR
+  D[(Approved weekly data)] --> L[Leadership<br/>launch]
+  D -.-> S[Sales<br/>later]
+  D -.-> P[Product<br/>later]
+  D -.-> C[Compliance<br/>later]
+</pre>
+<p id="filters" aria-label="Filter stories by role">
+<button data-r="all" aria-pressed="true">All</button> <button data-r="Sales">Sales</button> <button data-r="Product">Product</button> <button data-r="Compliance">Compliance</button> <button data-r="Leader">Leader</button> <button data-r="Reviewer">Reviewer</button> <button data-r="Any">Any user</button></p>
+<div class="box story" data-r="Sales"><span class="tag">US1 Sales lead</span><span class="tag">Later release</span>As a sales lead, I want signals by account and region, with evidence, so that I can open a conversation with a bank.</div>
+<div class="box story" data-r="Product"><span class="tag">US2 Product manager</span><span class="tag">Later release</span>As a product manager, I want competitor releases compared with the Clari5 feature inventory, so that I do not plan what already exists.</div>
+<div class="box story" data-r="Compliance"><span class="tag">US3 Compliance lead</span><span class="tag">Later release</span>As a compliance lead, I want new directives with dates and draft or final status, so that I quote them correctly.</div>
+<div class="box story" data-r="Leader"><span class="tag">US4 Leader</span>As a leader, I want the five actions and what changed since last week, so that I can decide quickly.</div>
+<div class="box story" data-r="Reviewer"><span class="tag">US5 Report reviewer</span>As a report reviewer, I want to open each claim's source and see what was not searched, so that I can approve or reject it.</div>
+<div class="box story" data-r="Reviewer"><span class="tag">US6 Report reviewer</span>As a report reviewer, I want a failed or empty search shown as such, so that silence is not mistaken for "nothing happened".</div>
+<div class="box story" data-r="Any"><span class="tag">US7 User</span>As a user, I want to search the last month, so that I find an answer without reading every card.</div>
+<div class="box story" data-r="Reviewer"><span class="tag">US8 Report owner</span>As a report owner, I want to refine cards and actions, so that the final report is correct and short.</div>
+<div class="box story" data-r="Leader"><span class="tag">US9 Leader</span>As a leader, I want a slide deck from the approved report, so that I can present it in a meeting.</div>
+<h3>Clari5 product profile</h3>
+<p>The agent compares news with this profile. It comes from the <a href="https://www.clari5.com/">Clari5 website</a>. A product owner must confirm it.</p>
+<div class="tw"><table>
+<tr><th>Area</th><th>Modules</th></tr>
+<tr><td>Fraud</td><td>Enterprise Fraud Management, Digital TrustArmour, Payments Fraud Reporting, Customer Looped Alert</td></tr>
+<tr><td>AML and compliance</td><td>Anti-Money Laundering, AML for Insurance, FRAML, Customer Due Diligence, Regulatory Reporting</td></tr>
+<tr><td>Investigation and AI</td><td>Genie, Maestro, Graph Intelligence, Identity Resolution</td></tr>
+<tr><td>Operations and customer</td><td>Cybercrime Complaint Processing, Customer Experience Management</td></tr>
+</table></div>
+<p>Check the profile before you propose a new feature.</p>
+</section>
+
+<section id="flow">
+<h2>3. Weekly workflow</h2>
+<figure><pre class="mermaid">
+flowchart TD
+  A[Start the weekly run] --> B[Read settings:<br/>window, watchlists, profile]
+  B --> C1[Pass A<br/>regulators and fraud trends]
+  B --> C2[Pass B<br/>banks]
+  B --> C3[Pass C<br/>competitors, analysts, startups, journals]
+  C1 --> E[(Evidence store<br/>and coverage log)]
+  C2 --> E
+  C3 --> E
+  E --> G{Checks pass?<br/>link, date, duplicate}
+  G -- No --> X[Rejected list<br/>with reason]
+  G -- Yes --> ST[(Store: all findings)]
+  ST --> W[Select and write<br/>at most 25 cards]
+  W --> H[Draft HTML report]
+  H --> V{Reviewer decision}
+  V -- Refine --> W
+  V -- Reject --> X
+  V -- Approve --> O[Published report]
+  O --> K[Slide deck]
+  O --> Q[Search and filter]
+</pre><figcaption>The checks run as code. The model that writes a card does not approve it.</figcaption></figure>
+<h3>Report states</h3>
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> InReview: send to reviewer
+  InReview --> Draft: refine
+  InReview --> Approved: approve
+  Approved --> Published: publish
+  Published --> Draft: optional edit and reissue
+  Published --> Archived: after 31 days
+  Archived --> Published: restore
+</pre>
+<h3>Report and Store</h3>
+<pre class="mermaid">
+flowchart LR
+  F[Findings that pass<br/>link and date checks] --> ST[(Store<br/>marked Not reviewed)]
+  ST --> C{Reviewer promotes?}
+  C -- Yes --> R[Report<br/>at most 25 checked cards]
+  C -- No --> Q[Search only<br/>never in slides]
+  R --> D[Slide deck]
+</pre>
+<ul>
+<li>The Report holds only checked cards. The reviewer spends 60 to 90 minutes each week.</li>
+<li>The Store holds everything gathered. It supports cross-reference and search.</li>
+<li>An unchecked item in a search result shows <b>Not reviewed</b>.</li>
+<li>The archive rule applies to the Report and the Store.</li>
+</ul>
+<h3>Findings and actions</h3>
+<ul>
+<li>A <b>finding</b> is what happened: a regulatory update, competitor feature, threat or opportunity.</li>
+<li>An <b>action</b> is what Clari5 does about a finding. A finding can have none.</li>
+<li>The agent proposes each action and team. The reviewer names the owner and due date.</li>
+<li>For a regulatory update, show what changes for bank customers, by when, draft or final status, and the related Clari5 module. This is not legal advice.</li>
+</ul>
+<h3>Failed or missed runs</h3>
+<ul>
+<li>The product saves each pass. A stopped run continues from the last saved pass.</li>
+<li>A named backup person can start the run.</li>
+<li>The next report covers all days since the last successful run, up to 30 days.</li>
+<li>A partial report goes out only if the regulator pass is complete. A banner lists what is missing.</li>
+</ul>
+<h3>Errors and edits</h3>
+<ul>
+<li>The reviewer corrects errors and fine-tunes the report before it is sent.</li>
+<li>An edit after sending is optional. There is no formal correction process.</li>
+<li>A reissued report has one line that says what changed (proposal).</li>
+</ul>
+<h3>Date rules</h3>
+<ul>
+<li>The <b>report window</b> is the 7 days before the run date. After a missed run, it starts at the last successful run, up to 30 days.</li>
+<li>An item that is 8 to 30 days old can appear one time. The card shows <b>Late</b>.</li>
+<li>An item older than 30 days goes to <b>Background</b>. Use a maximum of 5.</li>
+</ul>
+<h3>Paid sources</h3>
+<ul>
+<li>The agent can use the parts that a paid source shows to all readers: title, date, abstract and preview.</li>
+<li>The agent can use full text only when Clari5 holds a licence that permits this use.</li>
+<li>Each card from a paid source shows <b>Paid source: for internal purpose only</b>.</li>
+<li>A card says when the agent read only the preview.</li>
+<li>The slide deck keeps the label.</li>
+</ul>
+<p>The label limits who sees the card. It does not give a right to use the content.</p>
+<h3>Active month and archive</h3>
+<pre class="mermaid">
+flowchart LR
+  N[New edition] --> M[(Active: last 31 days<br/>4 to 5 editions)]
+  M --> Q[Search and compare]
+  M -- older than 31 days --> Z[(Archive: report,<br/>data and evidence)]
+  Z -- search archive --> Q
+  Z -- restore --> M
+</pre>
+<ul>
+<li>The product moves an edition to the archive after 31 days. It does not delete it.</li>
+<li>Searches use the active month. The user can select <b>Include archive</b>.</li>
+<li>Archived editions are read-only. An owner can restore one.</li>
+</ul>
+</section>
+
+<section id="screens">
+<h2>4. Screens and categories</h2>
+<h3>Report categories</h3>
+<p>The menu has 12 entries: 10 categories and 2 views. A view collects cards from the categories. Select an entry to see its content.</p>
+<p id="cats"><button data-d="View: top signals and the top 5 actions." aria-pressed="true">Executive Summary</button> <button data-d="Research papers and journal articles." aria-pressed="false">Top Journals</button> <button data-d="Analyst reports and surveys." aria-pressed="false">Top Analysts</button> <button data-d="News from watched banks and accounts." aria-pressed="false">Top Banks</button> <button data-d="Releases and deals from watched competitors." aria-pressed="false">Top Competitors</button> <button data-d="Startups and funding." aria-pressed="false">Emerging Players</button> <button data-d="Directives, penalties and deadlines." aria-pressed="false">Regulatory</button> <button data-d="Insurance, fintech, telecom and other sectors." aria-pressed="false">Beyond Banking</button> <button data-d="New fraud methods and security threats." aria-pressed="false">Fraud Trends</button> <button data-d="New technology and product functions." aria-pressed="false">Product Innovation</button> <button data-d="View: cards from all categories, grouped by region." aria-pressed="false">Regional Trends</button> <button data-d="Ideas for new features and improvements." aria-pressed="false">New Ideas</button></p>
+<div class="box" id="catd">View: top signals and the top 5 actions.</div>
+<p>A card is in one category. Region and account are filters. For example, a draft RBI rule that affects SBI is in Regulatory, with India and SBI as filters. An empty category says "No new items" and shows its coverage result.</p>
+<h3>Two front page views</h3>
+<p>The reader selects <b>Leadership brief</b> or <b>Card dashboard</b>. The Leadership brief opens first. Category pages show one line for each finding. Select a line to open it.</p>
+<figure>
+<svg class="ui" viewBox="0 0 800 340" role="img" aria-label="Leadership brief view with actions, deadlines and changes" font-family="system-ui" font-size="13" fill="#1b1f33">
+<rect width="800" height="44" fill="#1a237e"/><text x="16" y="28" fill="#fff" font-size="15">Weekly Intelligence · example week</text><rect x="520" y="10" width="130" height="24" rx="12" fill="#fff"/><text x="538" y="27" font-weight="700">Leadership brief</text><text x="668" y="27" fill="#fff">Card dashboard</text>
+<text x="20" y="72" font-weight="700">Decide this week</text><g fill="#fff4d6"><rect x="20" y="82" width="760" height="28" rx="6"/><rect x="20" y="114" width="760" height="28" rx="6"/><rect x="20" y="146" width="760" height="28" rx="6"/></g>
+<text x="32" y="101">1. Action · team · owner · due date</text><text x="32" y="133">2. Action · team · owner · due date</text><text x="32" y="165">3. Up to five actions</text>
+<text x="20" y="204" font-weight="700">Deadlines ahead</text><text x="20" y="228">Rule name · draft or final · days left</text><text x="20" y="250">Rule name · draft or final · days left</text>
+<text x="420" y="204" font-weight="700">Changed since last week</text><text x="420" y="228">Finding, one line  ▸</text><text x="420" y="250">Finding, one line  ▸</text>
+<text x="20" y="300" fill="#5a6078">Each line opens the checked card and its source.</text>
+</svg><figcaption>View 1: Leadership brief.</figcaption></figure>
+<p>View 2 is the card dashboard below. Its headline tiles show Event, Deadline or Forecast, and each tile links to a checked card. Use at most six tiles.</p>
+<h3>Card dashboard layout</h3>
+<p>These sketches show the layout. The names and numbers in them are examples only.</p>
+<figure>
+<svg class="ui" viewBox="0 0 800 454" role="img" aria-label="Card dashboard with filters, top actions, cards and search results" font-family="system-ui" font-size="12" fill="#1b1f33">
+<rect width="800" height="44" fill="#1a237e"/><text x="16" y="28" fill="#fff" font-size="15">Weekly Intelligence · example week</text><rect x="620" y="10" width="160" height="24" rx="6" fill="#fff"/><text x="650" y="27">Edition: this week ▾</text>
+<g font-size="11" fill="#0d47a1"><text x="14" y="66" font-weight="700">Executive Summary</text><text x="132" y="66">Journals</text><text x="192" y="66">Analysts</text><text x="252" y="66">Banks</text><text x="300" y="66">Competitors</text><text x="380" y="66">Emerging</text><text x="444" y="66">Regulatory</text><text x="516" y="66">Fraud Trends</text><text x="602" y="66">New Ideas</text><text x="674" y="66">More ▾</text></g><rect x="14" y="72" width="100" height="3" fill="#1a237e"/>
+<g transform="translate(0,34)">
+<g fill="#e8ecfb"><rect x="14" y="56" width="90" height="26" rx="13"/><rect x="110" y="56" width="90" height="26" rx="13"/><rect x="206" y="56" width="90" height="26" rx="13"/><rect x="302" y="56" width="90" height="26" rx="13"/><rect x="398" y="56" width="130" height="26" rx="13"/></g>
+<g text-anchor="middle"><text x="59" y="73">Region ▾</text><text x="155" y="73">Account ▾</text><text x="251" y="73">Vertical ▾</text><text x="347" y="73">Tag ▾</text><text x="463" y="73">Search words…</text></g>
+<rect x="14" y="94" width="514" height="96" rx="8" fill="#fff4d6"/><text x="28" y="115" font-weight="700">Top 5 actions</text><text x="28" y="136">1. Action · owner · due date · priority</text><text x="28" y="154">2. Action · owner · due date · priority</text><text x="28" y="172">3 to 5 …</text>
+<g fill="#fff" stroke="#dfe2ee"><rect x="14" y="202" width="252" height="204" rx="8"/><rect x="276" y="202" width="252" height="204" rx="8"/></g>
+<text x="28" y="225" font-weight="700">Regulator directive</text><rect x="28" y="234" width="46" height="18" rx="9" fill="#ffe0b2"/><text x="36" y="247">Draft</text><text x="28" y="274">What happened</text><text x="28" y="294">Why it matters (analyst view)</text><text x="28" y="314">Action · owner · due date</text><text x="28" y="344">Published · event date</text><text x="28" y="366" fill="#0d47a1">Open source ↗</text><text x="28" y="390">Confidence: High</text>
+<text x="290" y="225" font-weight="700">Competitor release</text><rect x="290" y="234" width="100" height="18" rx="9" fill="#e8ecfb"/><text x="298" y="247">Vendor claim</text><text x="290" y="274">What happened</text><text x="290" y="294">Clari5 module: has it / gap</text><text x="290" y="314">Action · owner · due date</text><text x="290" y="344">Published · event date</text><text x="290" y="366" fill="#0d47a1">Open source ↗</text><text x="290" y="390">Include ☑  Edit ✎</text>
+<rect x="542" y="56" width="244" height="350" rx="8" fill="#f2f4fd" stroke="#1a237e"/><text x="556" y="78" font-weight="700">Search results</text><text x="556" y="108">Checked card 7 ↗</text><text x="556" y="134">Checked card 12 ↗</text><rect x="556" y="150" width="90" height="20" rx="10" fill="#ffe0b2"/><text x="566" y="164">Not reviewed</text><text x="556" y="192">Store item ↗</text>
+</g>
+</svg>
+<figcaption>View 2: category menu, filters, top actions, evidence cards and search results.</figcaption></figure>
+<div class="grid">
+<figure>
+<svg class="ui" viewBox="0 0 390 230" role="img" aria-label="Coverage log showing searched, empty, failed and not searched" font-family="system-ui" font-size="13" fill="#1b1f33">
+<text x="14" y="24" font-weight="700">Coverage log</text>
+<g><circle cx="24" cy="60" r="9" fill="#2e7d32"/><text x="44" y="65">Name A · found 2 items</text><circle cx="24" cy="98" r="9" fill="#9e9e9e"/><text x="44" y="103">Name B · searched, nothing new</text><circle cx="24" cy="136" r="9" fill="#c62828"/><text x="44" y="141">Name C · search failed</text><circle cx="24" cy="174" r="9" fill="#fff" stroke="#c98a00" stroke-width="3"/><text x="44" y="179">Name D · not searched</text></g>
+<text x="14" y="214" fill="#5a6078">Colour and words both show the status.</text>
+</svg><figcaption>Four different results. Silence never means "nothing happened".</figcaption></figure>
+<figure>
+<svg class="ui" viewBox="0 0 390 230" role="img" aria-label="Slide deck made from the approved report" font-family="system-ui" font-size="13" fill="#1b1f33">
+<g fill="#fff" stroke="#1a237e"><rect x="14" y="20" width="110" height="68" rx="5"/><rect x="140" y="20" width="110" height="68" rx="5"/><rect x="266" y="20" width="110" height="68" rx="5"/><rect x="14" y="108" width="110" height="68" rx="5"/><rect x="140" y="108" width="110" height="68" rx="5"/><rect x="266" y="108" width="110" height="68" rx="5"/></g>
+<g text-anchor="middle"><text x="69" y="59">Title</text><text x="195" y="59">5 actions</text><text x="321" y="59">Changes</text><text x="69" y="147">Regulation</text><text x="195" y="147">Competitors</text><text x="321" y="147">Coverage</text></g>
+<text x="14" y="214" fill="#5a6078">Each slide keeps its source links.</text>
+</svg><figcaption>Deck outline for a meeting.</figcaption></figure>
+</div>
+<h3>Refine, then generate</h3>
+<pre class="mermaid">
+flowchart LR
+  A[Draft report] --> B[Owner marks cards:<br/>include, remove, edit, reorder]
+  B --> C[Copy the change list]
+  C --> D[Claude Code applies changes<br/>and runs checks again]
+  D --> E{Good?}
+  E -- No --> B
+  E -- Yes --> F[HTML report]
+  E -- Yes --> G[Slide deck]
+</pre>
+</section>
+
+<section id="sources">
+<h2>5. Sources and research intake</h2>
+<p>The <b>Watchlist</b> is the banks and competitors that are followed. <b>Sources</b> are publishers of evidence. Regulators are both. A search can use a publisher that is not in the list, if the page passes the checks. Tier 1 is searched each week. Tier 2 is searched each week when usage limits permit, and at least one time each month. These tier rules are a proposal.</p>
+<p>A bank in two groups is searched one time. Its card shows both regions.</p>
+<p><label>Find a name <input id="srcq" placeholder="type a name"></label></p>
+<div class="tw"><table id="src">
+<tr><th>Group and type</th><th>Tier 1</th><th>Tier 2</th></tr>
+<tr><td><b>Journals</b><br>Source</td><td>Finextra, Journal of Financial Crime, Journal of Banking Regulation, Journal of Cybersecurity, Forensic Science International: Digital Investigation, Journal of Financial Regulation and Compliance, Crime, Law and Social Change, ACM Transactions on Privacy and Security</td><td>Journal on Device &amp; Behavioral Intelligence &amp; Voice Analytics, IEEE Security &amp; Privacy, Risk.net</td></tr>
+<tr><td><b>Analysts</b><br>Source</td><td>Celent, Forrester Research, Chartis Research</td><td>Datos Insights, Gartner, Javelin Strategy &amp; Research, Everest Group, IDC</td></tr>
+<tr><td><b>India banks</b><br>Watchlist</td><td>SBI, Kotak Mahindra Bank, Canara Bank, Punjab National Bank</td><td>HDFC Bank, ICICI Bank, Axis Bank, Bank of Baroda, Union Bank of India, IndusInd Bank, Yes Bank, Equitas, IDBI, Bank of India, Saraswat Bank, Ujjivan</td></tr>
+<tr><td><b>MENA banks</b><br>Watchlist</td><td>Mashreq Bank</td><td>Emirates NBD, FAB, Qatar National Bank, Saudi National Bank, Al Rajhi Bank, ADCB, Riyad Bank, National Bank of Kuwait, Commercial Bank of Qatar</td></tr>
+<tr><td><b>APAC banks</b><br>Watchlist</td><td>UOB, Commonwealth Bank, Westpac, NAB</td><td>DBS Bank, OCBC Bank, ANZ Bank, Maybank, CIMB Bank, Bangkok Bank</td></tr>
+<tr><td><b>Europe banks</b><br>Watchlist</td><td>HSBC, Barclays, Lloyds Banking Group</td><td>BNP Paribas, Santander, Deutsche Bank, ING, UniCredit, Standard Chartered, Société Générale</td></tr>
+<tr><td><b>Australia banks</b><br>Watchlist</td><td>Commonwealth Bank, Westpac, NAB</td><td>ANZ, Macquarie Bank, Bendigo &amp; Adelaide Bank, Bank of Queensland, Suncorp Bank, AMP Bank, HSBC Australia</td></tr>
+<tr><td><b>Competitors</b><br>Watchlist</td><td>BioCatch, iovation (TransUnion), Feedzai, SEON, Group-IB, Featurespace, Mastercard/Visa Network Intelligence, FICO, NICE Actimize, Dronapay</td><td>ThreatMetrix (LexisNexis), Outseer, Nasdaq Verafin</td></tr>
+<tr><td><b>Regulators</b><br>Watchlist and Source</td><td>RBI, MAS, Bank of Thailand, CBUAE, Central Bank of Kuwait, FinCEN, EU AMLA, FCA (UK), FATF, NPCI, i4C</td><td>BNM, Bank Indonesia, BSP Philippines, SBV Vietnam, Saudi Central Bank, Qatar Central Bank, Central Bank of Bahrain, Central Bank of Oman, Central Bank of Egypt, Central Bank of Jordan, AUSTRAC, IBA</td></tr>
+</table></div>
+<h3>Added sources for thinner categories</h3>
+<p>All are Tier 2. Remove a source that gives nothing useful in the four pilot runs. Their access terms are not yet checked.</p>
+<div class="tw"><table>
+<tr><th>Category</th><th>Starting sources</th></tr>
+<tr><td>Emerging Players</td><td>FinTech Futures, Fintech Global, startup funding announcements</td></tr>
+<tr><td>Beyond Banking</td><td>IRDAI, SEBI, TRAI</td></tr>
+<tr><td>Product Innovation</td><td>Competitor release notes and press releases, NPCI product circulars</td></tr>
+<tr><td>Security threats (in Fraud Trends)</td><td>CERT-In, CISA Known Exploited Vulnerabilities list, ENISA</td></tr>
+<tr><td>New Ideas</td><td>No separate source. The agent makes ideas from other findings.</td></tr>
+</table></div>
+<h3>Access rules by source type</h3>
+<div class="tw"><table>
+<tr><th>Source</th><th>Access</th><th>Agent uses</th></tr>
+<tr><td>Regulators, banks, competitors</td><td>Public web pages (check each site's terms)</td><td>Full public page</td></tr>
+<tr><td>Finextra, Journal of Cybersecurity, ACM TOPS</td><td>Open to all readers</td><td>Full text, within the site's terms</td></tr>
+<tr><td>Analyst firms</td><td>Mostly paid research</td><td>Press releases, blogs and summaries</td></tr>
+<tr><td>Risk.net</td><td>Subscription, with limited free access</td><td>Headline and public preview. No sign-in</td></tr>
+<tr><td>Other journals</td><td>Subscription or mixed. Check each article</td><td>Abstract, or full text if the article is open</td></tr>
+</table></div>
+<p><b>No paid licence is confirmed.</b> Until one is confirmed, the agent uses only the public parts of paid sources.</p>
+<h3>Intake flow</h3>
+<pre class="mermaid">
+flowchart LR
+  R[(Source register)] --> S[Intake skill<br/>search and fetch]
+  S --> A{Page open<br/>to all readers?}
+  A -- Yes --> E[(Evidence record)]
+  A -- Preview only --> P[Evidence record<br/>marked paid source]
+  A -- Refused or blocked --> N[Coverage log:<br/>not checked, with reason]
+  P --> E
+  E --> V[Link and date checks]
+</pre>
+<h3>Research skill</h3>
+<p>The starting point is the <a href="https://www.getclaudeskills.com/skills/research-danielmiessler">Research skill by Daniel Miessler</a>. Its code is <a href="https://github.com/danielmiessler/lifeos">public</a> with an MIT licence. It was reviewed at commit b3d89ea on 12 December 2026.</p>
+<p>Do not install it as it is. It is part of a larger personal system named LifeOS, and it calls tools from that system. The listing page also describes a different version. Build a Clari5 intake skill that uses its good rules.</p>
+<div class="tw"><table>
+<tr><th>Use</th><th>Do not use</th></tr>
+<tr><td>Confidence tags: High, Medium, Low, Conflict</td><td>LifeOS memory, which keeps findings and conflicts with the archive rule</td></tr>
+<tr><td>Check each URL before delivery</td><td>Paid data gateway and page rendering services</td></tr>
+<tr><td>List each source that was not checked</td><td>Person lookup and personal data functions</td></tr>
+<tr><td>Stop at a sign-in, CAPTCHA or refusal</td><td>Other AI vendors, unless Clari5 approves them</td></tr>
+</table></div>
+<p>The skill sends academic papers to a different skill. The intake skill needs its own journal step. Keep the MIT notice with any copied code.</p>
+</section>
+
+<section id="req">
+<h2>6. Phase 1 requirements</h2>
+<div class="tw"><table>
+<tr><th>ID</th><th>Requirement</th><th>Acceptance test</th><th>Stories</th></tr>
+<tr><td>R1</td><td>Keep run settings: date, window, Watchlist, Sources, readers, profile.</td><td>One run date sets the window. A name appears one time.</td><td>US1-4</td></tr>
+<tr><td>R2</td><td>Run three research passes.</td><td>Each pass can run again alone.</td><td>US1-3</td></tr>
+<tr><td>R3</td><td>Keep one evidence record for each finding.</td><td>The record has URL, both dates, source type and excerpt. The agent opened the page.</td><td>US5</td></tr>
+<tr><td>R4</td><td>Check cards with code.</td><td>Dead link, missing date, old item or duplicate fails. The reason shows.</td><td>US5</td></tr>
+<tr><td>R5</td><td>Label claims.</td><td>Vendor claim, analyst view, and draft or final status show. Conflicting numbers show together.</td><td>US3</td></tr>
+<tr><td>R6</td><td>Keep a coverage log.</td><td>Found, nothing new, failed and not searched are different.</td><td>US5, US6</td></tr>
+<tr><td>R7</td><td>Make one interactive HTML report.</td><td>Maximum 25 cards. No minimum. Filters and search work offline.</td><td>US1-4</td></tr>
+<tr><td>R8</td><td>Show top 5 actions and changes since last week.</td><td>Agent proposes action and team. Reviewer names owner and date.</td><td>US4</td></tr>
+<tr><td>R9</td><td>Compare competitor releases with the profile.</td><td>Each release shows "has it", "partial", "gap" or "unknown".</td><td>US2</td></tr>
+<tr><td>R10</td><td>Refine and approve. Editing after sending is optional.</td><td>Report stays Draft until a named person approves it.</td><td>US8</td></tr>
+<tr><td>R11</td><td>Make a slide deck.</td><td>The deck contains approved cards only, with links.</td><td>US9</td></tr>
+<tr><td>R12</td><td>Keep 31 days active. Then archive.</td><td>An older edition leaves the active view. A user can search and restore it.</td><td>US7</td></tr>
+<tr><td>R13</td><td>Treat web text as data.</td><td>A test page with hidden instructions changes nothing.</td><td>All</td></tr>
+<tr><td>R14</td><td>Protect customer names.</td><td>Only names on the allowed list appear as Clari5 customers.</td><td>All</td></tr>
+<tr><td>R15</td><td>Add the chat panel (later release).</td><td>See section 7.</td><td>US7</td></tr>
+<tr><td>R16</td><td>Show 10 categories and 2 views.</td><td>Each card is in one category. The menu shows 12 entries.</td><td>US1-4</td></tr>
+<tr><td>R17</td><td>Label paid sources.</td><td>Card and slide show "for internal purpose only". No paywall is bypassed.</td><td>US5</td></tr>
+<tr><td>R18</td><td>Keep a source register with tiers.</td><td>Each due name has a coverage result. A name appears one time.</td><td>US5, US6</td></tr>
+<tr><td>R19</td><td>Keep a Store for search.</td><td>Unchecked items show "Not reviewed". They cannot go into a deck.</td><td>US7</td></tr>
+<tr><td>R20</td><td>Offer two front page views.</td><td>The reader can switch. The Leadership brief opens first.</td><td>US4</td></tr>
+<tr><td>R21</td><td>Show compliance help for regulatory updates.</td><td>Change, date, draft or final status and related module show.</td><td>US3, US4</td></tr>
+<tr><td>R22</td><td>Recover from a failed or missed run.</td><td>A stopped run continues. No days are missed, up to 30.</td><td>US8</td></tr>
+<tr><td>R23</td><td>Log feedback.</td><td>Each reviewer change is in the log. A reason is optional.</td><td>US8</td></tr>
+<tr><td>R24</td><td>Test each change to a skill or the harness.</td><td>Must-pass tests pass, scores are no worse, and the owner approves.</td><td>US8</td></tr>
+</table></div>
+</section>
+
+<section id="chat">
+<h2>7. Chatbot (later release)</h2>
+<p>The launch version has search and filters. Team chat waits for a Claude Team plan or an API budget.</p>
+<pre class="mermaid">
+sequenceDiagram
+  actor U as User
+  participant P as Report page
+  participant S as Saved data (month and archive)
+  participant C as Claude
+  U->>P: Ask a question
+  P->>S: Find matching cards and coverage
+  S-->>P: Matching records
+  P->>C: Question, records and rules
+  C-->>P: Answer with card numbers
+  P-->>U: Show answer and source links
+</pre>
+<h3>Chat rules</h3>
+<ul>
+<li>Use only the saved report data.</li>
+<li>Use the archive only when the user selects it. Show the edition date.</li>
+<li>Give a card number for each fact.</li>
+<li>Say "not found in the selected editions" when there is no data.</li>
+<li>Say when a name was not searched.</li>
+<li>Do not change the report from the chat.</li>
+</ul>
+<div class="note"><b>Access limit on the current Claude Pro approval.</b> A page published on claude.ai can call Claude. But Claude-powered parts do not work for people that a Pro owner invites by email. So teams cannot use the chat panel on Pro. <a href="https://support.claude.com/en/articles/9547008-share-artifacts">Sharing rules</a></div>
+<div class="tw"><table>
+<tr><th>Option</th><th>Report and filters for teams</th><th>Chat for teams</th><th>Needs</th></tr>
+<tr><td><b>A. Now (Pro)</b></td><td>Yes, as a shared HTML file</td><td>No. Owner only</td><td>Current approval</td></tr>
+<tr><td><b>B. Claude Team or Enterprise</b></td><td>Yes</td><td>Expected: yes, on each user's plan limits. Test first</td><td>Plan approval</td></tr>
+<tr><td><b>C. Internal web app with API</b></td><td>Yes</td><td>Yes</td><td>API budget, hosting, sign-in</td></tr>
+</table></div>
+<p><b>Plan:</b> launch with option A. Add team chat after option B or C is approved.</p>
+<p>Do not publish the report to "anyone with the link". It contains internal plans.</p>
+</section>
+
+<section id="data">
+<h2>8. Data model</h2>
+<pre class="mermaid">
+erDiagram
+  EDITION ||--o{ CARD : contains
+  EDITION ||--o{ COVERAGE : records
+  CARD ||--|{ EVIDENCE : "is proved by"
+  CARD ||--o{ ACTION : creates
+  WATCHITEM ||--o{ COVERAGE : "is searched in"
+  EDITION {
+    date run_date
+    date window_start
+    string state
+    boolean archived
+  }
+  CARD {
+    string title
+    string finding_type
+    boolean reviewed
+    string region
+    string account
+    string vertical
+    string tag
+    string confidence
+  }
+  EVIDENCE {
+    string url
+    date published
+    date event_date
+    string source_type
+    boolean paid_source
+  }
+  ACTION {
+    string owner
+    date due
+    string status
+  }
+  COVERAGE {
+    string result
+  }
+</pre>
+<p>Each edition has two files: the HTML report and a data file. Other teams and tools can read the data file.</p>
+<h3>Card tags (proposed definitions)</h3>
+<div class="grid">
+<div class="box"><b>Pitch-Ready</b><br>Sales can use it now. It has a primary source.</div>
+<div class="box"><b>Demo-Worthy</b><br>Clari5 can show the related function now.</div>
+<div class="box"><b>Roadmap Signal</b><br>It needs product work.</div>
+<div class="box"><b>Parking Lot</b><br>Watch it. Do nothing now.</div>
+</div>
+</section>
+
+<section id="build">
+<h2>9. Build, feedback and evals</h2>
+<pre class="mermaid">
+flowchart TB
+  subgraph CC[Claude Code project on Windows]
+    I[CLAUDE.md<br/>role and evidence rules]
+    SK[Skills<br/>intake, cards, report, deck]
+    SA[Subagents<br/>pass A, B, C and verifier]
+    SC[Scripts<br/>link, date, duplicate, coverage, archive]
+    HK[Hooks and permissions<br/>limit tools]
+  end
+  CC --> OUT[HTML report, data file, deck]
+  SCR[skill-creator<br/>test and improve skills] -.-> SK
+  T[Frozen test cases] -.-> SCR
+</pre>
+<h3>Feedback and evals</h3>
+<p>Real use improves the skills and the harness. The harness is the instructions, skills, scripts and permissions around the model.</p>
+<pre class="mermaid">
+flowchart LR
+  A[Reviewer edits and<br/>Leadership marks] --> B[(Feedback log)]
+  B --> C[New test case]
+  C --> D[Agent proposes<br/>a change]
+  D --> E{Passes every must-pass test<br/>and scores no worse?}
+  E -- No --> F[Discard]
+  E -- Yes --> G{Neeta Kini<br/>approves?}
+  G -- No --> F
+  G -- Yes --> H[New version]
+  H --> I[Next weekly report]
+  I --> A
+</pre>
+<h4>Feedback</h4>
+<ul>
+<li>The product logs each reviewer change.</li>
+<li>The reviewer can select a reason with one click: wrong fact, wrong date, not relevant, too long, wrong category or missed item.</li>
+<li>Leadership marks each action <b>accepted</b> or <b>not useful</b>. At launch they reply by email or chat, and the reviewer records it.</li>
+</ul>
+<h4>Evals</h4>
+<div class="tw"><table>
+<tr><th>Level</th><th>Checks</th></tr>
+<tr><td><b>Must pass</b></td><td>Each card has a working link and both dates. Hidden instructions in web pages are ignored.</td></tr>
+<tr><td><b>Tracked scores</b></td><td>Agreement with the source (target 95%), cards removed or rewritten by the reviewer, missed items, actions accepted.</td></tr>
+</table></div>
+<h4>Test cases</h4>
+<ul>
+<li>Start with about 20 known traps, such as old news with a new date or a draft rule shown as final.</li>
+<li>Each real mistake becomes a new test case. It uses a saved copy of the page, so results repeat.</li>
+</ul>
+<h4>Change control</h4>
+<ul>
+<li>The agent proposes a change. It never changes itself.</li>
+<li><b>Neeta Kini</b> is the owner and approver of the skill after handover.</li>
+<li>Each report records the version that made it. An earlier version can be restored.</li>
+<li>Logging and must-pass tests start with the first report. Tuning starts after the four pilot runs, then each month. Urgent fixes can be made at any time.</li>
+</ul>
+<h3>Build rules</h3>
+<ul>
+<li>Use <a href="https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills">skill-creator</a> to write tests and compare skill versions.</li>
+<li>skill-creator does not change the check scripts.</li>
+<li>Native Windows has <a href="https://code.claude.com/docs/en/install">no Claude Code sandbox</a>. Limit tool permissions, or use WSL 2 for web research.</li>
+<li>A person starts each weekly run on the current Pro plan.</li>
+<li>Confirm that Pro consumer terms permit Clari5 business data. Check the model-training privacy setting.</li>
+</ul>
+</section>
+
+<section id="phase2">
+<h2>10. Phase 2: from actions to a prioritised backlog</h2>
+<pre class="mermaid">
+flowchart TD
+  A[Approved actions] --> B{Type}
+  T[New security threat<br/>with threat level] --> B
+  G[Governance deadline] --> B
+  B --> C[Corrective action plan]
+  B --> D[Compliance story]
+  B --> E[Feature or improvement idea]
+  C --> F[Estimate size and complexity]
+  D --> F
+  E --> F
+  F --> S[Priority score]
+  S --> H{Person approves?}
+  H -- Yes --> J[(Backlog)]
+  H -- No --> K[Closed with reason]
+  J --> L[Progress shows in next weekly report]
+</pre>
+<h3>Security threats</h3>
+<ul>
+<li>Label each threat: <b>fraud method</b> against banks, or <b>vulnerability</b> in software that Clari5 runs.</li>
+<li>A fraud method leads to product ideas. A vulnerability leads to corrective action by engineering.</li>
+<li>The agent proposes a level from 1 to 5 with its reason. The report reviewer confirms it.</li>
+<li>Levels 4 and 5 also need a named security lead.</li>
+</ul>
+<h3>Phase 2 stories</h3>
+<ul>
+<li>As a leader, I want actions turned into draft stories, so that teams can start work.</li>
+<li>As a compliance lead, I want stories ordered by governance deadline, so that we stay compliant.</li>
+<li>As a security lead, I want a new threat shown with its level, so that we respond in time.</li>
+<li>As a product manager, I want size and complexity on each idea, so that I can prioritise it.</li>
+</ul>
+<h3>Priority calculator (proposed formula)</h3>
+<p>Score = (deadline urgency + threat level) × 10 ÷ (size × complexity). A compliance item with 30 days or less goes first, whatever its score.</p>
+<div class="box calc">
+<label>Days to deadline <select id="d"><option value="5">30 or less</option><option value="4">31 to 90</option><option value="3" selected>91 to 180</option><option value="2">181 to 365</option><option value="1">None or more</option></select></label>
+<label>Threat level <select id="t"><option value="5">5 critical</option><option value="4">4 high</option><option value="3" selected>3 medium</option><option value="2">2 low</option><option value="1">1 minimal</option></select></label>
+<label>Size <select id="z"><option value="1">S</option><option value="2" selected>M</option><option value="3">L</option><option value="5">XL</option></select></label>
+<label>Complexity <select id="x"><option value="1">Low</option><option value="1.5" selected>Medium</option><option value="2">High</option></select></label>
+<div>Score: <span id="score">20.0</span> <span id="flag"></span></div>
+</div>
+<p><b>Note:</b> phase 2 stories must stay until they close. The archive rule applies to research editions only.</p>
+</section>
+
+<section id="plan">
+<h2>11. Delivery plan (durations are estimates)</h2>
+<pre class="mermaid">
+flowchart LR
+  P0[Step 0, 1 week<br/>confirm open items] --> P1[Step 1, 2 weeks<br/>research, evidence, checks]
+  P1 --> P2[Step 2, 2 weeks<br/>report, filters, refine, deck]
+  P2 --> P3[Step 3, 1 week<br/>Store search and archive]
+  P3 --> P4[Step 4, 3 weeks<br/>pilot with weekly runs]
+  P4 --> P5[Phase 2<br/>backlog and recommendations]
+</pre>
+<p><b>Exit test for phase 1:</b> three weekly reports in a row meet these results:</p>
+<ul>
+<li>100% of cards have a link and both dates.</li>
+<li>In a sample of 20 cards, at least 95% agree with the source.</li>
+<li>Each name due that week has a result in the coverage log.</li>
+<li>A reviewer approves the report in 90 minutes or less.</li>
+</ul>
+</section>
+
+<section id="open">
+<h2>12. Risks and open items</h2>
+<div class="tw"><table>
+<tr><th>Risk</th><th>Response</th></tr>
+<tr><td>The watchlist is too long for one run.</td><td>Give names a tier. Search some monthly. Show this in the log.</td></tr>
+<tr><td>Pro usage limits stop a run.</td><td>Save each pass. Continue later.</td></tr>
+<tr><td>A source blocks the agent.</td><td>Show "failed". Do not guess.</td></tr>
+<tr><td>Paid content is used beyond its terms.</td><td>Use public parts or licensed text only. A legal owner checks source terms.</td></tr>
+<tr><td>The archive grows each week.</td><td>Check storage size and access each quarter.</td></tr>
+<tr><td>A wrong claim reaches a bank.</td><td>Require sources, checks and approval.</td></tr>
+</table></div>
+<h3>Not yet decided</h3>
+<ul>
+<li>Which account runs the tool and holds its data? Proposal: an account that Clari5 controls.</li>
+<li>Who is the backup person for a run, and who is the security lead?</li>
+<li>What do the threat levels 1 to 5 mean? This can wait for Phase 2.</li>
+<li>Do the access terms of the added sources permit this use?</li>
+</ul>
+<h3>Questions that block the start</h3>
+<details open><summary>Who reviews and approves each week?</summary>Also name a backup person. Neeta Kini owns the skill after handover.</details>
+<details><summary>Which day is the run day?</summary>Proposal: Monday.</details>
+<details><summary>Which accounts and regions have priority? Which bank names can appear as Clari5 customers?</summary>Product and legal owners decide.</details>
+<details><summary>Is the product profile in section 2 correct?</summary>A product owner confirms it.</details>
+<details><summary>Can Claude Team or an API budget be approved for team chat?</summary>Until then, readers use search and filters.</details>
+<details><summary>Who can open the archive, and is there a final delete date?</summary>Proposal: the report owner and reviewers. No automatic delete.</details>
+<details><summary>Does any team have a paid subscription to a listed source?</summary>Ask finance or procurement. Until then, use public parts only.</details>
+<details><summary>Are the two tiers correct?</summary>Tier 1 is the first list in each group of the source file.</details>
+<details><summary>What does "Journal on Device &amp; Behavioral Intelligence &amp; Voice Analytics" mean?</summary>No journal with this name was found. It can be a topic area.</details>
+<details><summary>Is IBA a regulator?</summary>If it is the Indian Banks' Association, it is an industry body.</details>
+<h3>Terms</h3>
+<p><b>AML:</b> anti-money laundering. <b>Card:</b> one finding in the report. <b>Finding:</b> what happened. <b>Action:</b> what Clari5 does about it. <b>Watchlist:</b> followed banks, competitors and regulators. <b>Source:</b> a publisher of evidence. <b>Store:</b> all gathered information. <b>Vertical:</b> the industry of a bank customer. <b>Edition:</b> one weekly report. <b>Coverage log:</b> the list of searched names and results. <b>Skill:</b> a saved set of instructions for Claude.</p>
+<p>This document follows the writing style of ASD-STE100. It was not formally checked against the STE dictionary.</p>
+<h3>Sources</h3>
+<p><a href="https://www.clari5.com/">clari5.com</a>, <a href="https://support.claude.com/en/articles/9547008-share-artifacts">Claude sharing rules</a>, <a href="https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills">skill-creator</a>, <a href="https://code.claude.com/docs/en/install">Claude Code install</a>.</p>
+</section>
+</main>
+<script>
+var btns=document.querySelectorAll('#filters button');
+btns.forEach(function(b){b.onclick=function(){btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.story').forEach(function(s){s.style.display=(b.dataset.r==='all'||s.dataset.r===b.dataset.r)?'':'none'})}});
+function calc(){var d=+document.getElementById('d').value,t=+document.getElementById('t').value,z=+document.getElementById('z').value,x=+document.getElementById('x').value;document.getElementById('score').textContent=((d+t)*10/(z*x)).toFixed(1);document.getElementById('flag').textContent=d===5?'· Goes first if it is a compliance item':''}
+document.querySelectorAll('#cats button').forEach(function(b,_,all){b.onclick=function(){all.forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('catd').textContent=b.dataset.d}});
+document.getElementById('srcq').oninput=function(){var q=this.value.toLowerCase();document.querySelectorAll('#src tr').forEach(function(r,i){if(i)r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
+['d','t','z','x'].forEach(function(i){document.getElementById(i).onchange=calc});calc();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'neutral',securityLevel:'strict'})}</script>
+</body>
+</html>

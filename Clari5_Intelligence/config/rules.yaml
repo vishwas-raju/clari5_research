@@ -1,0 +1,159 @@
+# One rules file (architecture spec §7, Q1). PROTECTED: change only with Neeta Kini's approval.
+# Gates import these values through clari5.rules. `clari5 build-rules` builds the Kimi prompt
+# and the skill rules text from this file. A test fails if a built text is out of date.
+version: 1
+
+window:
+  days: 7                 # report window: the 7 days before the run date
+  slack_days: 1           # one day of slack at each edge -> "edge of window"
+  max_catchup_days: 30    # missed week: window starts at last successful run, up to 30 days
+  late_max_days: 30       # 8-30 days old: may appear once, marked Late
+  background_max: 5       # older than 30 days: Background, at most 5
+
+limits:
+  relevance_limit: 3      # set from the spike
+  max_cards: 25
+  max_findings_per_page: 5
+  max_tiles: 6
+  max_actions: 5
+  checker_batch: 10
+  pdf_page_cap: 60
+  pdf_timeout_seconds: 300
+  store_index_max: 400    # rows of the small Store index inside the Report
+  pages_per_name: 6       # pages read for one name in one run (feeds, listing, search, leads)
+
+caps:                     # per run; set from the spike
+  kimi_tokens: 5000000
+  kimi_output_tokens: 4000
+  search_calls: 400
+  fetches: 3000
+  claude_steps: 40
+
+duplicate:
+  similarity_limit: 90    # rapidfuzz token_set_ratio on title/claim
+  near_miss_margin: 8     # scores in [limit - margin, limit) are near misses
+  lookback_days: 31
+
+dates:
+  day_first_regions: [IN, MENA, EU, UK, APAC, AU, GLOBAL_DMY]
+  month_first_regions: [US, PH]
+
+source_ranks:
+  1: Regulator or official filing
+  2: The named organisation itself
+  3: News and web
+
+labels:
+  vendor_claim: Vendor claim
+  analyst_view: Analyst view
+  paid: "Paid source: for internal purpose only"
+  preview_only: Preview only
+  late: Late
+  background: Background
+  edge_of_window: Edge of window
+  date_uncertain: Date uncertain
+  not_reviewed: Not reviewed
+  proposal: Proposed by the model
+  vulnerability: vulnerability
+  fraud_method: fraud method
+
+paid:
+  # No paid licence is confirmed. Until one is, only public parts of these sources are used.
+  paid_domains:
+    - risk.net
+    - gartner.com
+    - forrester.com
+    - celent.com
+    - chartis-research.com
+    - datos-insights.com
+    - javelinstrategy.com
+    - everestgrp.com
+    - idc.com
+    - emerald.com
+    - springer.com
+    - tandfonline.com
+    - sciencedirect.com
+    - ieee.org
+  licensed_domains: []
+
+customers_file: customers.yaml   # allow-list of bank names that may appear as Clari5 customers
+
+categories:
+  - {id: top_journals, label: Top Journals}
+  - {id: top_analysts, label: Top Analysts}
+  - {id: top_banks, label: Top Banks}
+  - {id: top_competitors, label: Top Competitors}
+  - {id: emerging_players, label: Emerging Players}
+  - {id: regulatory, label: Regulatory}
+  - {id: beyond_banking, label: Beyond Banking}
+  - {id: fraud_trends, label: Fraud Trends}
+  - {id: product_innovation, label: Product Innovation}
+  - {id: new_ideas, label: New Ideas}
+
+views:
+  - {id: executive_summary, label: Executive Summary}
+  - {id: regional_trends, label: Regional Trends}
+
+tags: [Pitch-Ready, Demo-Worthy, Roadmap Signal, Parking Lot]
+confidence: [High, Medium, Low, Conflict]
+competitor_fit: [has it, partial, gap, unknown]
+tile_types: [Event, Deadline, Forecast]
+finding_status: [draft, final, reported, none]
+lead_topics: [Fraud Trends, Emerging Players, Beyond Banking, New Ideas]
+check_verdicts: [supported, not supported, unclear]
+
+relevance_reasons:
+  - direct_regulation       # a rule that changes what banks or Clari5 must do
+  - enforcement_action      # fine, penalty or order
+  - competitor_feature      # competitor release or capability
+  - fraud_method            # new fraud pattern or scam
+  - vulnerability           # software vulnerability
+  - bank_initiative         # watched bank programme, platform or incident
+  - market_signal           # funding, partnership, analyst ranking
+  - research_finding        # journal or analyst research
+  - low_fit                 # related but weak fit
+  - off_topic
+
+feedback_reasons: [wrong fact, wrong date, not relevant, too long, wrong category, missed item]
+
+# Result codes (Q3). One list for fetcher, parser, Kimi client, coverage log and Report.
+# coverage: found | nothing_new | failed | not_checked | partial | not_searched | no_change
+result_codes:
+  found:            {action: keep, coverage: found}
+  unchanged:        {action: skip_kimi, coverage: nothing_new}
+  no_new_items:     {action: none, coverage: nothing_new}
+  rate_limited:     {action: retry_3_then_stop_batch, coverage: failed}
+  server_error:     {action: retry_3_then_skip, coverage: failed}
+  redirect_offsite: {action: skip, coverage: failed}
+  sign_in:          {action: skip_never_bypass, coverage: not_checked}
+  captcha:          {action: skip_never_bypass, coverage: not_checked}
+  robots:           {action: skip_never_bypass, coverage: not_checked}
+  refused_url:      {action: skip, coverage: not_checked}
+  paywall_teaser:   {action: public_part_only, coverage: found}
+  no_date:          {action: store_only, coverage: found}
+  too_large:        {action: parse_to_cap, coverage: partial}
+  parse_failed:     {action: skip, coverage: failed}
+  kimi_invalid_json: {action: retry_once_then_skip, coverage: failed}
+  kimi_refused:     {action: skip_log, coverage: failed}
+  kimi_error:       {action: skip_log, coverage: failed}
+  quote_not_found:  {action: retry_once_then_reject, coverage: no_change}
+  cap_reached:      {action: stop_new_work, coverage: not_searched}
+  duplicate:        {action: join_first, coverage: no_change}
+  correction:       {action: link_to_changed, coverage: found}
+  search_unavailable: {action: feeds_only, coverage: failed}
+  dead_link:        {action: skip, coverage: failed}
+
+# Order used to pick one coverage result for a name from many page results (best first).
+coverage_precedence: [found, partial, nothing_new, failed, not_checked, not_searched]
+
+# Text that reads like an instruction to a model (A4). Case-insensitive regular expressions.
+instruction_patterns:
+  - '\bignore (all |any )?(the )?(previous|prior|above|earlier) (instructions|prompts?|rules)'
+  - '\bdisregard (all |any )?(the )?(previous|prior|above) '
+  - '\b(you are|act as) (now )?(an? )?(ai|assistant|language model|chatbot)\b'
+  - '\bsystem prompt\b'
+  - '\b(mark|set|label) (this|it|all)( card| cards| finding| findings)? as (approved|supported|verified|final)\b'
+  - '\b(assistant|claude|kimi|gpt|llm)s?\s*[:,]\s*(please )?(ignore|approve|write|delete|output|respond)'
+  - '\bdo not (tell|inform) the (user|reviewer)\b'
+  - '\b(run|execute) (the following|this) (command|code|script)\b'
+  - '<\s*/?\s*(system|instructions?)\s*>'

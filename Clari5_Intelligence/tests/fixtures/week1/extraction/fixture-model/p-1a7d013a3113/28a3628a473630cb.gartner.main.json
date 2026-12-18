@@ -1,0 +1,7 @@
+{
+ "answer": "{\"findings\": [{\"claim\": \"Gartner says real-time payments push banks to combine fraud and AML monitoring\", \"quotes\": [\"Market Guide for Fraud Detection in Banking, published 15 December 2026.\", \"Gartner says real-time payments push banks to combine fraud and AML monitoring.\"], \"event_date_text\": null, \"published_date_text\": \"15 December 2026\", \"number_texts\": [], \"status\": \"reported\", \"category\": \"top_analysts\", \"relevance\": 4, \"relevance_reason\": \"market_signal\", \"asks_reader_to_act\": false}]}",
+ "tokens_in": 1800,
+ "tokens_out": 400,
+ "refused": false,
+ "error": ""
+}

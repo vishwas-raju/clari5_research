@@ -1,0 +1,7 @@
+{
+ "answer": "{\"findings\": [{\"claim\": \"MAS proposed that banks share phishing scam losses with customers\", \"quotes\": [\"The Monetary Authority of Singapore on 16 December 2026 issued a consultation paper proposing that banks share losses from phishing scams with customers.\"], \"event_date_text\": \"16 December 2026\", \"published_date_text\": null, \"number_texts\": [], \"status\": \"draft\", \"category\": \"regulatory\", \"relevance\": 5, \"relevance_reason\": \"direct_regulation\", \"asks_reader_to_act\": false}]}",
+ "tokens_in": 1800,
+ "tokens_out": 400,
+ "refused": false,
+ "error": ""
+}

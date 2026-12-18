@@ -1,0 +1,10 @@
+[
+ {
+  "tool": "write_lead",
+  "args": {
+   "url": "https://www.finextra.com/news/deepfake-voice-scams",
+   "topic": "Fraud Trends",
+   "confidence": "Medium"
+  }
+ }
+]

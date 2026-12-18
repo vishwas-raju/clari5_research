@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Clari5 FinCrime Market Intelligence – W/E 07 Mar 2026</title>
+<style>
+  :root {
+    --primary:#1a237e;--accent:#0d47a1;--green:#1b5e20;--amber:#e65100;--red:#b71c1c;
+    --teal:#006064;--purple:#4a148c;--grey:#f5f5f5;--border:#e0e0e0;
+    --pitch:#1b5e20;--demo:#0d47a1;--roadmap:#e65100;--parking:#616161;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:#212121;font-size:14px;}
+  header{background:linear-gradient(135deg,#1a237e,#283593);color:#fff;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;}
+  header h1{font-size:1.35rem;font-weight:700;letter-spacing:.3px;}
+  header span{font-size:.8rem;opacity:.8;}
+  .badge-logo{background:#fff;color:#1a237e;font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:20px;}
+  /* TABS */
+  .tab-bar{display:flex;flex-wrap:wrap;background:#e8eaf6;border-bottom:2px solid #c5cae9;padding:0 10px;}
+  .tab-btn{padding:10px 14px;font-size:.78rem;font-weight:600;cursor:pointer;border:none;background:transparent;color:#3949ab;border-bottom:3px solid transparent;white-space:nowrap;}
+  .tab-btn:hover{background:#c5cae9;border-radius:6px 6px 0 0;}
+  .tab-btn.active{color:#1a237e;border-bottom:3px solid #1a237e;background:#fff;}
+  .tab-content{display:none;padding:20px 24px;}
+  .tab-content.active{display:block;}
+  /* CARDS */
+  .card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;}
+  .card-title{font-weight:700;font-size:.92rem;color:#1a237e;}
+  .badges{display:flex;flex-wrap:wrap;gap:5px;}
+  .badge{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;}
+  .b-pitch{background:#c8e6c9;color:#1b5e20;}
+  .b-demo{background:#bbdefb;color:#0d47a1;}
+  .b-roadmap{background:#ffe0b2;color:#e65100;}
+  .b-parking{background:#f5f5f5;color:#616161;border:1px solid #ccc;}
+  .b-region{background:#e8eaf6;color:#283593;}
+  .b-tier{background:#fce4ec;color:#880e4f;}
+  .section-label{font-size:.7rem;font-weight:700;color:#9e9e9e;text-transform:uppercase;margin-bottom:4px;}
+  .insight-text{font-size:.88rem;line-height:1.55;color:#424242;margin-bottom:6px;}
+  .implication{background:#f3f4ff;border-left:3px solid #3f51b5;padding:7px 10px;border-radius:0 6px 6px 0;font-size:.83rem;margin-bottom:6px;}
+  .action{background:#f1fff3;border-left:3px solid #43a047;padding:7px 10px;border-radius:0 6px 6px 0;font-size:.83rem;}
+  .source-line{font-size:.72rem;color:#9e9e9e;margin-bottom:6px;}
+  /* EXEC SUMMARY */
+  .signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:18px;}
+  .signal-box{border-radius:10px;padding:14px;text-align:center;color:#fff;}
+  .sig-red{background:linear-gradient(135deg,#c62828,#e53935);}
+  .sig-amber{background:linear-gradient(135deg,#e65100,#f57c00);}
+  .sig-blue{background:linear-gradient(135deg,#0d47a1,#1565c0);}
+  .sig-green{background:linear-gradient(135deg,#1b5e20,#2e7d32);}
+  .sig-purple{background:linear-gradient(135deg,#4a148c,#6a1b9a);}
+  .sig-teal{background:linear-gradient(135deg,#006064,#00838f);}
+  .signal-box .sig-num{font-size:2rem;font-weight:800;}
+  .signal-box .sig-label{font-size:.72rem;opacity:.9;margin-top:4px;}
+  .top-signals{margin-bottom:18px;}
+  .ts-item{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:8px;background:#f9f9ff;border:1px solid #e8eaf6;margin-bottom:8px;}
+  .ts-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+  .dot-red{background:#e53935;} .dot-amber{background:#f57c00;} .dot-blue{background:#1565c0;} .dot-green{background:#2e7d32;}
+  /* SECTION HEADERS */
+  .section-header{background:#e8eaf6;border-radius:8px;padding:8px 14px;margin-bottom:14px;font-weight:700;color:#1a237e;font-size:.95rem;}
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;font-size:.82rem;}
+  th{background:#e8eaf6;color:#1a237e;padding:8px 10px;text-align:left;font-weight:700;}
+  td{padding:7px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top;}
+  tr:hover td{background:#fafafa;}
+  /* REGION TABS */
+  .rtab-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+  .rtab{padding:5px 14px;border-radius:16px;font-size:.78rem;font-weight:600;cursor:pointer;border:2px solid #c5cae9;background:#fff;color:#3949ab;}
+  .rtab.active{background:#1a237e;color:#fff;border-color:#1a237e;}
+  .rcontent{display:none;} .rcontent.active{display:block;}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div style="font-size:.7rem;opacity:.7;margin-bottom:3px;">STRATEGIC BUSINESS INTELLIGENCE</div>
+    <h1>🔍 FinCrime Market Intelligence Dashboard</h1>
+    <span>Week Ending: 07 March 2026 &nbsp;|&nbsp; Powered by Clari5 Intelligence Engine</span>
+  </div>
+  <div class="badge-logo">CLARI5</div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('exec')">📊 Executive Summary</button>
+  <button class="tab-btn" onclick="showTab('journals')">📰 Top Journals</button>
+  <button class="tab-btn" onclick="showTab('analysts')">🔬 Top Analysts</button>
+  <button class="tab-btn" onclick="showTab('banks')">🏦 Top Banks</button>
+  <button class="tab-btn" onclick="showTab('competitors')">⚔️ Top Competitors</button>
+  <button class="tab-btn" onclick="showTab('emerging')">🚀 Emerging Players</button>
+  <button class="tab-btn" onclick="showTab('regulatory')">⚖️ Regulatory</button>
+  <button class="tab-btn" onclick="showTab('beyond')">🌐 Beyond Banking</button>
+  <button class="tab-btn" onclick="showTab('fraud-trends')">🎯 Fraud Trends</button>
+  <button class="tab-btn" onclick="showTab('product')">💡 Product Innovation</button>
+  <button class="tab-btn" onclick="showTab('regional')">🗺️ Regional Trends</button>
+  <button class="tab-btn" onclick="showTab('ideas')">🌟 New Ideas</button>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 1: EXECUTIVE SUMMARY ═══════════════════════════════════ -->
+<div id="exec" class="tab-content active">
+  <div class="section-header">📊 Week's Intelligence Snapshot — 7 Key Signals</div>
+  <div class="signal-grid">
+    <div class="signal-box sig-red"><div class="sig-num">$40B</div><div class="sig-label">Projected AI-Enabled Fraud Losses by 2027 (Deloitte)</div></div>
+    <div class="signal-box sig-amber"><div class="sig-num">1 in 4</div><div class="sig-label">Americans received AI Deepfake Voice Call (Hiya, Mar 2026)</div></div>
+    <div class="signal-box sig-blue"><div class="sig-num">82.5%</div><div class="sig-label">FIs using AI for Transaction Monitoring (INFORM Survey)</div></div>
+    <div class="signal-box sig-green"><div class="sig-num">Jul '26</div><div class="sig-label">RBI New Digital Fraud Protection Rules Effective</div></div>
+    <div class="signal-box sig-purple"><div class="sig-num">$80M</div><div class="sig-label">FinCEN Historic Penalty on Canaccord Genuity (Mar 2026)</div></div>
+    <div class="signal-box sig-teal"><div class="sig-num">Sep '26</div><div class="sig-label">CBUAE CB Law 2025 Full Compliance Deadline</div></div>
+  </div>
+  <div class="section-header">🚨 Top Intelligence Signals This Week</div>
+  <div class="top-signals">
+    <div class="ts-item"><div class="ts-dot dot-red"></div><div><strong>AI Voice Deepfakes at Scale:</strong> Hiya's State of the Call 2026 (Mar 2) reports 1 in 4 Americans received an AI deepfake voice call in 12 months. 67% demand telecom carrier liability. Global consumer losses at $442B. <span class="badge b-pitch">Pitch-Ready</span></div></div>
+    <div class="ts-item"><div class="ts-dot dot-red"></div><div><strong>RBI July 2026 Digital Fraud Rules:</strong> Draft Third Amendment Directions cover UPI, mobile, internet banking fraud protection. Compensation mechanism for losses up to ₹50,000 introduced. <span class="badge b-pitch">Pitch-Ready</span></div></div>
+    <div class="ts-item"><div class="ts-dot dot-amber"></div><div><strong>CBUAE SMS OTP Ban Now In Effect (Mar 2026):</strong> All UAE banks must replace SMS/email OTPs with biometric MFA. Transition to adaptive SCA. Full CB Law 2025 compliance due Sep 2026. <span class="badge b-pitch">Pitch-Ready</span></div></div>
+    <div class="ts-item"><div class="ts-dot dot-amber"></div><div><strong>Behavioral Biometrics = #1 AI Co-Pilot:</strong> INFORM survey finds 56.25% of FIs name behavioral biometrics as most critical AI supplement for fraud. Surge in 3-5 year investment interest. <span class="badge b-demo">Demo-Worthy</span></div></div>
+    <div class="ts-item"><div class="ts-dot dot-blue"></div><div><strong>FaaS Economy Industrialises Fraud:</strong> Fraud-as-a-Service subscriptions from $50/month give low-skill criminals enterprise-grade mule networks, phishing kits, and synthetic ID tools. <span class="badge b-roadmap">Roadmap Signal</span></div></div>
+    <div class="ts-item"><div class="ts-dot dot-blue"></div><div><strong>BioCatch Scout — Network-Level Mule Detection:</strong> BioCatch's graph intelligence detects 98% of active mule accounts before existing systems. Defines the new battleground in FinCrime tech. <span class="badge b-pitch">Pitch-Ready</span></div></div>
+    <div class="ts-item"><div class="ts-dot dot-green"></div><div><strong>Sardine AI Series C — $70M:</strong> AI-native fraud prevention for fintechs raises $70M, nearly doubling customer base. Sequoia-backed. Signals strong market for embedded fraud intelligence. <span class="badge b-roadmap">Roadmap Signal</span></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 2: TOP JOURNALS ═══════════════════════════════════ -->
+<div id="journals" class="tab-content">
+  <div class="section-header">📰 Insights from Top FinCrime Journals & Research Publications</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Behavioral Biometrics: The New First Line of Defense</div>
+      <div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Global</span></div>
+    </div>
+    <div class="source-line">Source: INFORM Industry Survey / FINCHANNEL (Mar 2026) — Type: Tech Publication / Industry Survey</div>
+    <div class="section-label">Insight</div>
+    <p class="insight-text">A major international survey of 88 financial institution professionals found that 56.25% identify behavioral biometrics as the most critical AI supplement for combating financial crime, driven by the technology's ability to detect account takeover, man-in-the-browser attacks, bot activity, remote-access fraud, and social-engineering-driven transactions in real time. AI adoption for transaction monitoring now stands at 82.5%, with AML at 71.25%.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Behavioral biometrics is no longer a differentiator — it is a baseline expectation. Clari5's platform must embed a behavioral intelligence layer to stay competitive and addressable across customer segments.</div>
+    <div class="action">🎯 <strong>Action:</strong> Develop or partner to embed a behavioral biometrics module within Clari5's existing transaction monitoring engine. Position as an integrated "Digital DNA" risk layer for APAC and MENA banks.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Telco-Bank Intelligence Fusion: SIM-Swap + Real-Time Payment Convergence</div>
+      <div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">APAC / Europe</span></div>
+    </div>
+    <div class="source-line">Source: SilentEight AML Trends Blog (2025 Q4) — Type: Industry Analysis</div>
+    <div class="section-label">Insight</div>
+    <p class="insight-text">Financial institutions are now integrating telco signals — including SIM-swap data and device telemetry — directly into AML and fraud detection engines in real time. When a telecom detects a SIM-swap coinciding with a high-value instant payment from a new device, the combined signal blocks the transaction before funds reach a mule account. This blending of fraud, AML, and telecom data represents a new layer of cross-domain intelligence.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Banks are actively seeking telco data partnerships to enrich their fraud detection. Clari5 can differentiate by building a Telco Intelligence Connector as part of its data orchestration layer.</div>
+    <div class="action">🎯 <strong>Action:</strong> Design a telco data ingestion API (SIM-swap, device churn, number porting events) that Clari5 can offer as a premium enrichment layer to Indian and MENA banks where SIM fraud is rampant.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Hybrid Threats: State-Sponsored + Cybercriminal + Organised Crime Convergence</div>
+      <div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-region">Global</span></div>
+    </div>
+    <div class="source-line">Source: SilentEight AML Blog / Risk.net — Type: Industry Analysis</div>
+    <div class="section-label">Insight</div>
+    <p class="insight-text">2025-2026 has seen state-sponsored actors, cybercriminals, and organised crime groups converging. Ransomware proceeds, sanctions evasion, and money laundering no longer operate as separate risk categories — they form a single cross-border financial crime ecosystem. This blurs existing typology frameworks used by transaction monitoring systems.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Traditional rule-based typologies are no longer sufficient. A hybrid-threat detection module must unify crypto, wire, and sanctions signals into a single risk score.</div>
+    <div class="action">🎯 <strong>Action:</strong> Explore a "Threat Fusion" scenario engine within Clari5 that links ransomware payment patterns, sanctions watchlists, and AML indicators into a unified risk narrative.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Healthcare Payments as New AML Frontier</div>
+      <div class="badges"><span class="badge b-parking">Parking Lot</span><span class="badge b-region">US / Global</span></div>
+    </div>
+    <div class="source-line">Source: FinTech Global / Flagright (Mar 3, 2026) — Type: Industry News</div>
+    <div class="section-label">Insight</div>
+    <p class="insight-text">Healthcare payments have emerged as a major AML vulnerability. The US DOJ's largest-ever healthcare fraud takedown charged 324 individuals in schemes involving $14.6B in false claims. Proceeds were laundered through shell companies, cryptocurrency, and offshore transfers. Telehealth billing platforms and pharmaceutical payment networks are now being exploited to move illicit funds under the cover of legitimate medical transactions.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> This is a signal to build cross-vertical AML intelligence applicable beyond banking — particularly relevant for government health payment systems in India and MENA.</div>
+    <div class="action">🎯 <strong>Action:</strong> Monitor this space for future product extension. Consider a vertical AML module for government and healthcare payment platforms as a new revenue stream.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 3: TOP ANALYSTS ═══════════════════════════════════ -->
+<div id="analysts" class="tab-content">
+  <div class="section-header">🔬 Insights from Top Analyst Firms</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Fraud Detection & Prevention Market: $47.7B by 2028 (Market Reports)</div>
+      <div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Global</span></div>
+    </div>
+    <div class="source-line">Source: Multiple Analyst Aggregators — Type: Market Intelligence</div>
+    <div class="section-label">Insight</div>
+    <p class="insight-text">The global fraud detection and prevention market is projected to reach $47.7 billion by 2028. AI adoption for transaction monitoring (82.5%), AML (71.25%), and anomaly detection (61.25%) signals a strong platform-centric buying pattern at financial institutions. IDC MarketScape 2024 named NICE Actimize a leader in enterprise fraud solutions with "best rating for total cost of ownership."</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> The total addressable market is large and growing. Clari5 must compete on AI explainability, total cost of ownership, and regional configurability — areas where global incumbents often fall short in APAC.</div>
+    <div class="action">🎯 <strong>Action:</strong> Commission a Clari5 ROI benchmark document comparing total cost of ownership against NICE Actimize and Feedzai for Indian and MENA deployments. Use in enterprise pitches.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Javelin / Datos Insights: Synthetic Identity Now #1 Threat for Digital Account Opening</div>
+      <div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Global</span></div>
+    </div>
+    <div class="source-line">Source: Alloy 2026 State of Fraud Report / Datos Insights — Type: Analyst Report</div>
+    <div class="section-label">Insight</div>
+    <p class="insight-text">Alloy's 2026 State of Fraud Report notes that 8.3% of digital account creations were flagged as suspicious, with 44% of financial institutions ranking synthetic identities as their top threat. Fraudsters are now combining stolen real data with fabricated details to build fake personas that appear legitimate, then executing coordinated "bust-out" attacks.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Account Opening Fraud is the new frontier. Clari5 needs a dedicated synthetic identity detection capability at onboarding, not just at the transaction layer.</div>
+    <div class="action">🎯 <strong>Action:</strong> Build or integrate a Synthetic Identity Detection module within Clari5's onboarding flow — combining document intelligence, behavioral signals at registration, and network graph analysis to flag fabricated identities.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Gartner/Forrester: Fraud-AML Convergence Is Now a Buying Criterion</div>
+      <div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">Global</span></div>
+    </div>
+    <div class="source-line">Source: Market trends / Feedzai-NICE comparisons — Type: Analyst Intelligence</div>
+    <div class="section-label">Insight</div>
+    <p class="insight-text">Enterprise buyers are shifting to unified fraud + AML platforms. Feedzai's RiskOps single-platform vs. NICE Actimize's dual-platform (X-Sight + Xceed) debate signals that "convergence" is a major procurement differentiator in 2026. Buyers want a single entity risk model that links fraud, AML, KYC, and case management.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Clari5's all-in-one architecture is a natural strength. This convergence buying trend is a major opportunity to position Clari5 as the unified platform alternative to multi-vendor stacks.</div>
+    <div class="action">🎯 <strong>Action:</strong> Develop a "One Platform" Clari5 messaging framework explicitly addressing the Fraud+AML convergence trend. Target RFPs that currently evaluate Feedzai or NICE Actimize in India and APAC.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Digital KYC Verification Stack Market Reaches $12.7B in 2026</div>
+      <div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-region">Global</span></div>
+    </div>
+    <div class="source-line">Source: FinCrime Central / Market Data (2026) — Type: Market Intelligence</div>
+    <div class="section-label">Insight</div>
+    <p class="insight-text">The Digital KYC Verification Stack market has reached $12.7 billion in 2026 as banks adopt biometrics and AI-driven identity verification. This follows the convergence of identity, fraud, and compliance into integrated onboarding platforms.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> KYC + Fraud convergence represents an expansion opportunity for Clari5 into the onboarding intelligence space.</div>
+    <div class="action">🎯 <strong>Action:</strong> Evaluate a "Clari5 Identity Intelligence" module offering risk-based KYC orchestration linked to fraud scoring at account opening.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 4: TOP BANKS ═══════════════════════════════════ -->
+<div id="banks" class="tab-content">
+  <div class="section-header">🏦 Region-Wise Intelligence from Top Banks</div>
+  <div class="rtab-bar">
+    <div class="rtab active" onclick="showRegion('india')">🇮🇳 India</div>
+    <div class="rtab" onclick="showRegion('mena')">🌍 MENA</div>
+    <div class="rtab" onclick="showRegion('apac')">🌏 APAC</div>
+    <div class="rtab" onclick="showRegion('europe')">🇪🇺 Europe</div>
+    <div class="rtab" onclick="showRegion('australia')">🇦🇺 Australia</div>
+  </div>
+
+  <div id="india" class="rcontent active">
+    <div class="card">
+      <div class="card-header"><div class="card-title">RBI Mandates New Fraud Risk Architecture for All Indian Banks (Jul 2026)</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">India</span></div></div>
+      <div class="source-line">Source: The420.in / RBI Draft Guidelines (Mar 2026) — Type: Regulatory Directive</div>
+      <p class="insight-text">The RBI has issued draft Third Amendment Directions under its Responsible Business Conduct framework, effective July 1, 2026. These guidelines tighten security measures for all digital payment channels — UPI, mobile banking, internet banking, cards, ATMs. A compensation mechanism for losses up to ₹50,000 (85% reimbursement) shifts liability to banks. The RBI's February 2026 policy also introduced additional authentication layers specifically for senior citizen UPI users.</p>
+      <div class="implication">⚡ <strong>Implication for Clari5:</strong> This is a compliance-driven demand trigger for all Indian bank customers. Every SBI, HDFC, ICICI, and PSU bank must upgrade fraud detection frameworks before July 2026.</div>
+      <div class="action">🎯 <strong>Action:</strong> Create a "RBI July 2026 Compliance Readiness" kit for Clari5 — a packaged solution covering digital payment fraud monitoring, real-time intervention, and automated compensation reporting. Pitch to all Indian PSU and private banks immediately.</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">SBI, HDFC, ICICI: Demand for AI-Native Fraud Detection Escalating</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">India</span></div></div>
+      <div class="source-line">Source: RBI Master Directions on Fraud Risk / Industry Intelligence — Type: Regulatory + Customer Intel</div>
+      <p class="insight-text">Indian banks are under pressure to upgrade AML and fraud monitoring frameworks following the RBI's revised Master Directions on Fraud Risk, which now requires Board-approved fraud policies covering all fraud sizes (removed the ₹1 crore threshold), mandatory Special Committees for fraud monitoring, and group entity fraud reporting. PSU banks like SBI, Bank of Baroda, and Canara Bank face the highest compliance burden due to scale.</p>
+      <div class="implication">⚡ <strong>Implication for Clari5:</strong> All 10 target Indian banks are compliance buyers right now. Clari5's board-reporting, case management, and fraud monitoring features are directly addressable.</div>
+      <div class="action">🎯 <strong>Action:</strong> Position Clari5's case management and board-level reporting as a turnkey RBI Master Directions compliance module. Lead with PSU banks where compliance urgency is highest.</div>
+    </div>
+  </div>
+
+  <div id="mena" class="rcontent">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Emirates NBD, FAB, Mashreq: CBUAE Forces Biometric MFA and Real-Time Fraud Detection</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">MENA / UAE</span></div></div>
+      <div class="source-line">Source: Norton Rose Fulbright / CBUAE CB Law 2025 — Type: Regulatory</div>
+      <p class="insight-text">The new CBUAE Central Bank Law (Federal Decree-Law No. 6 of 2025) mandates that all UAE financial institutions implement robust fraud prevention and detection mechanisms by September 16, 2026. Requirements include strong authentication, real-time transaction monitoring, breach notification, and social engineering protections. Banks must also phase out SMS OTPs by March 2026 and transition to biometric/app-based MFA. Emirates NBD, FAB, ADCB, and Mashreq face immediate compliance pressure.</p>
+      <div class="implication">⚡ <strong>Implication for Clari5:</strong> UAE banks are in active procurement mode for fraud prevention technology that supports adaptive risk-based authentication and real-time transaction monitoring.</div>
+      <div class="action">🎯 <strong>Action:</strong> Build a CBUAE-compliant fraud detection module positioning Clari5 as an end-to-end platform. Partner with UAE biometrics vendors to offer a bundled SCA + transaction monitoring solution.</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Saudi National Bank, Al Rajhi, Riyad Bank: Instant Payments + Scam Fraud Growth Driving Investment</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">MENA / KSA</span></div></div>
+      <div class="source-line">Source: Market Intelligence — Type: Customer Intel</div>
+      <p class="insight-text">MENA banks are investing heavily due to instant payments growth (Saudi Arabia's Sarie real-time payment system) and a surge in scam fraud. UAE's MENAFATF Presidency in 2026 under the Federal Decree Law 10/2025 is pushing enforcement across the region, with KSA, Qatar, and Kuwait following suit on AML/fraud alignment.</p>
+      <div class="implication">⚡ <strong>Implication for Clari5:</strong> The entire MENA banking sector is in a 12-24 month investment cycle for fraud and AML technology. Clari5 has a window to establish itself as the regional platform of choice.</div>
+      <div class="action">🎯 <strong>Action:</strong> Develop an Arabic-language, MENA-configured version of Clari5 with region-specific fraud typologies (investment scams, impersonation, hawala-linked mule detection). Engage Saudi and UAE banks directly.</div>
+    </div>
+  </div>
+
+  <div id="apac" class="rcontent">
+    <div class="card">
+      <div class="card-header"><div class="card-title">DBS, OCBC, UOB: Singapore MAS Pushing Real-Time Payment Fraud Intelligence</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">APAC / Singapore</span></div></div>
+      <div class="source-line">Source: MAS Regulatory Environment / Industry Intelligence — Type: Regulatory + Customer Intel</div>
+      <p class="insight-text">Singapore banks continue to operate under MAS's stringent fraud prevention framework, which includes liability requirements for unauthorized digital payment transactions. DBS, OCBC, and UOB are all investing in behavioral and device intelligence to reduce scam losses, particularly pig-butchering and impersonation scams targeting HNW customers. Singapore and Malaysia have already banned SMS OTPs in banking.</p>
+      <div class="implication">⚡ <strong>Implication for Clari5:</strong> MAS-compliant fraud prevention with behavioral analytics is table stakes for Singapore. Clari5 can differentiate with scam-specific detection intelligence.</div>
+      <div class="action">🎯 <strong>Action:</strong> Develop a Singapore Scam Detection Kit incorporating behavioral signals, network intelligence, and pig-butchering pattern recognition for MAS-regulated banks.</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Commonwealth Bank, Westpac: Australia Tranche 2 AML Reforms July 2026</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Australia</span></div></div>
+      <div class="source-line">Source: AML Watcher Blog (Feb 2026) — Type: Regulatory Intelligence</div>
+      <p class="insight-text">From July 1, 2026, Australia's Tranche 2 AML reforms extend AML/CFT obligations to lawyers, accountants, real estate agents, and other designated non-financial businesses. The rules also modernize transaction monitoring reporting and continuous tracing requirements for financial institutions, increasing pressure on all major Australian banks.</p>
+      <div class="implication">⚡ <strong>Implication for Clari5:</strong> Australian banks face a dual compliance deadline with enhanced monitoring and reporting obligations. This is a new sales entry point.</div>
+      <div class="action">🎯 <strong>Action:</strong> Develop an Australia Tranche 2 Compliance Package for Clari5, targeting Commonwealth Bank, Westpac, and ANZ with enhanced AML monitoring and continuous tracing capabilities.</div>
+    </div>
+  </div>
+
+  <div id="europe" class="rcontent">
+    <div class="card">
+      <div class="card-header"><div class="card-title">HSBC, Barclays, Deutsche Bank: AMLA Supervision + APP Reimbursement Reshaping Fraud Economics</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-region">Europe / UK</span></div></div>
+      <div class="source-line">Source: SilentEight AML Blog / Deutsche Bank Sanctions Probe (Jan 2026) — Type: Industry Analysis</div>
+      <p class="insight-text">The EU's new AML Authority (AMLA), with its first Executive Director appointed in July 2025, has begun convergence reviews and direct supervision planning for ~40 high-risk institutions starting 2028. Deutsche Bank offices were raided in January 2026 regarding sanctions compliance. UK's APP Reimbursement scheme has shifted fraud liability back to banks, making mule detection and scam prevention core compliance obligations — no longer just fraud team priorities.</p>
+      <div class="implication">⚡ <strong>Implication for Clari5:</strong> European banks are building mule detection and real-time scam prevention as mandatory capabilities. Clari5's mule detection capabilities are relevant here.</div>
+      <div class="action">🎯 <strong>Action:</strong> Build AMLA-ready AML reporting templates into Clari5 and position Clari5's mule detection module for UK banks facing APP Reimbursement liability.</div>
+    </div>
+  </div>
+
+  <div id="australia" class="rcontent">
+    <div class="card">
+      <div class="card-header"><div class="card-title">AUSTRAC-Led Enforcement: Australian Banks Intensifying AML Technology Investment</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-region">Australia</span></div></div>
+      <div class="source-line">Source: AML Trends / AUSTRAC Enforcement Environment — Type: Regulatory Intelligence</div>
+      <p class="insight-text">Australia's AUSTRAC continues to be one of the world's most active AML enforcement bodies. Major Australian banks — Commonwealth Bank, Westpac, NAB — have all faced AUSTRAC enforcement actions in recent years and are building next-generation AML monitoring infrastructure. Macquarie Bank is expanding its global presence with heightened compliance requirements.</p>
+      <div class="implication">⚡ <strong>Implication for Clari5:</strong> AUSTRAC-mandated enhancements create a procurement cycle every 18-24 months. Clari5 can position as a modern AML platform replacing legacy infrastructure.</div>
+      <div class="action">🎯 <strong>Action:</strong> Engage Australian bank compliance teams through regulatory events and AUSTRAC guidance briefings. Position Clari5 as AUSTRAC-ready with real-time suspicious matter reporting.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 5: TOP COMPETITORS ═══════════════════════════════════ -->
+<div id="competitors" class="tab-content">
+  <div class="section-header">⚔️ Competitor Intelligence Tracker</div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">BioCatch — Scout: Network-Level Mule Detection via Behavioral Graph Intelligence</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span></div></div>
+    <div class="source-line">Source: Biometric Update / BioCatch Press Release — Type: Competitor Release</div>
+    <p class="insight-text">BioCatch launched Scout, a link analysis technology that overlays its behavioral biometrics with graph intelligence to detect clusters of connected mule accounts, devices, and individuals. The system claims to identify 98% of active mule accounts before existing detection systems and 70% of new mule accounts before the first transfer. This directly competes in the network intelligence space that was previously owned by vendors like Quantexa and Nasdaq Verafin.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> BioCatch is expanding from behavioral layer into network/graph fraud intelligence — Clari5's core territory. This is a competitive threat to Clari5's mule detection positioning.</div>
+    <div class="action">🎯 <strong>Action:</strong> Accelerate Clari5's graph-based mule network detection capability. Develop a comparative battlecard positioning Clari5 vs. BioCatch Scout on detection accuracy, integration depth, and pricing for APAC/MENA banks.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">NICE Actimize — GoTyme Bank Philippines Deal + X-Sight Platform Expansion</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span></div></div>
+    <div class="source-line">Source: Biometric Update / PeerSpot Intelligence — Type: Competitor Deal + Platform</div>
+    <p class="insight-text">NICE Actimize signed GoTyme Bank (Philippines) for its full AML, fraud, suspicious activity monitoring, customer due diligence, and sanctions screening suite. NICE's X-Sight cloud platform, which connects over 75 partner solutions through a marketplace ecosystem, is growing market share in APAC. However, NICE Actimize's mindshare in AML dropped from 19.5% to 8.9% year-over-year, suggesting a competitive opening.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> NICE is actively targeting digital banks in Southeast Asia. NICE's declining AML mindshare signals that the market is looking for alternatives. Clari5 should intercept these evaluation cycles.</div>
+    <div class="action">🎯 <strong>Action:</strong> Develop a "Clari5 for Digital Banks" package targeting Philippine, Malaysian, and Indonesian neobanks that are evaluating NICE Actimize. Highlight faster deployment, regional expertise, and lower TCO.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Feedzai — Acquires Demyst for Data Orchestration; Launches Unified RiskOps Platform</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span></div></div>
+    <div class="source-line">Source: Feedzai Blog / PeerSpot — Type: Competitor Announcement + M&A</div>
+    <p class="insight-text">Feedzai acquired Demyst to build a single, unified data orchestration system connecting multiple external data sources into its risk engine. Feedzai's RiskOps platform now covers identity verification, fraud prevention, AML, behavioral biometrics, and data orchestration in one platform. Despite this, Feedzai's AML mindshare declined from 11.1% to 7.5%, suggesting execution challenges in multi-capability delivery.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Feedzai is spending aggressively on acquisitions to cover Clari5's integrated platform territory. Their mindshare decline is an opportunity for Clari5 to capture dissatisfied Feedzai prospects.</div>
+    <div class="action">🎯 <strong>Action:</strong> Identify top Feedzai clients in APAC and India. Run a targeted "Clari5 vs. Feedzai" campaign highlighting regional configuration, regulatory compliance depth, and lower integration complexity.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">FICO Falcon — Positioning as Real-Time Payment Fraud Extractor at Scale</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span></div></div>
+    <div class="source-line">Source: PeerSpot / FICO Product Documentation — Type: Competitor Intelligence</div>
+    <p class="insight-text">FICO Falcon Platform markets itself as the world's most intelligent fraud platform, targeting real-time payment fraud by "extracting frauds from real-time payment streams while remaining invisible during legitimate transactions." FICO is widely regarded as customizable but expensive, giving price-sensitive APAC buyers a strong reason to evaluate alternatives.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> FICO's premium pricing is a systemic weakness in price-sensitive markets like India and Southeast Asia. Clari5 can compete on capability parity at significantly lower cost.</div>
+    <div class="action">🎯 <strong>Action:</strong> Develop a "FICO Alternative" positioning document for Clari5, highlighting real-time payment fraud detection with local regulatory compliance and 50-70% lower TCO for APAC deployments.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Sardine AI — $70M Series C, Sequoia-Backed, Fintech-Native Fraud Prevention</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span></div></div>
+    <div class="source-line">Source: Crunchbase News (Feb 2025) / Topstartups.io — Type: Funding / Competitor Intelligence</div>
+    <p class="insight-text">Sardine AI raised a $70M Series C (Sequoia-backed) after nearly doubling its customer base. Sardine targets fintechs and crypto platforms with real-time fraud prevention. With a $2.0B valuation from a 2025 Series C backed by Sequoia, Sardine is becoming a formidable fintech-native competitor in the fraud intelligence space.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Sardine is capturing the fintech and crypto fraud market that Clari5 may not be addressing. This signals an adjacent market opportunity.</div>
+    <div class="action">🎯 <strong>Action:</strong> Evaluate a Clari5 "Fintech Edition" — a lighter, API-first fraud detection product for Indian fintechs, digital wallets, and payment aggregators.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 6: EMERGING PLAYERS ═══════════════════════════════════ -->
+<div id="emerging" class="tab-content">
+  <div class="section-header">🚀 Emerging Players — Next-Gen FinCrime Startups (2024-2026)</div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">BeeSafe AI (YC-Backed) — Real-Time Pig Butchering & Mule Disruption Platform</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: Y Combinator Startups Directory — Type: Emerging Player Intelligence</div>
+    <p class="insight-text">BeeSafe AI is a YC-backed fraud prevention startup that engages fraudsters at the source in real time by extracting deterministic data on mule accounts and attacker infrastructure from pig-butchering and impersonation scams. Its AI system identifies and shuts down fraud channels mid-transaction. The startup has already enabled financial services companies and government agencies to intercept scammers and prevent victim losses.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> BeeSafe AI defines an entirely new category — proactive fraud interception at the source, not just detection at the bank. This is the next wave of scam intelligence.</div>
+    <div class="action">🎯 <strong>Action:</strong> Evaluate partnership or white-labeling BeeSafe AI's scam source intelligence into Clari5's fraud platform. Alternatively, build Clari5 ScamIntel — a scam interception module using network and behavioral signals.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">IVIX — AI-Powered Graph Analytics for Complex Financial Crime Detection ($85M Total Funding)</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: About-Fraud Q3 2025 Funding Report — Type: Emerging Player / Funding</div>
+    <p class="insight-text">IVIX raised $60M Series B (total $85M) to deploy LLMs + graph analytics + public data to uncover illicit offshore assets, layered money-laundering schemes, and cryptocurrency networks. Backed by Insight Partners, Citi Ventures, and Team8. IVIX targets governments and law enforcement for complex financial crime investigation — not traditional bank fraud detection.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> IVIX represents the emerging use of LLM + graph intelligence for financial crime — a category Clari5 can adapt for bank-grade AML investigation tools.</div>
+    <div class="action">🎯 <strong>Action:</strong> Build "Clari5 Investigator" — an AI-assisted investigation module using graph analytics + LLM summarization to help compliance teams build SAR narratives and uncover layered money-laundering schemes.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Sardine AI — Fintech & Crypto-Native Real-Time Fraud Intelligence ($185M Series C, $2B Valuation)</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: Topstartups.io / Crunchbase — Type: Funding Intelligence</div>
+    <p class="insight-text">Sardine AI (Sequoia + YC-backed, $2B valuation) targets fintechs and crypto platforms with real-time fraud prevention. Covers device intelligence, behavioral biometrics, and fraud + AML in one platform. Customer base nearly doubled in 2025.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> The fintech fraud market is underserved by traditional enterprise vendors. Sardine is filling this gap — and Clari5 is losing this segment to agile startups.</div>
+    <div class="action">🎯 <strong>Action:</strong> Launch "Clari5 Fintech Edition" — a cloud-native, API-first fraud intelligence product for Indian fintech companies, UPI payment apps, and BNPL providers. Price aggressively.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">CAF (Brazil) — AI Deepfake Detector + Identity Anti-Fraud (R$50M Funding)</div><div class="badges"><span class="badge b-parking">Parking Lot</span><span class="badge b-region">LATAM / Emerging</span></div></div>
+    <div class="source-line">Source: About-Fraud Q3 2025 — Type: Funding Intelligence</div>
+    <p class="insight-text">CAF, a Brazilian digital identity and anti-fraud startup, raised R$50M to expand AI tools including a "Deepfake Detector," "Image Similarity Check," and "VerifAI Docs." Backed by L4 Venture Builder (B3-linked fund). Signals how deepfake detection is becoming a standalone product category in emerging markets.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Deepfake detection at account opening and during transactions is becoming table stakes. CAF shows this is investable and buildable.</div>
+    <div class="action">🎯 <strong>Action:</strong> Monitor for deepfake detection APIs that could be integrated into Clari5's onboarding and authentication layer — especially for video KYC workflows in India and MENA.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 7: REGULATORY ═══════════════════════════════════ -->
+<div id="regulatory" class="tab-content">
+  <div class="section-header">⚖️ Global Regulatory Intelligence — March 2026</div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">🇮🇳 RBI — Draft Digital Fraud Protection Rules (Effective July 1, 2026)</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-tier">Tier 1</span></div></div>
+    <div class="source-line">Source: The420.in / RBI Draft Directions (Mar 2026) — Type: Regulatory Directive</div>
+    <p class="insight-text">RBI's Third Amendment Directions under Responsible Business Conduct framework cover all digital payment channels. Key requirements: tightened security for UPI/mobile/internet banking, a ₹50,000 compensation mechanism for fraud victims (85% reimbursement within 5 days), and special authentication for senior citizens. Banks that fail to prevent compensable fraud will absorb the loss directly.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Every Indian bank now has a financial incentive (compensation liability) to improve real-time fraud detection. Clari5 reduces bank liability exposure directly.</div>
+    <div class="action">🎯 <strong>Action:</strong> Build a "Clari5 RBI July 2026 Compliance Kit" with pre-packaged rules, compensation reporting workflows, and real-time intervention capabilities. Price as a compliance-risk reduction product, not just a technology product.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">🇦🇪 CBUAE — CB Law 2025 + SMS OTP Ban (Sep 2026 Full Compliance)</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-tier">Tier 1</span></div></div>
+    <div class="source-line">Source: Norton Rose Fulbright / Ashurst / CBUAE (2025-2026) — Type: Regulatory Directive</div>
+    <p class="insight-text">Federal Decree-Law No. 6 of 2025 (CB Law 2025) mandates mandatory anti-fraud mechanisms (strong authentication, real-time transaction monitoring, breach notification, and reporting of fraud patterns) for all UAE banks and insurtechs by September 16, 2026. The June 2025 SMS/email OTP ban deadline was March 2026. Technology service providers facilitating financial services are now within the CBUAE regulatory perimeter for the first time.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> UAE banks are in active compliance procurement. Any vendor offering "CBUAE CB Law 2025 compliance" is an immediate shortlist candidate.</div>
+    <div class="action">🎯 <strong>Action:</strong> Certify Clari5 against CBUAE CB Law 2025 fraud prevention requirements. Produce a compliance alignment document and position Clari5 as a CBUAE-ready platform for UAE bank procurement teams.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">🇺🇸 FinCEN — $80M Historic Penalty + Whistleblower Fraud Portal Launched</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-tier">Tier 1</span></div></div>
+    <div class="source-line">Source: FinCEN.gov (Mar 6, 2026) — Type: Regulatory Enforcement</div>
+    <p class="insight-text">FinCEN assessed a historic $80M penalty against Canaccord Genuity LLC for Securities Fraud-related Bank Secrecy Act violations. FinCEN also launched a dedicated Whistleblower Tips webpage for fraud, money laundering, and sanctions violations. Both actions signal escalating enforcement standards globally.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Large global banks operating in the US must demonstrate BSA/AML compliance rigorously. Clari5's compliance reporting capabilities are a selling point for global banks.</div>
+    <div class="action">🎯 <strong>Action:</strong> Ensure Clari5's SAR/STR reporting module is aligned with FinCEN reporting formats for US-connected banking operations. Add to enterprise sales collateral.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">🇦🇺 Australia — Tranche 2 AML Reforms Effective July 1, 2026</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-tier">Tier 1</span></div></div>
+    <div class="source-line">Source: AML Watcher Blog (Feb 2026) / AUSTRAC — Type: Regulatory Directive</div>
+    <p class="insight-text">Australia's Tranche 2 AML reforms extend obligations to lawyers, accountants, real estate agents, and other designated non-financial businesses from July 1, 2026. Banks must also modernize transaction monitoring reporting standards and continuous transaction tracing. The reforms include updated SAR/SMR formats and enhanced CDD requirements.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Tranche 2 creates a new market of non-bank entities that need AML monitoring technology — a potential expansion market for Clari5.</div>
+    <div class="action">🎯 <strong>Action:</strong> Develop a lightweight "Clari5 Tranche 2 AML" product for non-bank designated entities in Australia. This is a new addressable market segment.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">🇪🇺 EU AMLA — Moving from Planning to Active Supervision (2026)</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-tier">Tier 1</span></div></div>
+    <div class="source-line">Source: SilentEight Blog / EU AMLA Announcements — Type: Regulatory Intelligence</div>
+    <p class="insight-text">The EU's AML Authority (AMLA) has published its first Annual Work Programme, issued convergence reviews, and signed cooperation agreements. Direct supervision of ~40 high-risk EU institutions begins 2028. AMLA is shaping expectations now through guidelines and data requests. Beneficial ownership harmonization is a top priority across all EU member states.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> European banks are starting AMLA readiness programs now. Clari5 can build AMLA-aligned AML monitoring and beneficial ownership modules as forward-looking features.</div>
+    <div class="action">🎯 <strong>Action:</strong> Add an "AMLA Readiness" roadmap item to Clari5 covering beneficial ownership data management, convergence review reporting, and cross-border AML information sharing.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 8: BEYOND BANKING ═══════════════════════════════════ -->
+<div id="beyond" class="tab-content">
+  <div class="section-header">🌐 Fraud Innovation Beyond Traditional Banking</div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Telecom: AI Voice Scams Outpacing Network Defenses — Demand for Carrier-Embedded Intelligence</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: Hiya State of the Call 2026 (Mar 2, 2026) — Type: Industry Report</div>
+    <p class="insight-text">Hiya's State of the Call 2026 report found that 1 in 4 Americans received a deepfake voice call in the past 12 months. Americans believe scammers are beating mobile network operators 2-to-1. 67% demand carrier liability for scam losses. American consumers now receive an average of 9.9 unwanted calls per week. Global consumer losses from scams reached $442 billion. Hiya is showcasing AI-powered caller identity solutions at MWC Barcelona 2026.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Telecom operators are being forced into the fraud prevention space — creating a new buyer persona (Telco CTOs/CDOs) for Clari5's fraud intelligence products.</div>
+    <div class="action">🎯 <strong>Action:</strong> Develop a "Clari5 Telco Fraud Intelligence" product — integrating voice call metadata, SIM-swap signals, and device telemetry into a real-time fraud scoring engine for telecom operators and their bank partners in India and MENA.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">E-Commerce: Machine-to-Machine Fraud at Tipping Point — AI Agent Fraud Emerging</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: Experian 2026 Future of Fraud Forecast / Fortune — Type: Analyst Forecast</div>
+    <p class="insight-text">Experian identifies "machine-to-machine mayhem" as the #1 threat in 2026 — cybercriminals blending legitimate AI shopping bots with fraud bots, making behavioral differentiation extremely difficult. 72% of business leaders believe AI-enabled fraud and deepfakes will be top operational challenges. Website cloning via AI tools is overwhelming fraud teams. E-commerce fraud protection companies raised $83.6M in 2025, a 7,181% YoY increase.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Payment platforms and e-commerce companies face the same fraud vectors as banks. Clari5 can extend its fraud detection capabilities into payment gateways and commerce platforms.</div>
+    <div class="action">🎯 <strong>Action:</strong> Build a "Clari5 Payment Gateway Shield" — real-time fraud scoring for e-commerce payment rails, targeting Indian payment aggregators (Razorpay, CCAvenue, PayU).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Crypto: On-Chain Analytics Arms Race — Multi-Chain Laundering Spiking</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: SilentEight AML Blog / TRM Labs 2025 Report — Type: Industry Analysis</div>
+    <p class="insight-text">Cross-chain laundering is spiking, with financial institutions racing to integrate multi-chain blockchain analytics. Vendors are layering AI graph tools to track hops across 5-10 chains simultaneously. Single-chain monitoring is now considered obsolete. A Chainalysis report revealed that $16.1 billion moved through Chinese money laundering networks.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Crypto AML is becoming a requirement for banks with crypto exposure. A Clari5 crypto intelligence module would address this gap.</div>
+    <div class="action">🎯 <strong>Action:</strong> Partner with a crypto analytics vendor (Chainalysis, Elliptic, or TRM Labs) to offer a Clari5 "Crypto AML Intelligence" integration module for banks entering the crypto/stablecoin space.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">iGaming / Gambling: AML Controls Embedded in Platform Design</div><div class="badges"><span class="badge b-parking">Parking Lot</span><span class="badge b-region">Europe / Australia</span></div></div>
+    <div class="source-line">Source: FinCrime Central / AML Intelligence — Type: Industry News</div>
+    <p class="insight-text">AML resilience in iGaming now requires embedded controls, data integrity, and explainable monitoring. Brazil's gambling sector is being mandated to submit AML/CFT policies by March 2026. The Isle of Man fined Shelgeyr Limited £200k for systemic gambling compliance failures. As iGaming platforms expand in Asia and the Middle East, AML obligations are extending to this sector.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> An emerging vertical opportunity — Clari5 could provide AML monitoring for licensed gaming platforms in regulated markets.</div>
+    <div class="action">🎯 <strong>Action:</strong> Place in Parking Lot for now. Evaluate iGaming as a Clari5 vertical expansion in H2 2026 when Indian gaming regulation clarifies.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 9: FRAUD TRENDS ═══════════════════════════════════ -->
+<div id="fraud-trends" class="tab-content">
+  <div class="section-header">🎯 Emerging Fraud Typologies & Modus Operandi — March 2026</div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Fraud-as-a-Service (FaaS): Industrial-Scale Fraud for $50/Month</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: The Paypers 2026 Fraud Forecast — Type: Industry Analysis</div>
+    <p class="insight-text">Fraud in 2026 is fully industrialised. FaaS subscriptions from $50/month give low-skill operators access to enterprise-grade phishing kits, mule networks, automation frameworks, and synthetic identity tools. AI is embedded throughout: deepfake voice/video for investment and romance scams, AI-generated hyper-personalized phishing, autonomous credential stuffing, and adaptive malware. Global consumer scam losses: $442 billion (Global State of Scams 2025).</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Detection must be real-time and adaptive, not rule-based. AI-native detection that adapts to FaaS toolkits is a core product requirement.</div>
+    <div class="action">🎯 <strong>Action:</strong> Build a "FaaS Pattern Library" within Clari5 — updated threat intelligence feeds covering known FaaS toolkits, phishing templates, and mule account fingerprints. Offer as a premium intelligence subscription.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">AI Deepfake Voice + Video: $40B Projected Losses by 2027</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: Hiya State of the Call 2026 / Deloitte / Keepnet (Mar 2026) — Type: Industry Report</div>
+    <p class="insight-text">Global losses from deepfake-enabled fraud topped $200 million in Q1 2025 alone. AI-generated phishing achieves click-through rates 4x higher than human-crafted attacks. Voice cloning now requires just 3-5 seconds of audio. 42.5% of fraud attempts in financial services are now attributed to AI (Signicat). Global AI-enabled fraud losses projected to reach $40 billion by 2027 (Deloitte). 73% of organizations were directly affected by cyber-enabled fraud in 2025 (WEF).</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Voice channel fraud (call centers, IVR, voice banking) is a massive new threat vector. Clari5 needs a voice analytics + deepfake detection capability.</div>
+    <div class="action">🎯 <strong>Action:</strong> Build "Clari5 Voice Shield" — a real-time voice analytics module that detects deepfake calls, voice cloning, and social engineering patterns in banking call centers. Partner with Pindrop or similar voice AI vendors.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Pig Butchering & APP Fraud: Long-Term Social Engineering at Scale</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">APAC / Global</span></div></div>
+    <div class="source-line">Source: The Paypers 2026 / BeeSafe AI / Javelin — Type: Fraud Intelligence</div>
+    <p class="insight-text">Pig-butchering scams (long-term investment fraud via social media grooming) and APP (Authorized Push Payment) fraud are growing fastest among all fraud categories. Fraudsters groom victims over weeks or months via social media and dating apps, extracting six-figure sums. BeeSafe AI (YC) and similar platforms are building proactive interception capabilities targeting these attack chains at the source.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> APP fraud detection requires behavioral signals (unusual payment behavior, new beneficiary patterns, urgency signals) in addition to transaction monitoring. Clari5's detection layer needs APP-specific rules.</div>
+    <div class="action">🎯 <strong>Action:</strong> Develop a "Clari5 APP Fraud Engine" — a specialized module with behavioral signals, payment velocity tracking, new beneficiary risk scoring, and mule account detection designed for UPI, NEFT, and instant payment rails.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Synthetic Identity Fraud: 8.3% of Digital Account Openings Suspicious</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: Alloy 2026 State of Fraud Report — Type: Analyst Report</div>
+    <p class="insight-text">Alloy's report finds 8.3% of digital account creations flagged as suspicious, with 44% of financial institutions ranking synthetic identities as their top threat. Fraudsters combine stolen SSNs or Aadhaar data with fictitious details to build fake personas that evolve over months before a coordinated "bust-out" attack drains credit lines and accounts simultaneously.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Account opening fraud is as high-risk as transaction fraud. Clari5 needs onboarding-phase detection integrated with post-onboarding monitoring for synthetic ID bust-out patterns.</div>
+    <div class="action">🎯 <strong>Action:</strong> Build a Synthetic Identity Detection capability into Clari5 that spans the full customer lifecycle — from onboarding through transaction monitoring — using behavioral, device, and network graph signals.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Mule Networks: 0.3% of All US Accounts Are Active Mule Accounts ($3B/Year)</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">Global</span></div></div>
+    <div class="source-line">Source: BioCatch Research — Type: Competitor Intelligence / Fraud Data</div>
+    <p class="insight-text">BioCatch estimates that 0.3% of all US bank accounts are active mule accounts, translating to approximately $3 billion in fraudulent fund transfers annually. APAC saw a 200% surge in voice scams from 2022-2023. 78% of FIs report concern about their ability to respond to emerging threats. Mule account detection before the first transfer is now the gold standard.</p>
+    <div class="implication">⚡ <strong>Implication for Clari5:</strong> Mule detection is a high-value, demonstrable capability that Clari5 can quantify in dollar terms (e.g., "Clari5 detected X mule accounts before first transfer, preventing ₹Y crore in losses").</div>
+    <div class="action">🎯 <strong>Action:</strong> Build a Clari5 Mule Detection ROI Calculator based on BioCatch's industry data. Position Clari5's network intelligence as detecting mule accounts before the first fraudulent transfer.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 10: PRODUCT INNOVATION ═══════════════════════════════════ -->
+<div id="product" class="tab-content">
+  <div class="section-header">💡 Product Innovation & Feature Launch Intelligence</div>
+
+  <table>
+    <thead>
+      <tr><th>Innovation Area</th><th>Market Signal</th><th>Key Players</th><th>Clari5 Opportunity</th><th>Tag</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Behavioral Biometrics</strong></td>
+        <td>56.25% FIs cite as most critical AI supplement; 3-5yr investment wave incoming</td>
+        <td>BioCatch, Feedzai, INFORM RiskShield</td>
+        <td>Embed Behavioral Intelligence Layer into Clari5 platform</td>
+        <td><span class="badge b-pitch">Pitch-Ready</span></td>
+      </tr>
+      <tr>
+        <td><strong>Network / Graph Intelligence</strong></td>
+        <td>BioCatch Scout detects 98% mule accounts via link analysis. IVIX raises $85M for graph-LLM combo</td>
+        <td>BioCatch Scout, Quantexa, IVIX, Nasdaq Verafin</td>
+        <td>Clari5 Graph Intelligence Engine for mule network detection</td>
+        <td><span class="badge b-pitch">Pitch-Ready</span></td>
+      </tr>
+      <tr>
+        <td><strong>Voice Analytics / Deepfake Detection</strong></td>
+        <td>$40B AI fraud losses by 2027; 1 in 4 Americans targeted. Voice cloning via 3-5 sec audio</td>
+        <td>Pindrop, Hiya, Nuance (Microsoft)</td>
+        <td>Clari5 Voice Shield — real-time deepfake + social engineering detection for bank call centers</td>
+        <td><span class="badge b-demo">Demo-Worthy</span></td>
+      </tr>
+      <tr>
+        <td><strong>Synthetic Identity Detection</strong></td>
+        <td>44% FIs cite synthetics as #1 threat; 8.3% account openings suspicious</td>
+        <td>Socure, Alloy, Sardine, Feedzai</td>
+        <td>Clari5 Synthetic ID Engine at account onboarding + bust-out detection post-opening</td>
+        <td><span class="badge b-demo">Demo-Worthy</span></td>
+      </tr>
+      <tr>
+        <td><strong>Scam Detection / APP Fraud Engine</strong></td>
+        <td>APP fraud + pig-butchering growing fastest globally. UK APP reimbursement law shifting bank liability</td>
+        <td>BeeSafe AI, Feedzai, Outseer</td>
+        <td>Clari5 APP Fraud Module — new beneficiary risk, behavioral urgency signals, payment velocity</td>
+        <td><span class="badge b-pitch">Pitch-Ready</span></td>
+      </tr>
+      <tr>
+        <td><strong>Telco Intelligence Integration</strong></td>
+        <td>SIM-swap + device telemetry enriching AML engines in real time</td>
+        <td>LexisNexis, SEON, Group-IB</td>
+        <td>Clari5 Telco Connector — SIM-swap, number porting, device churn API feeds</td>
+        <td><span class="badge b-demo">Demo-Worthy</span></td>
+      </tr>
+      <tr>
+        <td><strong>AI-Powered Investigation / SAR Co-Pilot</strong></td>
+        <td>IVIX deploys LLMs for SAR narrative generation and layered scheme investigation</td>
+        <td>IVIX, NICE Actimize X-Sight, Quantexa</td>
+        <td>Clari5 Investigator — LLM-assisted SAR/STR narrative generator + graph case visualization</td>
+        <td><span class="badge b-roadmap">Roadmap Signal</span></td>
+      </tr>
+      <tr>
+        <td><strong>Fraud Intelligence Sharing Network</strong></td>
+        <td>Cross-institution fraud intelligence sharing = next battleground. Shared mule fingerprints, phishing templates</td>
+        <td>Nasdaq Verafin, BioCatch, Featurespace</td>
+        <td>Clari5 FintelNet — a bank consortium fraud intelligence sharing platform for APAC/India</td>
+        <td><span class="badge b-roadmap">Roadmap Signal</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 11: REGIONAL TRENDS ═══════════════════════════════════ -->
+<div id="regional" class="tab-content">
+  <div class="section-header">🗺️ Regional Trends & Strategic Opportunities</div>
+  <div class="rtab-bar">
+    <div class="rtab active" onclick="showRegion2('r-india')">🇮🇳 India</div>
+    <div class="rtab" onclick="showRegion2('r-mena')">🌍 MENA</div>
+    <div class="rtab" onclick="showRegion2('r-apac')">🌏 APAC</div>
+    <div class="rtab" onclick="showRegion2('r-europe')">🇪🇺 Europe</div>
+  </div>
+
+  <div id="r-india" class="rcontent active">
+    <div class="card">
+      <div class="card-header"><div class="card-title">India — Regulatory Push + UPI Scale = Largest Clari5 Opportunity</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span></div></div>
+      <p class="insight-text"><strong>Fraud Drivers:</strong> UPI fraud growing at scale; SIM-swap-linked account takeover; mule networks exploiting IMPS/RTGS; senior citizen impersonation scams; digital lending fraud.</p>
+      <p class="insight-text"><strong>Regulatory Drivers:</strong> RBI July 2026 Digital Fraud Directions; RBI Master Directions on Fraud Risk (Board-level accountability); RBI February 2026 senior citizen UPI protection.</p>
+      <p class="insight-text"><strong>Market Opportunity:</strong> 10 target banks (SBI, HDFC, ICICI, Kotak, Axis, BoB, Canara, Union, IndusInd, Yes Bank) + 40+ PSU banks + fintechs. Compliance-driven buying cycle opens July 2026.</p>
+      <div class="action">🎯 <strong>Clari5 Priority Actions:</strong> RBI Compliance Kit | APP Fraud Engine for UPI | Senior Citizen Fraud Protection module | Mule Detection for IMPS/NEFT rails | LLM SAR narrative tool in Hindi/English.</div>
+    </div>
+  </div>
+
+  <div id="r-mena" class="rcontent">
+    <div class="card">
+      <div class="card-header"><div class="card-title">MENA — Regulatory Acceleration + Instant Payments = High-Value Market</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span></div></div>
+      <p class="insight-text"><strong>Fraud Drivers:</strong> Instant payment scams (UAE, KSA); impersonation fraud; SIM-swap; investment scams targeting HNW customers; hawala-linked mule networks.</p>
+      <p class="insight-text"><strong>Regulatory Drivers:</strong> CBUAE CB Law 2025 (Sep 2026); SMS OTP ban (Mar 2026); MENAFATF UAE 2026 Presidency; Saudi SAMA real-time payment AML requirements.</p>
+      <p class="insight-text"><strong>Market Opportunity:</strong> 10 target banks (Emirates NBD, FAB, QNB, Saudi National Bank, Al Rajhi, Mashreq, ADCB, Riyad, NBK, CBQ). Full compliance procurement cycle March-September 2026.</p>
+      <div class="action">🎯 <strong>Clari5 Priority Actions:</strong> CBUAE Compliance Package | Arabic-language fraud typologies | Adaptive SCA integration | Instant payment scam detection | MENA regional sales push Q2 2026.</div>
+    </div>
+  </div>
+
+  <div id="r-apac" class="rcontent">
+    <div class="card">
+      <div class="card-header"><div class="card-title">APAC — MAS/BNM Leading Innovation; Scam Fraud at Epidemic Scale</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span></div></div>
+      <p class="insight-text"><strong>Fraud Drivers:</strong> Pig-butchering scams (Singapore #1 concern); mobile banking fraud up 11% YoY (UK-Australia similar); voice scam surge 200% in APAC 2022-2023 (BioCatch); instant payment mule networks across SEA.</p>
+      <p class="insight-text"><strong>Regulatory Drivers:</strong> MAS liability framework (Singapore); BNM digital banking licensing; Australia Tranche 2 (Jul 2026); Philippines BSP digital bank supervision.</p>
+      <p class="insight-text"><strong>Market Opportunity:</strong> DBS, OCBC, UOB, Maybank, CIMB, Bangkok Bank, ANZ, Commonwealth Bank — all in active investment cycles for fraud and AML technology.</p>
+      <div class="action">🎯 <strong>Clari5 Priority Actions:</strong> Singapore Scam Detection Kit | MAS-compliant behavioral analytics | Australia Tranche 2 AML Package | Philippines digital bank package (vs. NICE Actimize GoTyme win).</div>
+    </div>
+  </div>
+
+  <div id="r-europe" class="rcontent">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Europe — AMLA + APP Reimbursement + PSD3 Creating Long-Term Demand</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span></div></div>
+      <p class="insight-text"><strong>Fraud Drivers:</strong> APP fraud with UK reimbursement scheme; mobile banking fraud surge; BNPL fraud; deepfake CEO fraud (Arup $25.6M loss); Deutsche Bank sanctions probe.</p>
+      <p class="insight-text"><strong>Regulatory Drivers:</strong> AMLA direct supervision 2028 (planning now); PSD3 SCA enhancements; UK APP Reimbursement liability; EU Instant Payments Regulation.</p>
+      <p class="insight-text"><strong>Market Opportunity:</strong> HSBC, Barclays, BNP Paribas, Santander, Deutsche Bank, ING, UniCredit, Standard Chartered, Société Générale, Lloyds. Long sales cycle but high contract values.</p>
+      <div class="action">🎯 <strong>Clari5 Priority Actions:</strong> AMLA-ready AML reporting | UK APP Reimbursement mule detection | Deepfake voice fraud detection module | HSBC/Barclays partnership exploration.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 12: NEW IDEAS ═══════════════════════════════════ -->
+<div id="ideas" class="tab-content">
+  <div class="section-header">🌟 New Product Ideas & Strategic Opportunities for Clari5</div>
+
+  <div class="card" style="border-left:4px solid #1b5e20;">
+    <div class="card-header"><div class="card-title">💡 Idea 1: Clari5 ScamIntel™ — Real-Time Scam Interception Network</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">India / APAC</span></div></div>
+    <p class="insight-text">Inspired by BeeSafe AI and BioCatch Scout — build a cross-bank scam intelligence consortium where Clari5 acts as the intelligence hub. Each bank member shares anonymised fraud signals (mule fingerprints, phishing templates, beneficiary risk scores), enabling all members to intercept scam payments before they complete. Position as a "Network Effect" product where value increases with adoption.</p>
+    <div class="implication">⚡ <strong>Revenue Model:</strong> SaaS platform fee + per-bank consortium membership. Potential INR 10-50 Crore ARR at scale with 10+ bank members in India alone.</div>
+    <div class="action">🎯 <strong>MVP Path:</strong> Start with 3 Indian PSU banks sharing mule account signals via Clari5's orchestration layer. Expand to UPI fraud intelligence sharing with NPCI alignment.</div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #0d47a1;">
+    <div class="card-header"><div class="card-title">💡 Idea 2: Clari5 RBI Compliance Vault™ — Automated Regulatory Compliance Engine</div><div class="badges"><span class="badge b-pitch">Pitch-Ready</span><span class="badge b-region">India</span></div></div>
+    <p class="insight-text">A pre-packaged compliance module that automatically aligns Clari5's fraud detection output with RBI Master Directions on Fraud Risk — covering SCBMF reporting, Board-level fraud dashboards, Fraud Monitoring Returns (FMR within 14 days), group entity fraud linkage, and the new July 2026 digital payment compensation reporting. This eliminates manual compliance work for Indian banks.</p>
+    <div class="implication">⚡ <strong>Revenue Model:</strong> Add-on compliance module at INR 50L-2Cr per bank annually. Target: 20 Indian banks = INR 10-40 Crore ARR.</div>
+    <div class="action">🎯 <strong>MVP Path:</strong> Build FMR auto-generation and SCBMF Board dashboard as first features. Launch before April 2026 to enable banks to prepare for the July 2026 effective date.</div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #4a148c;">
+    <div class="card-header"><div class="card-title">💡 Idea 3: Clari5 Voice Shield™ — AI Voice Fraud & Deepfake Detection for Banking</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">Global</span></div></div>
+    <p class="insight-text">With 1 in 4 Americans and rising APAC consumers targeted by AI deepfake voice calls, bank call centers are the most vulnerable entry point for social engineering. Clari5 Voice Shield monitors live call center interactions, IVR flows, and voice banking sessions in real time, detecting deepfake voices, scripted social engineering patterns, and anomalous caller behavior (e.g., urgency signals, beneficiary change requests under voice duress).</p>
+    <div class="implication">⚡ <strong>Revenue Model:</strong> Per-seat call center subscription + transaction intervention fee. Partnership with Pindrop or Nuance for voice ML models. Target MENA and APAC banks with large call center operations.</div>
+    <div class="action">🎯 <strong>MVP Path:</strong> Integrate Pindrop's voice scoring API with Clari5's transaction intervention engine. Pilot with one MENA bank call center in Q2 2026.</div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #e65100;">
+    <div class="card-header"><div class="card-title">💡 Idea 4: Clari5 Investigator™ — LLM-Powered SAR/STR Narrative Generator</div><div class="badges"><span class="badge b-roadmap">Roadmap Signal</span><span class="badge b-region">India / APAC</span></div></div>
+    <p class="insight-text">Inspired by IVIX's use of LLMs for financial crime investigation — build a Clari5 module that uses a fine-tuned LLM to automatically generate SAR/STR narrative text from transaction patterns, alert data, and case notes. Analysts review and approve rather than write from scratch, dramatically reducing investigation time. Add graph visualization of transaction networks for complex layering investigations.</p>
+    <div class="implication">⚡ <strong>Revenue Model:</strong> Per-SAR generated fee or annual subscription for unlimited SAR co-pilot. Target: Large AML teams in SBI, HDFC, and MENA banks. Potential to reduce investigation cost by 40-60%.</div>
+    <div class="action">🎯 <strong>MVP Path:</strong> Fine-tune a base LLM on RBI/FIU-IND SAR format requirements. Build a "SAR Draft" button within Clari5's existing case management system. Pilot with one PSU bank in Q3 2026.</div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #006064;">
+    <div class="card-header"><div class="card-title">💡 Idea 5: Clari5 Synthetic Shield™ — Onboarding-to-Bust-Out Synthetic Identity Engine</div><div class="badges"><span class="badge b-demo">Demo-Worthy</span><span class="badge b-region">India / APAC</span></div></div>
+    <p class="insight-text">With 8.3% of digital account openings suspicious and 44% of FIs naming synthetic identity as their #1 threat, build a Clari5 module that monitors the full lifecycle — from account opening (document intelligence + behavioral signals at registration) through ongoing transaction monitoring — specifically looking for synthetic identity bust-out patterns (slow credit build-up followed by coordinated account drainage).</p>
+    <div class="implication">⚡ <strong>Revenue Model:</strong> Transaction-based pricing or per-account monitored fee. Target Indian banks with large digital onboarding volumes (HDFC, ICICI, Kotak, Axis).</div>
+    <div class="action">🎯 <strong>MVP Path:</strong> Add a synthetic identity risk score at account opening that feeds into Clari5's ongoing monitoring. Build bust-out pattern detection using graph analysis of linked accounts over 6-12 month windows.</div>
+  </div>
+</div>
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showRegion(id){
+  document.querySelectorAll('#banks .rcontent').forEach(r=>r.classList.remove('active'));
+  document.querySelectorAll('#banks .rtab').forEach(r=>r.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showRegion2(id){
+  document.querySelectorAll('#regional .rcontent').forEach(r=>r.classList.remove('active'));
+  document.querySelectorAll('#regional .rtab').forEach(r=>r.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

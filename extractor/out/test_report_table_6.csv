@@ -1,0 +1,9 @@
+Work order,Property,Location,Issue,Priority,Status,Days
+WO-2276,Lodge,Room 12,Water heater fault,Medium,Closed,4
+WO-2280,Downtown,Lift B,Door sensor fault,High,Closed,1
+WO-2287,Express,Rear parking,Light outage,Medium,Closed,5
+WO-2291,Bayview,Room 314,AC condensate leak,High,Open,6
+WO-2295,Bayview,Room 303,Loose balcony rail,Medium,Open,5
+WO-2298,Bayview,2nd floor,Ice machine noise,Low,Open,3
+WO-2301,Bayview,Room 309,TV no signal,Low,Open,2
+WO-2304,Bayview,Front desk,Key encoder FD-02 jam,Medium,Open,2

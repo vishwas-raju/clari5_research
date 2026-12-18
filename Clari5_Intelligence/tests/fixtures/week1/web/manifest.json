@@ -1,0 +1,77 @@
+{
+ "https://www.rbi.org.in/feed.xml": {
+  "file": "rbi-feed.xml",
+  "headers": {
+   "Content-Type": "application/rss+xml"
+  }
+ },
+ "https://www.rbi.org.in/press/mule-accounts": {
+  "file": "rbi-mule.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.rbi.org.in/press/video-kyc": {
+  "file": "rbi-kyc.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.mas.gov.sg/news/scam-losses-consultation": {
+  "file": "mas.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.fca.org.uk/news": {
+  "file": "fca-news.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.fca.org.uk/news/press-releases/app-fraud-reimbursement-review": {
+  "status": 404
+ },
+ "https://sbi.bank.in/news/upi-fraud-shield": {
+  "file": "sbi.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.hdfcbank.com/blog/penalties-look-back": {
+  "file": "hdfc.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.emiratesnbd.com/en/news/biometric-card-controls": {
+  "file": "enbd.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.featurespace.com/news/aric-5": {
+  "file": "featurespace.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.niceactimize.com/feed.xml": {
+  "file": "nice-feed.xml",
+  "headers": {
+   "Content-Type": "application/rss+xml"
+  }
+ },
+ "https://www.gartner.com/en/documents/fraud-detection-market-guide": {
+  "file": "gartner.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ },
+ "https://www.finextra.com/news/deepfake-voice-scams": {
+  "file": "finextra.html",
+  "headers": {
+   "Content-Type": "text/html"
+  }
+ }
+}

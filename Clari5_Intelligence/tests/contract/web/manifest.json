@@ -1,0 +1,11 @@
+{
+  "https://www.rbi.org.in/press/1": {"file": "ok.html", "headers": {"Content-Type": "text/html"}, "etag": "\"v1\""},
+  "https://www.rbi.org.in/old": {"status": 301, "location": "/press/1"},
+  "https://www.rbi.org.in/away": {"status": 302, "location": "https://evil.example.com/x"},
+  "https://www.rbi.org.in/busy": {"statuses": [429, 429, 429, 429]},
+  "https://www.rbi.org.in/flaky": {"statuses": [503, 200], "file": "ok.html", "headers": {"Content-Type": "text/html"}},
+  "https://www.rbi.org.in/members": {"file": "login.html", "headers": {"Content-Type": "text/html"}},
+  "https://www.rbi.org.in/robots.txt": {"file": "robots.txt"},
+  "https://www.risk.net/article": {"file": "ok.html", "headers": {"Content-Type": "text/html"}},
+  "https://www.rbi.org.in/doc.pdf": {"file": "mini.pdf", "headers": {"Content-Type": "application/pdf"}}
+}

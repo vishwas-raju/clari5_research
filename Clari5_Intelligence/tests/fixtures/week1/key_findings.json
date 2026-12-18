@@ -1,0 +1,32 @@
+[
+ {
+  "name_id": "rbi",
+  "marker": "mule accounts",
+  "critical": true
+ },
+ {
+  "name_id": "mas",
+  "marker": "phishing scam",
+  "critical": true
+ },
+ {
+  "name_id": "sbi",
+  "marker": "fraud shield",
+  "critical": false
+ },
+ {
+  "name_id": "featurespace",
+  "marker": "ARIC 5",
+  "critical": false
+ },
+ {
+  "name_id": "gartner",
+  "marker": "fraud and AML",
+  "critical": false
+ },
+ {
+  "name_id": "lead-fraud_trends",
+  "marker": "deepfake",
+  "critical": false
+ }
+]

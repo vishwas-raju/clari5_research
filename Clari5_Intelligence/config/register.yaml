@@ -1,0 +1,2085 @@
+# Source register: Watchlist and Sources (product spec §5, architecture spec §6).
+# 115 names. Tier 1 is searched every run; Tier 2 rotates (about a quarter each run, each at least once in 4 runs).
+# Homepages come from sourcesinfo.xlsx (verified URLs). Feeds and listing pages are filled in during the spike.
+# Add a name here once; no code change is needed. Each id and name must be unique.
+entries:
+- id: rbi
+  name: RBI
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - Reserve Bank of India
+  homepage: https://www.rbi.org.in/
+  domains:
+  - rbi.org.in
+  feeds:
+  - https://www.rbi.org.in/pressreleases_rss.xml
+  - https://www.rbi.org.in/notifications_rss.xml
+  listing_pages: []
+- id: mas
+  name: MAS
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 1
+  aliases:
+  - Monetary Authority of Singapore
+  homepage: https://www.mas.gov.sg/
+  domains:
+  - mas.gov.sg
+  feeds: []
+  listing_pages: []
+- id: bank-of-thailand
+  name: Bank of Thailand
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 1
+  aliases:
+  - BOT
+  - ธนาคารแห่งประเทศไทย
+  homepage: https://www.bot.or.th/en/home.html
+  domains:
+  - bot.or.th
+  feeds: []
+  listing_pages: []
+- id: cbuae
+  name: CBUAE
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 1
+  aliases:
+  - Central Bank of the UAE
+  - Central Bank of the United Arab Emirates
+  homepage: https://centralbank.ae/en/
+  domains:
+  - centralbank.ae
+  feeds: []
+  listing_pages: []
+- id: central-bank-of-kuwait
+  name: Central Bank of Kuwait
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 1
+  aliases:
+  - CBK
+  homepage: https://www.cbk.gov.kw/
+  domains:
+  - cbk.gov.kw
+  feeds: []
+  listing_pages: []
+- id: fincen
+  name: FinCEN
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - US
+  locale: US
+  source_rank: 1
+  aliases:
+  - Financial Crimes Enforcement Network
+  homepage: https://www.fincen.gov/
+  domains:
+  - fincen.gov
+  feeds: []
+  listing_pages: []
+- id: eu-amla
+  name: EU AMLA
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - Europe
+  locale: EU
+  source_rank: 1
+  aliases:
+  - AMLA
+  - Anti-Money Laundering Authority
+  homepage: https://www.amla.europa.eu/index_en
+  domains:
+  - amla.europa.eu
+  feeds: []
+  listing_pages: []
+- id: fca-uk
+  name: FCA (UK)
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - Europe
+  locale: UK
+  source_rank: 1
+  aliases:
+  - FCA
+  - Financial Conduct Authority
+  homepage: https://www.fca.org.uk/
+  domains:
+  - fca.org.uk
+  feeds: []
+  listing_pages: []
+- id: fatf
+  name: FATF
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - Global
+  locale: EU
+  source_rank: 1
+  aliases:
+  - Financial Action Task Force
+  - GAFI
+  homepage: https://www.fatf-gafi.org/en/home.html
+  domains:
+  - fatf-gafi.org
+  feeds: []
+  listing_pages: []
+- id: npci
+  name: NPCI
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - National Payments Corporation of India
+  homepage: https://www.npci.org.in/
+  domains:
+  - npci.org.in
+  feeds: []
+  listing_pages: []
+- id: i4c
+  name: i4C
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - I4C
+  - Indian Cyber Crime Coordination Centre
+  homepage: https://i4c.mha.gov.in/advisories.aspx
+  domains:
+  - i4c.mha.gov.in
+  feeds: []
+  listing_pages: []
+- id: bnm
+  name: BNM
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 1
+  aliases:
+  - Bank Negara Malaysia
+  homepage: https://www.bnm.gov.my/
+  domains:
+  - bnm.gov.my
+  feeds: []
+  listing_pages: []
+- id: bank-indonesia
+  name: Bank Indonesia
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 1
+  aliases:
+  - BI
+  homepage: https://www.bi.go.id/en
+  domains:
+  - bi.go.id
+  feeds: []
+  listing_pages: []
+- id: bsp-philippines
+  name: BSP Philippines
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - APAC
+  locale: PH
+  source_rank: 1
+  aliases:
+  - BSP
+  - Bangko Sentral ng Pilipinas
+  homepage: https://www.bsp.gov.ph/
+  domains:
+  - bsp.gov.ph
+  feeds: []
+  listing_pages: []
+- id: sbv-vietnam
+  name: SBV Vietnam
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 1
+  aliases:
+  - SBV
+  - State Bank of Vietnam
+  homepage: https://sbv.gov.vn/en/home/
+  domains:
+  - sbv.gov.vn
+  feeds: []
+  listing_pages: []
+- id: saudi-central-bank
+  name: Saudi Central Bank
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 1
+  aliases:
+  - SAMA
+  - Saudi Arabian Monetary Authority
+  homepage: https://www.sama.gov.sa/
+  domains:
+  - sama.gov.sa
+  feeds: []
+  listing_pages: []
+- id: qatar-central-bank
+  name: Qatar Central Bank
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 1
+  aliases:
+  - QCB
+  homepage: https://www.qcb.gov.qa/
+  domains:
+  - qcb.gov.qa
+  feeds: []
+  listing_pages: []
+- id: central-bank-of-bahrain
+  name: Central Bank of Bahrain
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 1
+  aliases:
+  - CBB
+  homepage: https://www.cbb.gov.bh/
+  domains:
+  - cbb.gov.bh
+  feeds: []
+  listing_pages: []
+- id: central-bank-of-oman
+  name: Central Bank of Oman
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 1
+  aliases:
+  - CBO
+  homepage: https://cbo.gov.om/
+  domains:
+  - cbo.gov.om
+  feeds: []
+  listing_pages: []
+- id: central-bank-of-egypt
+  name: Central Bank of Egypt
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 1
+  aliases:
+  - CBE
+  homepage: https://www.cbe.org.eg/en/
+  domains:
+  - cbe.org.eg
+  feeds: []
+  listing_pages: []
+- id: central-bank-of-jordan
+  name: Central Bank of Jordan
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 1
+  aliases:
+  - CBJ
+  homepage: https://www.cbj.gov.jo/
+  domains:
+  - cbj.gov.jo
+  feeds: []
+  listing_pages: []
+- id: austrac
+  name: AUSTRAC
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - Australia
+  locale: AU
+  source_rank: 1
+  aliases:
+  - Australian Transaction Reports and Analysis Centre
+  homepage: https://www.austrac.gov.au/
+  domains:
+  - austrac.gov.au
+  feeds: []
+  listing_pages: []
+- id: iba
+  name: IBA
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - Indian Banks' Association
+  - Indian Banks Association
+  homepage: https://www.iba.org.in/
+  domains:
+  - iba.org.in
+  feeds: []
+  listing_pages: []
+  note: 'Open item: industry body, not a regulator, if it is the Indian Banks Association'
+- id: cert-in
+  name: CERT-In
+  group: security_other
+  pass: A
+  kind: security
+  type: source
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - Indian Computer Emergency Response Team
+  homepage: https://www.cert-in.org.in/
+  domains:
+  - cert-in.org.in
+  feeds: []
+  listing_pages: []
+- id: cisa-kev
+  name: CISA KEV
+  group: security_other
+  pass: A
+  kind: security
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 1
+  aliases:
+  - CISA
+  - Known Exploited Vulnerabilities
+  homepage: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  domains:
+  - cisa.gov
+  feeds: []
+  listing_pages: []
+  kev: true
+- id: enisa
+  name: ENISA
+  group: security_other
+  pass: A
+  kind: security
+  type: source
+  tier: 2
+  regions:
+  - Europe
+  locale: EU
+  source_rank: 1
+  aliases:
+  - European Union Agency for Cybersecurity
+  homepage: https://www.enisa.europa.eu/
+  domains:
+  - enisa.europa.eu
+  feeds: []
+  listing_pages: []
+- id: irdai
+  name: IRDAI
+  group: security_other
+  pass: A
+  kind: beyond_banking
+  type: source
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - Insurance Regulatory and Development Authority of India
+  homepage: https://irdai.gov.in/
+  domains:
+  - irdai.gov.in
+  feeds: []
+  listing_pages: []
+- id: sebi
+  name: SEBI
+  group: security_other
+  pass: A
+  kind: beyond_banking
+  type: source
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - Securities and Exchange Board of India
+  homepage: https://www.sebi.gov.in/
+  domains:
+  - sebi.gov.in
+  feeds: []
+  listing_pages: []
+- id: trai
+  name: TRAI
+  group: security_other
+  pass: A
+  kind: beyond_banking
+  type: source
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - Telecom Regulatory Authority of India
+  homepage: https://www.trai.gov.in/
+  domains:
+  - trai.gov.in
+  feeds: []
+  listing_pages: []
+- id: sbi
+  name: SBI
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - State Bank of India
+  homepage: https://sbi.bank.in/
+  domains:
+  - sbi.bank.in
+  feeds: []
+  listing_pages: []
+- id: kotak-mahindra-bank
+  name: Kotak Mahindra Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - Kotak
+  homepage: https://www.kotak.bank.in/en/home.html
+  domains:
+  - kotak.bank.in
+  feeds: []
+  listing_pages: []
+- id: canara-bank
+  name: Canara Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases: []
+  homepage: https://www.canarabank.bank.in/
+  domains:
+  - canarabank.bank.in
+  feeds: []
+  listing_pages: []
+- id: punjab-national-bank
+  name: Punjab National Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - PNB
+  homepage: https://pnb.bank.in/
+  domains:
+  - pnb.bank.in
+  feeds: []
+  listing_pages: []
+- id: mashreq-bank
+  name: Mashreq Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - Mashreq
+  homepage: https://www.mashreq.com/en/uae/about-us/
+  domains:
+  - mashreq.com
+  feeds: []
+  listing_pages: []
+- id: hdfc-bank
+  name: HDFC Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases: []
+  homepage: https://www.hdfc.bank.in/
+  domains:
+  - hdfc.bank.in
+  feeds: []
+  listing_pages: []
+- id: icici-bank
+  name: ICICI Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases: []
+  homepage: https://www.icici.bank.in/
+  domains:
+  - icici.bank.in
+  feeds: []
+  listing_pages: []
+- id: axis-bank
+  name: Axis Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases: []
+  homepage: https://www.axis.bank.in/
+  domains:
+  - axis.bank.in
+  feeds: []
+  listing_pages: []
+- id: bank-of-baroda
+  name: Bank of Baroda
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - BoB
+  homepage: https://bankofbaroda.bank.in/
+  domains:
+  - bankofbaroda.bank.in
+  feeds: []
+  listing_pages: []
+- id: union-bank-of-india
+  name: Union Bank of India
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases: []
+  homepage: https://www.unionbankofindia.bank.in/
+  domains:
+  - unionbankofindia.bank.in
+  feeds: []
+  listing_pages: []
+- id: indusind-bank
+  name: IndusInd Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases: []
+  homepage: https://www.indusind.bank.in/
+  domains:
+  - indusind.bank.in
+  feeds: []
+  listing_pages: []
+- id: yes-bank
+  name: Yes Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - YES BANK
+  homepage: https://www.yes.bank.in/
+  domains:
+  - yes.bank.in
+  feeds: []
+  listing_pages: []
+- id: equitas
+  name: Equitas
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - Equitas Small Finance Bank
+  homepage: https://equitas.bank.in/
+  domains:
+  - equitas.bank.in
+  feeds: []
+  listing_pages: []
+- id: idbi
+  name: IDBI
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - IDBI Bank
+  homepage: https://www.idbi.bank.in/
+  domains:
+  - idbi.bank.in
+  feeds: []
+  listing_pages: []
+- id: bank-of-india
+  name: Bank of India
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases: []
+  homepage: https://bankofindia.bank.in/
+  domains:
+  - bankofindia.bank.in
+  feeds: []
+  listing_pages: []
+- id: saraswat-bank
+  name: Saraswat Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - Saraswat Co-operative Bank
+  homepage: https://www.saraswat.bank.in/
+  domains:
+  - saraswat.bank.in
+  feeds: []
+  listing_pages: []
+- id: ujjivan
+  name: Ujjivan
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - Ujjivan Small Finance Bank
+  homepage: https://www.ujjivansfb.bank.in/
+  domains:
+  - ujjivansfb.bank.in
+  feeds: []
+  listing_pages: []
+- id: emirates-nbd
+  name: Emirates NBD
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases: []
+  homepage: https://www.emiratesnbd.com/en
+  domains:
+  - emiratesnbd.com
+  feeds: []
+  listing_pages: []
+- id: fab
+  name: FAB
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - First Abu Dhabi Bank
+  homepage: https://www.bankfab.com/
+  domains:
+  - bankfab.com
+  feeds: []
+  listing_pages: []
+- id: qatar-national-bank
+  name: Qatar National Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - QNB
+  homepage: https://www.qnb.com/sites/qnb/qnbqatar/page/en/en-home.html
+  domains:
+  - qnb.com
+  feeds: []
+  listing_pages: []
+- id: saudi-national-bank
+  name: Saudi National Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - SNB
+  - AlAhli
+  homepage: https://www.alahli.com/
+  domains:
+  - alahli.com
+  feeds: []
+  listing_pages: []
+- id: al-rajhi-bank
+  name: Al Rajhi Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - Al Rajhi
+  homepage: https://www.alrajhibank.com.sa/en
+  domains:
+  - alrajhibank.com.sa
+  feeds: []
+  listing_pages: []
+- id: adcb
+  name: ADCB
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - Abu Dhabi Commercial Bank
+  homepage: https://www.adcb.com/en/personal/
+  domains:
+  - adcb.com
+  feeds: []
+  listing_pages: []
+- id: riyad-bank
+  name: Riyad Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases: []
+  homepage: https://www.riyadbank.com/
+  domains:
+  - riyadbank.com
+  feeds: []
+  listing_pages: []
+- id: national-bank-of-kuwait
+  name: National Bank of Kuwait
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - NBK
+  homepage: https://www.nbk.com/kuwait
+  domains:
+  - nbk.com
+  feeds: []
+  listing_pages: []
+- id: commercial-bank-of-qatar
+  name: Commercial Bank of Qatar
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - Commercial Bank
+  - CBQ
+  homepage: https://www.cbq.com.qa/
+  domains:
+  - cbq.com.qa
+  feeds: []
+  listing_pages: []
+- id: uob
+  name: UOB
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 2
+  aliases:
+  - United Overseas Bank
+  homepage: https://www.uobgroup.com/uobgroup/index.page
+  domains:
+  - uobgroup.com
+  feeds: []
+  listing_pages: []
+- id: commonwealth-bank
+  name: Commonwealth Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - APAC
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - CommBank
+  - CBA
+  - Commonwealth Bank of Australia
+  homepage: https://www.commbank.com.au/about-us/investors.html
+  domains:
+  - commbank.com.au
+  feeds: []
+  listing_pages: []
+- id: westpac
+  name: Westpac
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - APAC
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - Westpac Banking Corporation
+  homepage: https://www.westpac.com.au/
+  domains:
+  - westpac.com.au
+  feeds: []
+  listing_pages: []
+- id: nab
+  name: NAB
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - APAC
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - National Australia Bank
+  homepage: https://www.nab.com.au/about-us/shareholder-centre
+  domains:
+  - nab.com.au
+  feeds: []
+  listing_pages: []
+- id: hsbc
+  name: HSBC
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - Europe
+  locale: UK
+  source_rank: 2
+  aliases:
+  - HSBC Holdings
+  homepage: https://www.hsbc.com/
+  domains:
+  - hsbc.com
+  feeds: []
+  listing_pages: []
+- id: barclays
+  name: Barclays
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - Europe
+  locale: UK
+  source_rank: 2
+  aliases: []
+  homepage: https://home.barclays/
+  domains:
+  - home.barclays
+  feeds: []
+  listing_pages: []
+- id: lloyds-banking-group
+  name: Lloyds Banking Group
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - Europe
+  locale: UK
+  source_rank: 2
+  aliases:
+  - Lloyds
+  homepage: https://www.lloydsbankinggroup.com/
+  domains:
+  - lloydsbankinggroup.com
+  feeds: []
+  listing_pages: []
+- id: dbs-bank
+  name: DBS Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 2
+  aliases:
+  - DBS
+  homepage: https://www.dbs.com/default.page
+  domains:
+  - dbs.com
+  feeds: []
+  listing_pages: []
+- id: ocbc-bank
+  name: OCBC Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 2
+  aliases:
+  - OCBC
+  homepage: https://www.ocbc.com/group/gateway.page
+  domains:
+  - ocbc.com
+  feeds: []
+  listing_pages: []
+- id: anz-bank
+  name: ANZ Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - APAC
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - ANZ
+  - Australia and New Zealand Banking Group
+  homepage: https://www.anz.com.au/
+  domains:
+  - anz.com.au
+  feeds: []
+  listing_pages: []
+- id: maybank
+  name: Maybank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 2
+  aliases:
+  - Malayan Banking
+  homepage: https://www.maybank.com/
+  domains:
+  - maybank.com
+  feeds: []
+  listing_pages: []
+- id: cimb-bank
+  name: CIMB Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 2
+  aliases:
+  - CIMB
+  homepage: https://www.cimb.com/en/home.html
+  domains:
+  - cimb.com
+  feeds: []
+  listing_pages: []
+- id: bangkok-bank
+  name: Bangkok Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 2
+  aliases: []
+  homepage: https://www.bangkokbank.com/en
+  domains:
+  - bangkokbank.com
+  feeds: []
+  listing_pages: []
+- id: bnp-paribas
+  name: BNP Paribas
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Europe
+  locale: EU
+  source_rank: 2
+  aliases:
+  - BNP
+  homepage: https://group.bnpparibas/en/
+  domains:
+  - group.bnpparibas
+  feeds: []
+  listing_pages: []
+- id: santander
+  name: Santander
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Europe
+  locale: EU
+  source_rank: 2
+  aliases:
+  - Banco Santander
+  homepage: https://www.santander.com/en/home
+  domains:
+  - santander.com
+  feeds: []
+  listing_pages: []
+- id: deutsche-bank
+  name: Deutsche Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Europe
+  locale: EU
+  source_rank: 2
+  aliases: []
+  homepage: https://www.db.com/
+  domains:
+  - db.com
+  feeds: []
+  listing_pages: []
+- id: ing
+  name: ING
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Europe
+  locale: EU
+  source_rank: 2
+  aliases:
+  - ING Group
+  homepage: https://ing.com/
+  domains:
+  - ing.com
+  feeds: []
+  listing_pages: []
+- id: unicredit
+  name: UniCredit
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Europe
+  locale: EU
+  source_rank: 2
+  aliases: []
+  homepage: https://www.unicreditgroup.eu/en.html
+  domains:
+  - unicreditgroup.eu
+  feeds: []
+  listing_pages: []
+- id: standard-chartered
+  name: Standard Chartered
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Europe
+  locale: UK
+  source_rank: 2
+  aliases:
+  - StanChart
+  homepage: https://www.sc.com/en/
+  domains:
+  - sc.com
+  feeds: []
+  listing_pages: []
+- id: societe-generale
+  name: Société Générale
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Europe
+  locale: EU
+  source_rank: 2
+  aliases:
+  - Societe Generale
+  - SocGen
+  homepage: https://www.societegenerale.com/en
+  domains:
+  - societegenerale.com
+  feeds: []
+  listing_pages: []
+- id: macquarie-bank
+  name: Macquarie Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - Macquarie
+  homepage: https://www.macquarie.com.au/
+  domains:
+  - macquarie.com.au
+  feeds: []
+  listing_pages: []
+- id: bendigo-adelaide-bank
+  name: Bendigo & Adelaide Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - Bendigo Bank
+  - Bendigo and Adelaide Bank
+  homepage: https://www.bendigoadelaide.com.au/
+  domains:
+  - bendigoadelaide.com.au
+  feeds: []
+  listing_pages: []
+- id: bank-of-queensland
+  name: Bank of Queensland
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - BOQ
+  homepage: https://www.boq.com.au/
+  domains:
+  - boq.com.au
+  feeds: []
+  listing_pages: []
+- id: suncorp-bank
+  name: Suncorp Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - Suncorp
+  homepage: https://www.suncorpbank.com.au/
+  domains:
+  - suncorpbank.com.au
+  feeds: []
+  listing_pages: []
+- id: amp-bank
+  name: AMP Bank
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases:
+  - AMP
+  homepage: https://www.amp.com.au/personal-banking/everyday-money
+  domains:
+  - amp.com.au
+  feeds: []
+  listing_pages: []
+- id: hsbc-australia
+  name: HSBC Australia
+  group: banks_apac_eu_au
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 2
+  regions:
+  - Australia
+  locale: AU
+  source_rank: 2
+  aliases: []
+  homepage: https://www.hsbc.com.au/
+  domains:
+  - hsbc.com.au
+  feeds: []
+  listing_pages: []
+- id: biocatch
+  name: BioCatch
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  aliases: []
+  homepage: https://www.biocatch.com/press-release
+  domains:
+  - biocatch.com
+  feeds: []
+  listing_pages: []
+- id: iovation-transunion
+  name: iovation (TransUnion)
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  aliases:
+  - iovation
+  - TransUnion
+  homepage: https://www.transunion.com/privacy/iovation
+  domains:
+  - transunion.com
+  feeds: []
+  listing_pages: []
+- id: feedzai
+  name: Feedzai
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: EU
+  source_rank: 2
+  aliases: []
+  homepage: https://www.feedzai.com/
+  domains:
+  - feedzai.com
+  feeds: []
+  listing_pages: []
+- id: seon
+  name: SEON
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: EU
+  source_rank: 2
+  aliases: []
+  homepage: https://seon.io/
+  domains:
+  - seon.io
+  feeds: []
+  listing_pages: []
+- id: group-ib
+  name: Group-IB
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: EU
+  source_rank: 2
+  aliases:
+  - GroupIB
+  - Group IB
+  homepage: https://www.group-ib.com/
+  domains:
+  - group-ib.com
+  feeds: []
+  listing_pages: []
+- id: featurespace
+  name: Featurespace
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: UK
+  source_rank: 2
+  aliases: []
+  homepage: https://www.featurespace.com/
+  domains:
+  - featurespace.com
+  feeds: []
+  listing_pages: []
+- id: mastercard-visa-network-intelligence
+  name: Mastercard/Visa Network Intelligence
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  aliases:
+  - Mastercard
+  - Visa
+  homepage: https://www.mastercard.com/us/en/news-and-trends/Insights/2021/advancing-fraud-protection-with-global-network-intelligence.html
+  domains:
+  - mastercard.com
+  feeds: []
+  listing_pages: []
+  note: 'Workbook: review recommended'
+- id: fico
+  name: FICO
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  aliases:
+  - Fair Isaac
+  homepage: https://www.fico.com/en
+  domains:
+  - fico.com
+  feeds: []
+  listing_pages: []
+- id: nice-actimize
+  name: NICE Actimize
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  aliases:
+  - Actimize
+  homepage: https://www.niceactimize.com/
+  domains:
+  - niceactimize.com
+  feeds: []
+  listing_pages: []
+- id: dronapay
+  name: Dronapay
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - DronaPay
+  homepage: https://www.dronapay.com/
+  domains:
+  - dronapay.com
+  feeds: []
+  listing_pages: []
+- id: threatmetrix-lexisnexis
+  name: ThreatMetrix (LexisNexis)
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  aliases:
+  - ThreatMetrix
+  - LexisNexis Risk Solutions
+  homepage: https://lexisnexisrisk.com/en-us/business-services/products/threatmetrix
+  domains:
+  - lexisnexisrisk.com
+  feeds: []
+  listing_pages: []
+- id: outseer
+  name: Outseer
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  aliases: []
+  homepage: https://otsr.outseer.com/press
+  domains:
+  - otsr.outseer.com
+  feeds: []
+  listing_pages: []
+- id: nasdaq-verafin
+  name: Nasdaq Verafin
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  aliases:
+  - Verafin
+  homepage: https://verafin.com/
+  domains:
+  - verafin.com
+  feeds: []
+  listing_pages: []
+- id: fintech-futures
+  name: FinTech Futures
+  group: competitors_startups
+  pass: C
+  kind: emerging
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases: []
+  homepage: https://www.fintechfutures.com/
+  domains:
+  - fintechfutures.com
+  feeds: []
+  listing_pages: []
+- id: fintech-global
+  name: Fintech Global
+  group: competitors_startups
+  pass: C
+  kind: emerging
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases:
+  - FinTech Global
+  homepage: https://fintech.global/
+  domains:
+  - fintech.global
+  feeds: []
+  listing_pages: []
+- id: celent
+  name: Celent
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases: []
+  homepage: https://www.celent.com/
+  domains:
+  - celent.com
+  feeds: []
+  listing_pages: []
+- id: forrester-research
+  name: Forrester Research
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases:
+  - Forrester
+  homepage: https://www.forrester.com/about-us/
+  domains:
+  - forrester.com
+  feeds: []
+  listing_pages: []
+- id: chartis-research
+  name: Chartis Research
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases:
+  - Chartis
+  homepage: https://www.chartis-research.com/
+  domains:
+  - chartis-research.com
+  feeds: []
+  listing_pages: []
+- id: datos-insights
+  name: Datos Insights
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases:
+  - Aite-Novarica
+  homepage: https://datos-insights.com/
+  domains:
+  - datos-insights.com
+  feeds: []
+  listing_pages: []
+- id: gartner
+  name: Gartner
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases: []
+  homepage: https://www.gartner.com/en
+  domains:
+  - gartner.com
+  feeds: []
+  listing_pages: []
+- id: javelin-strategy-research
+  name: Javelin Strategy & Research
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases:
+  - Javelin
+  homepage: https://javelinstrategy.com/
+  domains:
+  - javelinstrategy.com
+  feeds: []
+  listing_pages: []
+- id: everest-group
+  name: Everest Group
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases: []
+  homepage: https://www.everestgrp.com/
+  domains:
+  - everestgrp.com
+  feeds: []
+  listing_pages: []
+- id: idc
+  name: IDC
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases:
+  - International Data Corporation
+  homepage: https://www.idc.com/
+  domains:
+  - idc.com
+  feeds: []
+  listing_pages: []
+- id: finextra
+  name: Finextra
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases: []
+  homepage: https://www.finextra.com/
+  domains:
+  - finextra.com
+  feeds: []
+  listing_pages: []
+- id: journal-of-financial-crime
+  name: Journal of Financial Crime
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases: []
+  homepage: https://www.emerald.com/jfc
+  domains:
+  - emerald.com
+  feeds: []
+  listing_pages: []
+  issn: 1359-0790
+- id: journal-of-banking-regulation
+  name: Journal of Banking Regulation
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases: []
+  homepage: https://link.springer.com/journal/41261
+  domains:
+  - link.springer.com
+  feeds: []
+  listing_pages: []
+  issn: 1745-6452
+- id: journal-of-cybersecurity
+  name: Journal of Cybersecurity
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases: []
+  homepage: https://academic.oup.com/cybersecurity
+  domains:
+  - academic.oup.com
+  feeds: []
+  listing_pages: []
+  issn: 2057-2093
+- id: forensic-science-international-digital-investigation
+  name: 'Forensic Science International: Digital Investigation'
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: EU
+  source_rank: 3
+  aliases:
+  - Digital Investigation
+  homepage: https://www.sciencedirect.com/journal/forensic-science-international-digital-investigation
+  domains:
+  - sciencedirect.com
+  feeds: []
+  listing_pages: []
+  issn: 2666-2817
+- id: journal-of-financial-regulation-and-compliance
+  name: Journal of Financial Regulation and Compliance
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases: []
+  homepage: https://www.emerald.com/jfrc
+  domains:
+  - emerald.com
+  feeds: []
+  listing_pages: []
+  issn: 1358-1988
+- id: crime-law-and-social-change
+  name: Crime, Law and Social Change
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: EU
+  source_rank: 3
+  aliases:
+  - Crime Law and Social Change
+  homepage: https://link.springer.com/journal/10611
+  domains:
+  - link.springer.com
+  feeds: []
+  listing_pages: []
+  issn: 0925-4994
+- id: acm-transactions-on-privacy-and-security
+  name: ACM Transactions on Privacy and Security
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases:
+  - ACM TOPS
+  - TOPS
+  homepage: https://dl.acm.org/journal/tops
+  domains:
+  - dl.acm.org
+  feeds: []
+  listing_pages: []
+  issn: 2471-2566
+- id: journal-on-device-behavioral-intelligence-voice-analytics
+  name: Journal on Device & Behavioral Intelligence & Voice Analytics
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases: []
+  homepage: ''
+  domains: []
+  feeds: []
+  listing_pages: []
+  note: 'Open item: no journal with this name was found; may be a topic area'
+- id: ieee-security-privacy
+  name: IEEE Security & Privacy
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  aliases: []
+  homepage: https://www.computer.org/csdl/magazine/sp
+  domains:
+  - computer.org
+  feeds: []
+  listing_pages: []
+  issn: 1540-7993
+- id: risk-net
+  name: Risk.net
+  group: analysts_journals
+  pass: C
+  kind: journal
+  type: source
+  tier: 2
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  aliases:
+  - Risk
+  homepage: https://www.risk.net/
+  domains:
+  - risk.net
+  feeds: []
+  listing_pages: []

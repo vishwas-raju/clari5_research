@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src http://127.0.0.1:8765">
+<title>Clari5 Weekly Intelligence {{ e.run_key }} v{{ e.version }} ({{ e.state }})</title>
+<style>
+:root{
+--paper:#f2f4f3;--sheet:#fff;--ink:#14212b;--slate:#56636e;--rule:#d3d9dc;--rule-soft:#e4e8ea;
+--teal:#0e6e6a;--teal-wash:#e1efed;--mark:#fcefb3;--mark-edge:#e2c652;
+--green:#1d7a45;--grey:#6b7580;--red:#b3261e;--amber:#9a5b00;--blue:#2457a6;--purple:#6941c6;
+--sans:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif;
+--serif:"Sitka Text",Charter,"Bitstream Charter",Cambria,Georgia,serif;
+--accent:var(--teal)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 var(--sans);color:var(--ink);background:var(--paper)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:2px}
+code{font-size:13px}
+
+/* masthead: the edition date is the headline */
+header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 32px;padding:28px 40px 18px;border-bottom:3px solid var(--ink);background:var(--paper)}
+.mast-name{margin:0;font-size:15px;color:var(--slate);letter-spacing:.01em}
+header h1{margin:2px 0 6px;font-weight:700;font-stretch:condensed;font-variation-settings:"wdth" 75;font-size:clamp(34px,6vw,56px);line-height:1;letter-spacing:-.01em}
+header .meta{font-size:14px;color:var(--slate)}
+.state{display:inline-block;padding:1px 9px;border-radius:3px;font-size:13px;font-weight:600;background:#fff3d1;color:var(--amber);border:1px solid #ecd28b}
+.state[data-state=Approved],.state[data-state=Published]{background:#e2f2e8;color:var(--green);border-color:#b5dcc3}
+.state[data-state=Archived]{background:#eceff1;color:var(--grey);border-color:var(--rule)}
+.hsearch{display:flex;align-items:center;gap:18px;margin:12px 0;font:500 15px var(--sans)}
+.hsearch label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.vs-form{display:flex;gap:8px;margin:12px 0}
+.vs-form input{flex:1;min-width:0;font:15px var(--sans);padding:8px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--sheet);color:var(--ink)}
+.vs-opts{flex-wrap:wrap}.vs-sel select{font:14px var(--sans);padding:3px 6px}
+.vs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.vs-chips button{font:13px var(--sans);padding:5px 12px;border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink,#222);cursor:pointer}
+.vs-chips button:hover{background:var(--rule-soft)}
+.vs-res{list-style:none;margin:14px 0;padding:0}
+.vs-res li{padding:12px 0;border-top:1px solid var(--rule-soft)}
+.vs-res .vs-t{font:600 15px var(--sans)}
+.vs-res .vs-m{font-size:13px;color:var(--slate);margin:2px 0 4px}
+.vs-res .vs-s{font-size:14px;line-height:1.5}
+.switch{margin-left:auto;display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.switch button{border:0;border-left:1px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;cursor:pointer;font:500 14px var(--sans)}
+.switch button:first-child{border-left:0}
+.switch button:hover{background:var(--teal-wash)}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.banner{background:#fbe9e7;border-bottom:2px solid var(--red);color:var(--red);padding:10px 40px;font-weight:600}
+.banner p{margin:2px 0}
+.reissue{background:#fff6dc;border-bottom:1px solid #e5c56b;padding:8px 40px}
+
+/* leadership brief */
+#view-brief{padding:28px 40px 48px;max-width:1040px}
+.lede{font:400 21px/1.45 var(--serif);max-width:44em;margin:0 0 8px}
+.lede b{font-weight:600}
+#view-brief section{margin-top:34px}
+#view-brief h2,.content section>h2,.acc>summary h2{font:600 19px/1.2 var(--sans);margin:0 0 10px}
+td>a[href="#"]{text-decoration:none}td>a[href="#"]:hover{text-decoration:underline}
+#brief-changed{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+#brief-changed li{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+#brief-changed .cat{font-size:13.5px;color:var(--slate);padding-top:3px}
+#brief-changed a{font:17px/1.4 var(--serif);color:var(--ink);text-decoration:none}
+#brief-changed a:hover{color:var(--teal);text-decoration:underline}
+#brief-changed .note{font-size:13px;color:var(--slate);margin-left:6px}
+
+/* headlines */
+#headlines td.h-n{width:3em;color:var(--slate);font-variant-numeric:tabular-nums}
+#headlines td.h-topic{width:14em;font-weight:600}
+#headlines td.h-link{width:12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12em}
+
+/* dashboard shell */
+main{display:flex;min-height:calc(100vh - 140px)}
+nav{width:230px;flex:none;padding:18px 0;border-right:1px solid var(--rule);background:#e9edec}
+nav button{display:flex;justify-content:space-between;align-items:baseline;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;padding:7px 18px 7px 21px;cursor:pointer;font:15px var(--sans);color:var(--ink)}
+nav button:hover{background:#dde3e2}
+nav button[aria-current=true]{border-left-color:var(--teal);background:var(--sheet);color:var(--teal);font-weight:600}
+nav .sep{border-top:1px solid var(--rule);margin:10px 18px}
+nav .count{color:var(--slate);font-size:13px;font-variant-numeric:tabular-nums}
+.content{flex:1;min-width:0;padding:24px 36px;max-width:1120px}
+.content section{margin-top:30px}
+.filters{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.filters select,.filters input{font:14px var(--sans);padding:7px 9px;border:1px solid var(--rule);border-radius:3px;background:var(--sheet);color:var(--ink)}
+.f-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.f-bar input[type=search]{flex:1 1 320px;min-width:0;max-width:560px;font-size:15px;padding:8px 11px}
+.f-toggle{display:inline-flex;align-items:center;gap:6px;padding:8px 14px}
+.f-toggle[aria-expanded=true],.f-toggle[aria-pressed=true]{background:var(--teal);color:#fff}
+.f-n{font-size:12.5px;font-weight:600;background:var(--teal);color:#fff;border-radius:9px;padding:0 7px;line-height:18px}
+.f-n:empty{display:none}
+.f-toggle[aria-expanded=true] .f-n{background:#fff;color:var(--teal)}
+.f-panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 16px;margin-top:12px;padding:16px;background:var(--sheet);border:1px solid var(--rule);border-radius:3px}
+.f-field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--slate);min-width:0;margin:0;padding:0;border:0}
+.f-field select{width:100%}
+.f-dates{grid-column:span 2}
+.f-dates legend{padding:0;margin-bottom:4px}
+.f-dates{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+.f-dates input{flex:1 1 130px;min-width:0}
+.f-dates span{font-size:13px}
+.f-check{display:flex;align-items:center;gap:8px;font-size:14px;align-self:end;padding-bottom:7px}
+.f-check input{margin:0;width:16px;height:16px;accent-color:var(--teal)}
+.f-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.f-chips:not(.on){display:none}
+.chip{display:inline-flex;align-items:center;gap:4px;font:13.5px var(--sans);background:var(--teal-wash);color:var(--ink);border:1px solid #bcd9d5;border-radius:14px;padding:2px 4px 2px 11px;cursor:pointer}
+.chip span{font-size:15px;line-height:1;color:var(--teal);padding:0 5px}
+.chip:hover{border-color:var(--teal)}
+.f-clear-all{order:99;border:0;background:none;color:var(--teal);font:14px var(--sans);text-decoration:underline;cursor:pointer;padding:2px 6px}
+
+/* tiles: the week's dated items */
+.tiles:empty{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;margin-bottom:22px;background:var(--rule);border:1px solid var(--rule)}
+.tile{background:var(--sheet);padding:12px 14px;cursor:pointer}
+.tile:hover{background:var(--teal-wash)}
+.tile .t{font-size:13px;color:var(--teal);font-weight:600}
+.tile b{display:block;margin:2px 0 4px;font:600 15.5px/1.35 var(--serif)}
+
+/* Card: meta column on the left, claims and their quotes on the right */
+.card{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 28px;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:22px 26px 20px;margin-bottom:16px;scroll-margin-top:16px}
+.card .side{font-size:13.5px;color:var(--slate);line-height:1.4}
+.card .side dl{margin:0}
+.card .side dt{font-size:12.5px;color:var(--slate);margin-top:10px}
+.card .side dt:first-child{margin-top:0}
+.card .side dd{margin:0;color:var(--ink);font-weight:500}
+.card .side .catname{color:var(--teal);font-weight:600;font-size:15px}
+.conf{display:inline-flex;gap:2px;margin-left:6px;vertical-align:1px}
+.conf i{width:10px;height:6px;background:var(--rule)}
+.conf i.on{background:var(--ink)}
+.card .body{min-width:0}
+.card h3{margin:0 0 8px;font:600 22px/1.2 var(--sans);letter-spacing:-.005em}
+.card .lbls{margin-bottom:6px}
+.card .lbls span,.lbl{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:3px;background:#eceff1;margin:0 4px 4px 0}
+.lbl.paid{background:#fbe9e7;color:var(--red);font-weight:600}
+.lbl.draft{background:#fff3d1;color:var(--amber)}.lbl.final{background:#e2f2e8;color:var(--green)}
+.part{font-size:14px;font-weight:600;color:var(--slate);margin:16px 0 4px}
+.claim{margin:0 0 12px}
+.claim>.said{font:16.5px/1.55 var(--serif);max-width:42em}
+.quote{margin:4px 0 6px;padding:0 0 0 14px;border-left:2px solid var(--rule);font:14px/1.65 var(--serif);color:#3a4650;max-width:46em}
+.claim>.said+.quote{margin-top:8px}
+.quote .src{font:13px var(--sans);color:var(--slate);margin-left:6px;white-space:nowrap}
+.quote .src a{color:var(--teal)}
+.kv{font-size:13.5px;color:var(--slate)}
+.kv b{color:var(--ink);font-weight:600}
+.reg{background:var(--teal-wash);border-left:3px solid var(--teal);padding:10px 14px;margin:14px 0 6px;font:15px/1.5 var(--serif)}
+.reg .kv{font-family:var(--sans);margin-top:4px}
+.fit{margin-top:10px}
+.actions{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--rule-soft);list-style:none}
+.actions li{margin:0 0 6px;padding-left:18px;position:relative}
+.actions li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border:1.5px solid var(--teal);border-radius:1px}
+.actions .team{font-weight:600}
+.prop{font-size:12.5px;color:var(--purple)}
+
+/* tables */
+table{border-collapse:collapse;width:100%;background:var(--sheet);font-size:14px;border:1px solid var(--rule)}
+th,td{text-align:left;border-bottom:1px solid var(--rule-soft);padding:8px 10px;vertical-align:top}
+thead th{background:#e9edec;font-weight:600;font-size:13.5px;border-bottom:1px solid var(--rule)}
+tbody th{font-weight:500;color:var(--slate);width:40%}
+td:has(>a[href="#"]){font-family:var(--serif)}
+.cov{display:inline-block;min-width:92px;padding:1px 8px;border-radius:3px;color:#fff;font-size:12.5px;text-align:center}
+.cov.green{background:var(--green)}.cov.grey{background:var(--grey)}.cov.red{background:var(--red)}
+.cov.amber{background:var(--amber)}.cov.blue{background:var(--blue)}.cov.purple{background:var(--purple)}
+.acc{margin:30px 0 0}
+.acc>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;padding:4px 0}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::before{content:"\25B8";color:var(--slate)}
+.acc[open]>summary::before{content:"\25BE"}
+.acc>summary h2{margin:0!important}
+.acc table{margin-top:10px}
+.empty{background:var(--sheet);border:1px dashed var(--rule);border-radius:3px;padding:16px 18px;color:var(--slate)}
+.empty b{color:var(--ink)}
+.empty .kv{margin-top:8px;line-height:2}
+.nr{font-size:12px;background:#fff3d1;color:var(--amber);padding:1px 6px;border-radius:3px}
+
+/* review mode */
+.rv{display:none}
+body.reviewing .rv{display:inline-flex}
+body.reviewing{padding-bottom:72px}
+body.reviewing .content{padding-bottom:40px}
+.rv-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.rv-tools label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--slate)}
+.rv-tools input[type=number]{width:64px}
+.btn.quiet{border-color:var(--rule);color:var(--ink)}
+.btn.danger{border-color:#e3b4ae;color:var(--red)}
+.btn.danger:hover{background:#fbe9e7}
+.btn.small{font-size:13px;padding:3px 9px}
+.rv-why{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:10px 12px;background:#fbe9e7;border-radius:3px;font-size:14px}
+.rv-why .chip{background:#fff;border-color:#e3b4ae}
+.rv-marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rv-mark{display:inline-flex;gap:8px;align-items:center;font-size:13px;background:#fff6dc;border:1px solid #ecd28b;border-radius:3px;padding:2px 4px 2px 9px}
+.rv-mark button{border:0;background:none;color:var(--teal);text-decoration:underline;cursor:pointer;font:13px var(--sans)}
+.card.is-removed .body,.card.is-removed .side{opacity:.45}
+.card.editing [data-edit]{outline:1.5px dashed var(--teal);outline-offset:3px;border-radius:2px;background:#f6fbfa;cursor:text}
+.card.editing [data-edit]:focus{outline-style:solid}
+.rv-act{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px}
+.rv-act input{font:13px var(--sans);padding:3px 6px;border:1px solid var(--rule);border-radius:3px;width:130px}
+.rv-act .done{font-size:13px;color:var(--green)}
+#review-panel{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--sheet);border-top:2px solid var(--ink);padding:0;margin:0;box-shadow:0 -4px 16px rgba(20,33,43,.08)}
+.rv-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 40px}
+.rv-count{border:1px solid var(--rule);background:var(--paper);border-radius:3px;padding:6px 12px;font:14px var(--sans);cursor:pointer;color:var(--ink)}
+.rv-count[aria-expanded=true]{border-color:var(--ink)}
+.rv-status{flex:1;min-width:120px;font-size:14px;color:var(--green)}
+.rv-who{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;color:var(--slate)}
+.rv-who input{font:14px var(--sans);padding:5px 8px;border:1px solid var(--rule);border-radius:3px;width:150px}
+.rv-drawer{max-height:55vh;overflow:auto;padding:4px 40px 16px;border-top:1px solid var(--rule-soft)}
+.rv-list{margin:8px 0 14px;padding-left:22px}
+.rv-list li{margin:0 0 6px;font-size:14px}
+.rv-list li button{margin-left:8px}
+.rv-list:empty::before{content:"No changes yet. Use the buttons under each Card.";color:var(--slate);font-size:14px;margin-left:-22px}
+.rv-missed{margin:10px 0}
+.rv-missed summary{cursor:pointer;font-size:14px;color:var(--teal)}
+.rv-missed-row{display:grid;grid-template-columns:2fr 1.2fr 1fr auto;gap:10px;align-items:end}
+.rv-missed-row input,.rv-missed-row select{font:14px var(--sans);padding:6px 8px;border:1px solid var(--rule);border-radius:3px}
+.review{grid-column:1/-1;order:-1;border-bottom:1px dashed var(--rule);margin:-4px 0 16px;padding-bottom:12px;font-size:14px;display:none}
+body.reviewing .review{display:block}
+.review select,.review input,.review textarea{font:14px var(--sans);padding:4px 7px;border:1px solid var(--rule);border-radius:3px;background:var(--sheet);color:var(--ink)}
+.review textarea{width:100%;min-height:48px;font-family:var(--serif)}
+.btn{font:500 14px var(--sans);padding:6px 12px;border:1px solid var(--teal);background:var(--sheet);color:var(--teal);border-radius:3px;cursor:pointer}
+.btn:hover{background:var(--teal-wash)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:hover{background:#0a5754}
+#changes{white-space:pre-wrap;background:var(--ink);color:#e6ecef;padding:12px;border-radius:3px;font-size:12px;max-height:280px;overflow:auto}
+
+footer{font-size:13px;color:var(--slate);padding:18px 40px;border-top:1px solid var(--rule)}
+.hidden{display:none!important}
+
+@media (max-width:900px){
+  header{padding:20px 20px 14px}.switch{margin-left:0}
+  #view-brief{padding:22px 20px 40px}.banner,.reissue,footer{padding-left:20px;padding-right:20px}
+  main{flex-direction:column}
+  main>*{min-width:0}
+  .f-bar input[type=search]{flex-basis:100%;max-width:none}
+  .f-panel{grid-template-columns:1fr 1fr}
+  .f-dates,.f-check{grid-column:1/-1}
+  .rv-bar,.rv-drawer{padding-left:16px;padding-right:16px}
+  .rv-status{order:9;flex-basis:100%}
+  .rv-missed-row{grid-template-columns:1fr}
+  nav{width:auto;display:flex;overflow-x:auto;padding:0;border-right:0;border-bottom:1px solid var(--rule)}
+  nav button{width:auto;white-space:nowrap;gap:8px;border-left:0;border-bottom:3px solid transparent;padding:10px 14px}
+  nav button[aria-current=true]{border-bottom-color:var(--teal)}
+  nav .sep{display:none}
+  .content{padding:18px 16px}
+  .card{grid-template-columns:1fr;padding:18px}
+  .card .review{order:0}
+  .card .side{order:2;border-top:1px solid var(--rule-soft);margin-top:14px;padding-top:10px}
+  .card .side dl{display:flex;flex-wrap:wrap;gap:4px 18px}.card .side dt{margin-top:0}
+  .card .body{order:1}
+  #brief-changed li{grid-template-columns:1fr;gap:0}
+  table{display:block;overflow-x:auto}
+  .switch{width:100%}.switch button{flex:1;padding:8px 6px}
+  #view-brief table,#view-brief tbody,#view-brief tr,#view-brief td{display:block;width:auto}
+  #view-brief thead{display:none}
+  #view-brief tr{padding:10px 12px;border-bottom:1px solid var(--rule-soft)}
+  #view-brief td{border:0;padding:1px 0;font-size:14px}
+  #view-brief td:first-child{font-size:15px;margin-bottom:3px}
+  #brief-actions td:nth-child(2)::before{content:"Team: ";color:var(--slate)}
+  #brief-actions td:nth-child(3)::before{content:"Owner: ";color:var(--slate)}
+  #brief-actions td:nth-child(4)::before{content:"Due: ";color:var(--slate)}
+  #brief-actions td:nth-child(5)::before{content:"Card: ";color:var(--slate);font-family:var(--sans)}
+  #brief-deadlines td:nth-child(3)::before{content:"Deadline: ";color:var(--slate)}
+  #brief-deadlines td:nth-child(4)::before{content:"Days left: ";color:var(--slate)}
+  #view-brief td[colspan]::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{
+  nav,.switch,.hsearch,.filters,.review,.rv{display:none!important}
+  body{background:#fff}.card{break-inside:avoid;border-color:#bbb}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="mast-name">Clari5 Weekly Intelligence</p>
+    <h1 data-date="{{ e.run_key }}">Edition {{ e.run_key }}</h1>
+    <div class="meta"><span class="state" id="ed-state" data-state="{{ e.state }}">{{ e.state }}</span>
+      Version {{ e.version }}, sources published <span data-date="{{ e.window_start }}">{{ e.window_start }}</span>
+      to <span data-date="{{ e.window_end }}">{{ e.window_end }}</span>.{% if e.approved_by %} Approved by {{ e.approved_by }}.{% endif %}</div>
+  </div>
+  <div class="switch" role="group" aria-label="View">
+    <button id="btn-brief" aria-pressed="true">Leadership brief</button>
+    <button id="btn-dash" aria-pressed="false">Card dashboard</button>
+    <button id="btn-head" aria-pressed="false">Headlines</button>
+    <button id="btn-search" aria-pressed="false">Search</button>
+  </div>
+</header>
+{% if e.banner %}<div class="banner" role="alert">{% for b in e.banner %}<p>{{ b }}</p>{% endfor %}</div>{% endif %}
+{% if e.reissue_note %}<div class="reissue"><b>Reissued:</b> {{ e.reissue_note }}</div>{% endif %}
+
+<div id="view-brief" class="content">
+  <p class="lede" id="brief-lede"></p>
+  <section>
+    <h2>Top actions</h2>
+    <table id="brief-actions"><thead><tr><th>Action</th><th>Team</th><th>Owner</th><th>Due</th><th>Card</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section>
+    <h2>Deadlines ahead</h2>
+    <table id="brief-deadlines"><thead><tr><th>Rule</th><th>Draft or final</th><th>Deadline</th><th>Days left</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section>
+    <h2>Changed since last week</h2>
+    <ul id="brief-changed"></ul>
+  </section>
+</div>
+
+<main id="view-dash" class="hidden">
+  <nav id="menu" aria-label="Menu"></nav>
+  <div class="content">
+    <form class="filters" id="filters" onsubmit="return false">
+      <div class="f-bar">
+        <button type="button" class="btn f-toggle" id="f-toggle" aria-expanded="false" aria-controls="f-panel">Filters <span class="f-n" id="f-n"></span></button>
+        {% if e.state in ("Draft", "InReview") %}<button type="button" class="btn f-toggle" id="btn-review" aria-pressed="false">Review</button>{% endif %}
+        <span class="kv" id="f-count" role="status" aria-live="polite"></span>
+      </div>
+      <div class="f-panel hidden" id="f-panel">
+        <label class="f-field">Region<select id="f-region"><option value="">Any</option></select></label>
+        <label class="f-field">Account<select id="f-account"><option value="">Any</option></select></label>
+        <label class="f-field">Segment<select id="f-segment"><option value="">Any</option></select></label>
+        <label class="f-field">Topic<select id="f-topic"><option value="">Any</option></select></label>
+        <label class="f-field">Tag<select id="f-tag"><option value="">Any</option></select></label>
+        <label class="f-field">Confidence<select id="f-confidence"><option value="">Any</option></select></label>
+        <label class="f-field">Clari5 module<select id="f-module"><option value="">Any</option></select></label>
+        <fieldset class="f-field f-dates"><legend>Date between</legend>
+          <input type="date" id="f-from" aria-label="From date"><span>and</span><input type="date" id="f-to" aria-label="To date"></fieldset>
+        <label class="f-check"><input type="checkbox" id="f-deadline"> Only Cards with a deadline</label>
+      </div>
+      <div class="f-chips" id="f-chips"><button type="button" class="f-clear-all" id="f-clear">Clear all</button></div>
+    </form>
+    <div id="tiles" class="tiles"></div>
+    <div id="cards"></div>
+    <section id="store-results" class="hidden">
+      <h2>Store index</h2>
+      <table><thead><tr><th>Title</th><th>Name</th><th>Date</th><th>State</th><th></th></tr></thead><tbody></tbody></table>
+    </section>
+    <details class="acc" id="coverage-acc">
+      <summary><h2>Coverage log</h2> <span class="kv" id="coverage-sum"></span></summary>
+      <table id="coverage"><thead><tr><th>Name</th><th>Group</th><th>Result</th><th>Code</th><th>Pages read / tried</th><th>Detail</th></tr></thead><tbody></tbody></table>
+    </details>
+    <section><h2>Usage</h2><table id="usage"><tbody></tbody></table></section>
+    <section id="review-panel" class="review" aria-label="Change list">
+      <div class="rv-bar">
+        <button type="button" class="rv-count" id="rv-toggle" aria-expanded="false" aria-controls="rv-drawer"><b id="rv-n">0</b> <span id="rv-n-word">changes</span></button>
+        <span class="rv-status" id="rv-status" role="status" aria-live="polite"></span>
+        <label class="rv-who">Reviewer <input id="reviewer" value="" autocomplete="name"></label>
+        <button type="button" class="btn" id="cp">Copy</button>
+        <button type="button" class="btn primary" id="dl">Download change list</button>
+      </div>
+      <div class="rv-drawer hidden" id="rv-drawer">
+        <p class="kv">Changes stay in this browser until you download them. Run <code>clari5 apply-changes</code> on the file to build the next Draft.
+          Edited text goes through the same gates and checker; an edit that fails keeps the old text.</p>
+        <ol id="rv-list" class="rv-list"></ol>
+        <details class="rv-missed"><summary>Add a page the run missed</summary>
+          <p class="kv">The page is read like any other. Give a number, date or phrase from it so the right Finding is used; if that text is not on the page, nothing is added.</p>
+          <div class="rv-missed-row">
+            <label class="f-field">Link<input id="missed-url" placeholder="https://..."></label>
+            <label class="f-field">Text on the page<input id="missed-point" placeholder="e.g. ₹2.5 crore"></label>
+            <label class="f-field">Category<select id="missed-cat"></select></label>
+            <button type="button" class="btn" id="missed-add">Add page</button>
+          </div>
+        </details>
+        <details><summary class="kv">Show the file</summary><pre id="changes"></pre></details>
+        <button type="button" class="f-clear-all" id="clr">Clear all changes</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="view-head" class="hidden">
+  <nav id="h-menu" aria-label="Headline categories"></nav>
+  <div class="content">
+    <div class="filters f-bar">
+      <span class="kv" id="h-count" role="status" aria-live="polite"></span>
+    </div>
+    <table id="headlines"><thead><tr><th>#</th><th>Topic</th><th>Headline</th><th>Link</th></tr></thead><tbody></tbody></table>
+  </div>
+</main>
+
+<main id="view-search" class="hidden">
+  <div class="content">
+    <h2>Search</h2>
+    <div class="hsearch" role="group" aria-label="Search in">
+      <label><input type="checkbox" id="s-head" checked> Headings</label>
+      <label><input type="checkbox" id="s-card" checked> Cards</label>
+    </div>
+    <form id="vs-form" class="vs-form" onsubmit="return false">
+      <input type="search" id="vs-q" placeholder="Ask in plain words, e.g. which banks can freeze mule accounts?" aria-label="Search the Obsidian vault">
+      <button type="submit" class="btn" id="vs-go">Search</button>
+    </form>
+    <div class="hsearch vs-opts">
+      <label><input type="checkbox" id="vs-all" checked> Search whole vault (untick for this edition only)</label>
+      <label class="vs-sel">Category <select id="vs-cat"><option value="">Any</option></select></label>
+      <label class="vs-sel" id="vs-ed-wrap">Edition <select id="vs-ed"><option value="">Any</option></select></label>
+    </div>
+    <p class="kv" id="vs-status" role="status" aria-live="polite">Searches your Obsidian notes on this computer.</p>
+    <p class="kv" id="vs-read"></p>
+    <div class="vs-chips" id="vs-chips" aria-label="Narrow these results"></div>
+    <ol class="vs-res" id="vs-res"></ol>
+  </div>
+</main>
+
+<footer id="versions">
+  Built with Rules {{ data.versions.get("rules", "?") }}, Extraction prompt {{ data.versions.get("prompt", "?") }},
+  agents {{ data.versions.get("agents", "?") }} and skills {{ data.versions.get("skills", "?") }};
+  generated {{ e.generated_at }}. Not legal advice. Actions are proposals until a reviewer accepts them.
+</footer>
+
+<script type="application/json" id="edition-data">{{ data|tojson }}</script>
+<script>
+(function(){
+"use strict";
+const D = JSON.parse(document.getElementById("edition-data").textContent);
+const $ = (s, r) => (r || document).querySelector(s);
+const el = (tag, attrs, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) n.setAttribute(k, v);
+  }
+  for (const k of kids.flat(Infinity)) if (k !== null && k !== undefined && k !== false) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return n;
+};
+const safeHref = u => (/^https:\/\//i.test(u || "") ? u : null);
+const link = (u, text) => safeHref(u) ? el("a", {href: u, target: "_blank", rel: "noopener noreferrer"}, text || "source") : el("span", {}, text || "");
+const cardsById = Object.fromEntries(D.cards.map(c => [c.id, c]));
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? Number(m[3]) + " " + MONTHS[Number(m[2]) - 1] + " " + m[1] : (d || ""); };
+const known = v => v && v !== "unknown";
+const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll("[data-date]").forEach(n => { const f = fmtDate(n.dataset.date); if (f !== n.dataset.date) n.textContent = n.tagName === "H1" ? "Week to " + f : f; });
+
+/* ---------- view switch ---------- */
+const views = {brief: $("#view-brief"), dash: $("#view-dash"), head: $("#view-head"), search: $("#view-search")};
+function show(v){
+  Object.entries(views).forEach(([k, n]) => n.classList.toggle("hidden", v !== k));
+  $("#btn-brief").setAttribute("aria-pressed", v === "brief");
+  $("#btn-dash").setAttribute("aria-pressed", v === "dash");
+  $("#btn-head").setAttribute("aria-pressed", v === "head");
+  $("#btn-search").setAttribute("aria-pressed", v === "search");
+}
+$("#btn-brief").addEventListener("click", () => show("brief"));
+$("#btn-dash").addEventListener("click", () => show("dash"));
+$("#btn-head").addEventListener("click", () => show("head"));
+$("#btn-search").addEventListener("click", () => show("search"));
+function openCard(id){ show("dash"); select("all"); const n = document.getElementById("card-" + id); if (n) n.scrollIntoView({behavior: calm ? "auto" : "smooth"}); }
+
+/* ---------- leadership brief ---------- */
+(function(){
+  const n = D.cards.length, a = new Set(D.brief.actions.map(x => x.card_id)).size, d = D.brief.deadlines.length;
+  const found = D.coverage.filter(c => c.word === "Found").length;
+  const plural = (k, one, many) => (k === 0 ? "no" : k) + " " + (k === 1 ? one : many);
+  $("#brief-lede").append(
+    el("b", {}, plural(n, "Card", "Cards")), " this week, from " + found + " of " + D.coverage.length + " watched names with something new. ",
+    plural(a, "action", "actions") + " to look at and " + plural(d, "deadline", "deadlines") + " ahead.");
+})();
+const ba = $("#brief-actions tbody");
+if (!D.brief.actions.length) ba.append(el("tr", {}, el("td", {colspan: 5, class: "kv"}, "No actions this week.")));
+/* one row per Card: the actions on a Card become one summary line; several teams show as "Multi" */
+const actionGroups = [];
+D.brief.actions.forEach(a => {
+  let g = actionGroups.find(x => x.card_id === a.card_id);
+  if (!g) { g = {card_id: a.card_id, card_title: a.card_title, items: []}; actionGroups.push(g); }
+  g.items.push(a);
+});
+const uniq = arr => arr.filter((v, i) => v && arr.indexOf(v) === i);
+const lowerFirst = t => /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+const oneLine = items => {
+  const t = items.map(a => a.text.trim().replace(/[.;]+$/, ""));
+  if (t.length === 1) return t[0] + ".";
+  return t[0] + "; " + t.slice(1, -1).map(lowerFirst).map(x => x + "; ").join("") + "and " + lowerFirst(t[t.length - 1]) + ".";
+};
+actionGroups.forEach(g => {
+  const proposed = g.items.some(a => a.status === "proposed");
+  const teams = uniq(g.items.map(a => a.team));
+  const owners = uniq(g.items.map(a => a.owner)), dues = uniq(g.items.map(a => a.due));
+  ba.append(el("tr", {},
+    el("td", {}, oneLine(g.items), " ", proposed ? el("span", {class: "prop"}, "(" + (g.items.find(a => a.status === "proposed").label) + ")") : null),
+    el("td", teams.length > 1 ? {title: teams.join(", ")} : {}, teams.length > 1 ? "Multi" : (teams[0] || "-")),
+    el("td", {}, owners.length > 1 ? "Multi" : (owners[0] || "-")), el("td", {}, dues.join(", ") || "-"),
+    el("td", {}, el("a", {href: "#", onclick: ev => {ev.preventDefault(); openCard(g.card_id);}}, g.card_title))));
+});
+const bd = $("#brief-deadlines tbody");
+if (!D.brief.deadlines.length) bd.append(el("tr", {}, el("td", {colspan: 4, class: "kv"}, "No deadlines ahead.")));
+D.brief.deadlines.forEach(d => bd.append(el("tr", {},
+  el("td", {}, el("a", {href: "#", onclick: ev => {ev.preventDefault(); openCard(d.card_id);}}, d.rule)),
+  el("td", {}, el("span", {class: "lbl " + d.status.toLowerCase()}, d.status)), el("td", {}, d.deadline), el("td", {}, d.days_left))));
+const bc = $("#brief-changed");
+if (!D.brief.changed.length) bc.append(el("li", {class: "kv"}, "Nothing changed since last week."));
+D.brief.changed.forEach(c => bc.append(el("li", {}, el("span", {class: "cat"}, c.category_label),
+  el("div", {}, el("a", {href: "#", onclick: ev => {ev.preventDefault(); openCard(c.card_id);}}, c.title),
+    c.note ? el("span", {class: "note"}, c.note) : null))));
+
+/* ---------- vault search (local service: clari5 vault-serve) ---------- */
+(function(){
+  const BASE = "http://127.0.0.1:8765";
+  const q = $("#vs-q"), all = $("#vs-all"), cat = $("#vs-cat"), ed = $("#vs-ed"), res = $("#vs-res"), st = $("#vs-status"), rd = $("#vs-read"), chips = $("#vs-chips");
+  const OFF = "The local search is not running. Start it with: clari5 vault-serve   (then search again).";
+  let facetsLoaded = false, seq = 0, inflight = null, forceType = "", literal = false;
+  loadFacetsSoon();
+  D.menu.filter(m => m.type === "category").forEach(m => cat.append(el("option", {value: m.label}, m.label)));
+  const get = path => fetch(BASE + path).then(r => { if (!r.ok) throw new Error("bad"); return r.json(); });
+  all.addEventListener("change", () => { $("#vs-ed-wrap").classList.toggle("hidden", !all.checked); if (q.value.trim()) run(); });
+  cat.addEventListener("change", () => { if (q.value.trim()) run(); });
+  ed.addEventListener("change", () => { if (q.value.trim()) run(); });
+  $("#vs-form").addEventListener("submit", () => { forceType = ""; literal = false; run(); });
+  q.addEventListener("input", () => { forceType = ""; literal = false; });
+  function loadFacetsSoon(){ setTimeout(() => loadFacets(), 0); }
+  function loadFacets(){
+    if (facetsLoaded) return;
+    get("/health").then(h => {
+      facetsLoaded = true;
+      Object.keys(h.editions || {}).forEach(e => ed.append(el("option", {value: e}, e + " (" + h.editions[e] + ")")));
+    }).catch(() => {});
+  }
+  function run(){
+    const text = q.value.trim();
+    if (!text) return;
+    const p = new URLSearchParams({q: text, limit: "20"});
+    if (cat.value) p.set("category", cat.value);
+    if (all.checked) { if (ed.value) p.set("edition", ed.value); } else p.set("edition", D.edition.run_key);
+    if (forceType) p.set("type", forceType);
+    if (literal) p.set("smart", "0");
+    st.textContent = "Searching...";
+    const mine = ++seq;                       // only the newest search may show its results
+    if (inflight) inflight.abort();
+    inflight = new AbortController();
+    fetch(BASE + "/search?" + p, {signal: inflight.signal}).then(r => { if (!r.ok) throw new Error("bad"); return r.json(); }).then(r => {
+      if (mine !== seq) return;
+      loadFacets();
+      res.replaceChildren(); chips.replaceChildren(); rd.replaceChildren();
+      const u = r.understood || {};
+      if ((u.applied || []).length) {
+        rd.append("I read this as: ", el("b", {}, u.query), " · " + u.applied.join(" · ") + "  ",
+          el("a", {href: "#", onclick: ev => { ev.preventDefault(); literal = true; run(); }}, "Search my exact words instead"));
+      }
+      (r.chips || []).forEach(c => chips.append(el("button", {type: "button", onclick: () => {
+        const pr = c.params || {};
+        if (pr.category) cat.value = pr.category;
+        if (pr.edition && all.checked) ed.value = pr.edition;
+        if (pr.type) forceType = pr.type;
+        run();
+      }}, c.label + " (" + c.count + ")")));
+      const typeOk = x => x.type === "clari5-finding" ? $("#s-card").checked : x.type === "clari5-edition" ? $("#s-head").checked : true;
+      const rows = r.results.filter(typeOk);
+      st.textContent = rows.length ? rows.length + " matching notes in " + (all.checked ? (ed.value ? "edition " + ed.value : "the whole vault") : "this edition") + (r.semantic ? "" : " (keyword match only)")
+                                   : "No matching notes. Try other words" + (all.checked ? "." : " or tick Search whole vault.");
+      rows.forEach(x => {
+        const meta = [x.category, x.edition && "Edition " + x.edition, x.name].filter(Boolean).join(" · ");
+        const open = "obsidian://open?vault=" + encodeURIComponent(r.vault) + "&file=" + encodeURIComponent(x.path.replace(/\.md$/, ""));
+        res.append(el("li", {},
+          el("div", {class: "vs-t"}, x.title),
+          el("div", {class: "vs-m"}, meta || x.path),
+          el("div", {class: "vs-s"}, x.snippet),
+          el("div", {class: "vs-m"}, el("a", {href: open}, "Open in Obsidian"),
+            x.url ? [" · ", el("a", {href: x.url, target: "_blank", rel: "noopener"}, "Source")] : null)));
+      });
+    }).catch(e => { if (mine !== seq || (e && e.name === "AbortError")) return; res.replaceChildren(); st.textContent = OFF; });
+  }
+})();
+
+/* ---------- menu ---------- */
+let current = "all";
+const menu = $("#menu");
+menu.append(el("button", {"data-id": "all", onclick: () => select("all")}, "All Cards", el("span", {class: "count"}, D.cards.length)));
+menu.append(el("div", {class: "sep"}));
+D.menu.forEach((m, i) => {
+  if (i === 2) menu.append(el("div", {class: "sep"}));
+  menu.append(el("button", {"data-id": m.id, class: "menu-entry", onclick: () => select(m.id)}, m.label,
+    m.type === "category" ? el("span", {class: "count"}, m.cards.length) : null));
+});
+function select(id){
+  current = id;
+  menu.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.id === id));
+  render();
+}
+
+/* ---------- filters ---------- */
+const F = D.filters;
+const fill = (sel, vals) => vals.forEach(v => typeof v === "string" ? sel.append(el("option", {value: v}, v))
+  : sel.append(el("option", {value: v.value}, v.value + " (" + v.count + ")")));
+fill($("#f-region"), F.regions); fill($("#f-account"), F.accounts || []);
+fill($("#f-segment"), F.segments || []); fill($("#f-topic"), F.topics || []); fill($("#f-tag"), F.tags);
+fill($("#f-confidence"), F.confidences || []); fill($("#f-module"), F.modules || []);
+// a list with nothing to choose is hidden instead of looking broken
+[["#f-account", F.accounts], ["#f-segment", F.segments], ["#f-topic", F.topics], ["#f-module", F.modules],
+ ["#f-confidence", F.confidences], ["#f-tag", F.tags], ["#f-region", F.regions]].forEach(([s, v]) => { if (!(v || []).length) $(s).closest("label").classList.add("hidden"); });
+$("#f-toggle").addEventListener("click", () => {
+  const open = $("#f-toggle").getAttribute("aria-expanded") !== "true";
+  $("#f-toggle").setAttribute("aria-expanded", open); $("#f-panel").classList.toggle("hidden", !open);
+  if (open) { const first = $("#f-panel .f-field:not(.hidden) select"); if (first) first.focus(); }
+});
+
+const FILTER_IDS = ["#f-region", "#f-account", "#f-segment", "#f-topic", "#f-tag", "#f-confidence", "#f-module",
+  "#f-from", "#f-to", "#f-deadline"];
+FILTER_IDS.forEach(s => { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
+$("#filters").addEventListener("submit", ev => { ev.preventDefault(); render(); });
+$("#f-clear").addEventListener("click", () => {
+  FILTER_IDS.forEach(s => { const e = $(s); if (e.type === "checkbox") e.checked = false; else e.value = ""; });
+  render();
+});
+function chipLabel(s){
+  const e = $(s);
+  if (s === "#f-deadline") return "With a deadline";
+  if (s === "#f-from") return "From " + fmtDate(e.value);
+  if (s === "#f-to") return "To " + fmtDate(e.value);
+  const name = e.closest("label").firstChild.textContent.trim();
+  return name + ": " + e.options[e.selectedIndex].text.replace(/ \(\d+\)$/, "");
+}
+function renderChips(){
+  const box = $("#f-chips"); box.querySelectorAll(".chip").forEach(c => c.remove());
+  const on = FILTER_IDS.filter(s => { const e = $(s); return e.type === "checkbox" ? e.checked : !!e.value; });
+  on.forEach(s => box.insertBefore(el("button", {type: "button", class: "chip", "aria-label": "Remove filter " + chipLabel(s),
+    onclick: () => { const e = $(s); if (e.type === "checkbox") e.checked = false; else e.value = ""; render(); }},
+    chipLabel(s), el("span", {"aria-hidden": "true"}, "\u00d7")), $("#f-clear")));
+  $("#f-n").textContent = on.length || "";
+  box.classList.toggle("on", on.length > 0);
+}
+function filtersActive(){ return FILTER_IDS.some(s => { const e = $(s); return e.type === "checkbox" ? e.checked : !!e.value.trim(); }); }
+
+function cardText(c){
+  return [c.title, c.category_label, c.tag, ...c.regions, ...c.accounts,
+    ...c.what_happened.map(s => s.text), ...c.why_it_matters.map(s => s.text), ...c.regulatory.map(s => s.text),
+    ...c.evidence.map(e => e.name + " " + e.quotes.join(" ")), ...c.actions.map(a => a.text)].join(" ").toLowerCase();
+}
+function matches(c){
+  const q = ""; // free-text search removed; the header Search button will drive this later
+  if (q && !q.split(/\s+/).every(t => cardText(c).includes(t))) return false;
+  const r = $("#f-region").value, a = $("#f-account").value, t = $("#f-tag").value;
+  const sg = $("#f-segment").value, tp = $("#f-topic").value, cf = $("#f-confidence").value, md = $("#f-module").value;
+  if (r && !c.regions.includes(r)) return false;
+  if (a && !c.accounts.includes(a)) return false;
+  if (sg && !(c.segments || []).includes(sg)) return false;
+  if (tp && !(c.topics || []).includes(tp)) return false;
+  if (t && c.tag !== t) return false;
+  if (cf && c.confidence !== cf) return false;
+  if (md && c.module !== md && !(c.compliance && c.compliance.module === md)) return false;
+  if ($("#f-deadline").checked && !c.deadline && !(c.compliance && c.compliance.by_when_date)) return false;
+  const from = $("#f-from").value, to = $("#f-to").value;
+  if ((from || to) && !c.dates.some(d => (!from || d >= from) && (!to || d <= to))) return false;
+  return true;
+}
+function inView(c){
+  if (current === "all") return true;
+  if (current === "executive_summary") return c.tag === "Pitch-Ready" || c.confidence === "High" || !!c.deadline;
+  if (current === "regional_trends") return c.regions.length > 0;
+  return c.category === current;
+}
+
+/* ---------- cards ---------- */
+function evidenceFor(c, s){
+  return s.finding_ids.map(fid => c.evidence.find(e => e.finding_id === fid)).filter(Boolean);
+}
+function sentenceBlock(c, s){
+  const ev = evidenceFor(c, s);
+  return el("div", {class: "claim"}, el("div", {class: "said", "data-edit": "s" + s.index}, s.text),
+    ev.map(e => e.quotes.map((q, i) => el("blockquote", {class: "quote"}, el("span", {class: "hl"}, q),
+      el("span", {class: "src"}, e.source_removed ? "source removed" : link(e.url, e.name),
+        known(e.pages[i]) ? ", p. " + e.pages[i] : null)))));
+}
+function lbl(t){
+  const cls = /^Paid source/.test(t) ? "lbl paid" : t === "Draft" ? "lbl draft" : t === "Final" ? "lbl final" : "lbl";
+  return el("span", {class: cls}, t);
+}
+function cardNode(c){
+  const e0 = c.evidence[0] || {};
+  const lvl = {Low: 1, Medium: 2, High: 3}[c.confidence] || 0;
+  const meta = (k, v) => v ? [el("dt", {}, k), el("dd", {}, v)] : null;
+  const node = el("article", {class: "card", id: "card-" + c.id},
+    el("aside", {class: "side"}, el("dl", {},
+      el("dt", {class: "hidden"}, "Category"), el("dd", {class: "catname"}, c.category_label),
+      meta("Region", c.regions.join(", ") || "Global"),
+      meta("Published", known(e0.published_date) ? fmtDate(e0.published_date) : "Not stated"),
+      known(e0.event_date) && e0.event_date !== e0.published_date ? meta("Event", fmtDate(e0.event_date)) : null,
+      meta("Confidence", [c.confidence, lvl ? el("span", {class: "conf", "aria-hidden": "true"}, [1, 2, 3].map(i => el("i", {class: i <= lvl ? "on" : ""}))) : null]),
+      meta("Tag", c.tag))),
+    el("div", {class: "body"},
+    el("h3", {"data-edit": "title"}, c.title),
+    c.labels.length ? el("div", {class: "lbls"}, c.labels.map(lbl)) : null,
+    el("div", {class: "part"}, "What happened"), c.what_happened.map(s => sentenceBlock(c, s)),
+    c.why_it_matters.length ? [el("div", {class: "part"}, "Why it matters"), c.why_it_matters.map(s => sentenceBlock(c, s))] : null,
+    (c.category === "regulatory" && (c.compliance && (c.compliance.change || c.compliance.by_when))) ?
+      el("div", {class: "reg"}, el("b", {}, "For bank customers: "), c.regulatory.length ? c.regulatory.map(s => s.text).join(" ") : (c.compliance.change || ""),
+        el("div", {class: "kv"}, "By when: ", el("b", {}, c.compliance.by_when || "not stated"), ". Status: ",
+          el("b", {}, c.status_label || c.compliance.status || "not stated"), ". Clari5 module: ", el("b", {}, c.compliance.module || c.module || "none named"),
+          ". Not legal advice.")) : null,
+    c.competitor_fit ? el("div", {class: "kv fit"}, "Clari5 fit: ", el("b", {}, c.competitor_fit), c.module ? " (" + c.module + ")" : "") : null,
+    c.actions.length ? el("ul", {class: "actions", "aria-label": "Actions"}, c.actions.map(a => el("li", {"data-aid": a.id}, el("span", {class: "team"}, a.team + ": "), a.text,
+      a.owner ? ", " + a.owner : "", a.due ? ", due " + fmtDate(a.due) : "", " ", a.status === "proposed" ? el("span", {class: "prop"}, "(" + a.label + ")") : el("span", {class: "kv"}, "(" + a.status + ")")))) : null),
+    el("div", {class: "review"}));
+  if (document.body.classList.contains("reviewing")) reviewControls(node, c);
+  return node;
+}
+function render(){
+  const list = D.cards.filter(c => inView(c) && matches(c));
+  // menu counts and the result line follow the filters, so a filter visibly does something
+  const passing = D.cards.filter(matches);
+  menu.querySelectorAll("button").forEach(b => {
+    const id = b.dataset.id, cnt = $(".count", b); if (!cnt) return;
+    cnt.textContent = id === "all" ? passing.length : passing.filter(c => c.category === id).length;
+  });
+  renderChips();
+  $("#f-count").textContent = filtersActive() ? "Showing " + list.length + " of " + D.cards.filter(inView).length + " Cards"
+    : list.length + " Cards";
+  const box = $("#cards"); box.replaceChildren();
+  const m = D.menu.find(x => x.id === current);
+  if (m && m.type === "category" && !list.length) {
+    box.append(el("div", {class: "empty"}, el("b", {}, m.empty_text || "No new items"),
+      m.coverage.length ? el("div", {class: "kv"}, "Coverage: ", m.coverage.map(x => el("span", {}, x.name + " ", el("span", {class: "cov " + x.colour}, x.word), " "))) : null));
+  } else if (!list.length) box.append(el("div", {class: "empty"}, filtersActive() ? ["No Cards match these filters. ",
+    el("button", {type: "button", class: "btn", onclick: () => $("#f-clear").click()}, "Clear all filters")] : "No Cards here."));
+  list.forEach(c => box.append(cardNode(c)));
+  const tiles = $("#tiles"); tiles.replaceChildren();
+  if (current === "all" || current === "executive_summary")
+    D.tiles.filter(t => list.some(c => c.id === t.card_id)).slice(0, 6).forEach(t => tiles.append(
+      el("div", {class: "tile", role: "link", tabindex: "0", onclick: () => openCard(t.card_id), onkeydown: ev => { if (ev.key === "Enter") openCard(t.card_id); }}, el("span", {class: "t"}, t.type), el("b", {}, t.title), el("span", {class: "kv"}, t.text))));
+  const q = ""; // free-text search removed; the header Search button will drive this later
+  const sr = $("#store-results"); const tb = $("tbody", sr); tb.replaceChildren();
+  if (q) {
+    const hits = D.store_index.filter(s => q.split(/\s+/).every(t => [s.title, s.name, s.date, s.state, s.url].join(" ").toLowerCase().includes(t)));
+    hits.forEach(s => tb.append(el("tr", {}, el("td", {}, s.title, " ", el("span", {class: "nr"}, s.label)), el("td", {}, s.name),
+      el("td", {}, s.date), el("td", {}, s.state), el("td", {}, link(s.url, "link"), " ", promoteControl(s)))));
+    sr.classList.toggle("hidden", !hits.length);
+  } else sr.classList.add("hidden");
+}
+
+/* ---------- lists ---------- */
+const cov = $("#coverage tbody");
+(function(){
+  const n = {}; D.coverage.forEach(c => { n[c.word] = (n[c.word] || 0) + 1; });
+  $("#coverage-sum").textContent = D.coverage.length + " names: " + Object.entries(n).map(([w, k]) => k + " " + w).join(", ") + ". Open to check results.";
+})();
+D.coverage.forEach(c => cov.append(el("tr", {}, el("td", {}, c.name), el("td", {}, c.group),
+  el("td", {}, el("span", {class: "cov " + c.colour}, c.word)), el("td", {}, c.result_code),
+  el("td", {}, c.pages_read + " / " + c.pages_tried), el("td", {class: "kv"}, c.detail || (c.queries || []).join("; ")))));
+/* ---------- headlines ---------- */
+(function(){
+  const H = D.headlines || [];
+  const label = id => ((D.categories.find(x => x.id === id) || {}).label || id).replace(/^Top\s+/, "");
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "source"; } };
+  const hm = $("#h-menu"), body = $("#headlines tbody");
+  let cat = "all";
+  const entry = (id, text, n) => el("button", {"data-id": id, onclick: () => { cat = id; draw(); }}, text, el("span", {class: "count"}, n));
+  hm.append(entry("all", "All headlines", H.length), el("div", {class: "sep"}));
+  D.categories.forEach(c => hm.append(entry(c.id, label(c.id), H.filter(h => h.category === c.id).length)));
+  function draw(){
+    hm.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.id === cat));
+    const q = [];
+    const rows = H.filter(h => (cat === "all" || h.category === cat)
+      && q.every(t => (h.topic + " " + h.headline).toLowerCase().includes(t)));
+    body.replaceChildren(...rows.map((h, i) => el("tr", {}, el("td", {class: "h-n"}, i + 1), el("td", {class: "h-topic"}, h.topic),
+      el("td", {}, h.headline), el("td", {class: "h-link"}, link(h.link, host(h.link))))));
+    if (!rows.length) body.append(el("tr", {}, el("td", {colspan: 4, class: "kv"}, H.length ? "No headlines match." : "No headlines this week.")));
+    $("#h-count").textContent = rows.length + " of " + H.length + " headlines";
+  }
+  draw();
+})();
+const us = $("#usage tbody");
+Object.entries(D.usage).forEach(([k, v]) => us.append(el("tr", {}, el("th", {}, k.replace(/_/g, " ")), el("td", {}, v))));
+
+/* ---------- review: change list ---------- */
+const KEY = "clari5-changes-" + D.edition.run_key + "-v" + D.edition.version;
+const reviewing = () => document.body.classList.contains("reviewing");
+const catLabel = id => (D.categories.find(x => x.id === id) || {}).label || id;
+const short = t => (t || "").length > 70 ? t.slice(0, 68) + "…" : (t || "");
+let changes = [];
+try { changes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { changes = []; }
+$("#reviewer").value = (function(){ try { return localStorage.getItem("clari5-reviewer") || D.reviewer || ""; } catch (e) { return D.reviewer || ""; } })();
+function changeList(){
+  return {run_key: D.edition.run_key, edition_version: D.edition.version, reviewer: $("#reviewer").value,
+    changes: changes.map(({_label, ...ch}) => ch)};
+}
+// one change per thing: a second edit of the same title, sentence, action or setting replaces the first
+const keyOf = ch => [ch.type === "include" || ch.type === "remove" ? "keep" : ch.type, ch.card_id || "", ch.index ?? "", ch.action_id || "", ch.finding_id || "", ch.url || ""].join("|");
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(changes)); localStorage.setItem("clari5-reviewer", $("#reviewer").value); } catch (e) {}
+  $("#changes").textContent = JSON.stringify(changeList(), null, 1);
+  $("#rv-n").textContent = changes.length;
+  $("#rv-n-word").textContent = changes.length === 1 ? "change" : "changes";
+  const ol = $("#rv-list"); ol.replaceChildren();
+  changes.forEach((ch, i) => ol.append(el("li", {}, ch._label || ch.type,
+    el("button", {type: "button", class: "btn small quiet", onclick: () => undo(i)}, "Undo"))));
+}
+function say(t){ const st = $("#rv-status"); st.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { st.textContent = ""; }, 4000); }
+function add(ch, label){
+  ch._label = label;
+  const k = keyOf(ch), at = changes.findIndex(x => keyOf(x) === k);
+  if (at >= 0) changes[at] = ch; else changes.push(ch);
+  save(); say("Added: " + label); refreshCard(ch.card_id);
+}
+function undo(i){
+  const [ch] = changes.splice(i, 1); save(); say("Undone: " + (ch._label || ch.type)); refreshCard(ch.card_id);
+}
+function refreshCard(id){
+  const c = cardsById[id], n = id && document.getElementById("card-" + id);
+  if (c && n && reviewing()) reviewControls(n, c);
+}
+function pending(cid){ return changes.map((ch, i) => [ch, i]).filter(([ch]) => ch.card_id === cid); }
+
+function reviewControls(node, c){
+  const box = $(".review", node); box.replaceChildren();
+  const mine = pending(c.id);
+  const removed = mine.some(([ch]) => ch.type === "remove");
+  node.classList.toggle("is-removed", removed);
+
+  const editBtn = el("button", {type: "button", class: "btn quiet"}, "Edit text");
+  const cat = el("select", {}, D.categories.map(x => el("option", {value: x.id, selected: x.id === c.category ? "selected" : null}, x.label)));
+  cat.addEventListener("change", () => {
+    if (cat.value === c.category) { const i = changes.findIndex(x => x.type === "recategorise" && x.card_id === c.id); if (i >= 0) undo(i); return; }
+    add({type: "recategorise", card_id: c.id, category: cat.value, reason: "wrong category"}, "Move “" + short(c.title) + "” to " + catLabel(cat.value));
+  });
+  const pos = el("input", {type: "number", min: 1, value: c.position, "aria-label": "Position in the Report"});
+  pos.addEventListener("change", () => { const v = Number(pos.value); if (v >= 1 && v !== c.position)
+    add({type: "reorder", card_id: c.id, position: v}, "Show “" + short(c.title) + "” at position " + v); });
+  const removeBtn = el("button", {type: "button", class: "btn danger"}, "Remove");
+  const why = el("div", {class: "rv-why hidden"}, "Why remove it?",
+    D.feedback_reasons.filter(r => r !== "wrong category" && r !== "missed item").map(r =>
+      el("button", {type: "button", class: "chip", onclick: () => add({type: "remove", card_id: c.id, reason: r}, "Remove “" + short(c.title) + "” (" + r + ")")}, r)),
+    el("button", {type: "button", class: "btn small quiet", onclick: () => why.classList.add("hidden")}, "Cancel"));
+  removeBtn.addEventListener("click", () => { why.classList.toggle("hidden"); const f = $(".chip", why); if (f) f.focus(); });
+
+  // edit title and sentences in place
+  const fields = [...node.querySelectorAll("[data-edit]")];
+  const saveBtn = el("button", {type: "button", class: "btn primary hidden"}, "Save edits");
+  const cancelBtn = el("button", {type: "button", class: "btn quiet hidden"}, "Cancel");
+  const original = new Map(fields.map(f => [f, f.textContent]));
+  function editing(on){
+    node.classList.toggle("editing", on);
+    fields.forEach(f => { if (on) { f.setAttribute("contenteditable", "plaintext-only"); f.setAttribute("role", "textbox"); }
+      else { f.removeAttribute("contenteditable"); f.removeAttribute("role"); } });
+    [saveBtn, cancelBtn].forEach(b => b.classList.toggle("hidden", !on)); editBtn.classList.toggle("hidden", on);
+    if (on && fields[0]) fields[0].focus();
+  }
+  editBtn.addEventListener("click", () => editing(true));
+  cancelBtn.addEventListener("click", () => { fields.forEach(f => { f.textContent = original.get(f); }); editing(false); });
+  saveBtn.addEventListener("click", () => {
+    let n = 0;
+    fields.forEach(f => {
+      const t = f.innerText.replace(/\s+/g, " ").trim(); if (t === original.get(f).trim() || !t) return;
+      n++;
+      if (f.dataset.edit === "title") add({type: "edit_title", card_id: c.id, text: t}, "New title: “" + short(t) + "”");
+      else add({type: "edit_sentence", card_id: c.id, index: Number(f.dataset.edit.slice(1)), text: t}, "Edit a sentence in “" + short(c.title) + "”");
+    });
+    editing(false); if (!n) say("No text changed.");
+  });
+
+  box.append(...[
+    el("div", {class: "rv-tools"}, editBtn, saveBtn, cancelBtn,
+      el("label", {}, "Category", cat), el("label", {}, "Position", pos), removeBtn),
+    why,
+    mine.length ? el("div", {class: "rv-marks"}, mine.map(([ch, i]) => el("span", {class: "rv-mark"}, ch._label || ch.type,
+      el("button", {type: "button", onclick: () => undo(i)}, "Undo")))) : null].filter(Boolean));
+
+  // actions: accept with owner and date, or mark not useful
+  node.querySelectorAll(".actions li[data-aid]").forEach(li => {
+    const old = $(".rv-act", li); if (old) old.remove();
+    const a = c.actions.find(x => String(x.id) === li.dataset.aid); if (!a) return;
+    const set = changes.find(x => x.type === "action" && x.action_id === a.id);
+    const owner = el("input", {placeholder: "Owner", value: (set && set.owner) || a.owner || "", "aria-label": "Owner"});
+    const due = el("input", {type: "date", value: (set && set.due) || a.due || "", "aria-label": "Due date"});
+    li.append(el("div", {class: "rv-act"},
+      set ? el("span", {class: "done"}, set.status === "accepted" ? "Accepted" : "Marked not useful") : null,
+      owner, due,
+      el("button", {type: "button", class: "btn small", onclick: () => add({type: "action", action_id: a.id, card_id: c.id, status: "accepted", owner: owner.value, due: due.value},
+        "Accept action “" + short(a.text) + "”" + (owner.value ? " for " + owner.value : ""))}, "Accept"),
+      el("button", {type: "button", class: "btn small quiet", onclick: () => add({type: "action", action_id: a.id, card_id: c.id, status: "not useful", reason: "not relevant"},
+        "Action not useful: “" + short(a.text) + "”")}, "Not useful")));
+  });
+}
+function promoteControl(s){
+  if (!reviewing()) return null;
+  const cat = el("select", {"aria-label": "Category"}, D.categories.map(x => el("option", {value: x.id, selected: x.id === s.category ? "selected" : null}, x.label)));
+  return el("span", {class: "rv-act"}, cat, el("button", {type: "button", class: "btn small", onclick: () =>
+    add({type: "promote", finding_id: s.finding_id, category: cat.value}, "Make a Card from “" + short(s.title) + "”")}, "Make a Card"));
+}
+const rb = $("#btn-review");
+if (rb) rb.addEventListener("click", () => {
+  const on = !reviewing();
+  document.body.classList.toggle("reviewing", on); rb.setAttribute("aria-pressed", on); show("dash"); render(); save();
+});
+$("#rv-toggle").addEventListener("click", () => {
+  const open = $("#rv-toggle").getAttribute("aria-expanded") !== "true";
+  $("#rv-toggle").setAttribute("aria-expanded", open); $("#rv-drawer").classList.toggle("hidden", !open);
+});
+$("#reviewer").addEventListener("input", save);
+$("#dl").addEventListener("click", () => {
+  if (!$("#reviewer").value.trim()) { say(""); $("#reviewer").focus(); $("#rv-status").textContent = "Add your name as reviewer first."; return; }
+  const blob = new Blob([JSON.stringify(changeList(), null, 1)], {type: "application/json"});
+  const a = el("a", {href: URL.createObjectURL(blob), download: "changes-" + D.edition.run_key + "-v" + D.edition.version + ".json"});
+  document.body.append(a); a.click(); a.remove(); say("Downloaded " + changes.length + " " + (changes.length === 1 ? "change" : "changes") + ".");
+});
+$("#cp").addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText(JSON.stringify(changeList(), null, 1)).then(() => say("Copied the change list.")); });
+$("#clr").addEventListener("click", () => { if (!changes.length || !confirm("Clear all " + changes.length + " changes?")) return;
+  const ids = changes.map(x => x.card_id); changes = []; save(); ids.forEach(refreshCard); say("Cleared all changes."); });
+fill($("#missed-cat"), D.categories.map(x => x.id));
+$("#missed-cat").querySelectorAll("option").forEach(o => { const c = D.categories.find(x => x.id === o.value); if (c) o.textContent = c.label; });
+$("#missed-add").addEventListener("click", () => {
+  const u = $("#missed-url").value.trim();
+  if (!safeHref(u)) { $("#rv-status").textContent = "Give a link that starts with https://"; $("#missed-url").focus(); return; }
+  add({type: "missed_item", url: u, data_point: $("#missed-point").value.trim(), category: $("#missed-cat").value, reason: "missed item"}, "Add page " + short(u));
+  $("#missed-url").value = ""; $("#missed-point").value = "";
+});
+
+select("all");
+save();
+show("brief");
+})();
+</script>
+</body>
+</html>

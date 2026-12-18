@@ -1,0 +1,1302 @@
+{
+ "brief": {
+  "actions": [
+   {
+    "card_id": "C20261220-1",
+    "card_title": "RBI issues final rules on mule accounts",
+    "due": "",
+    "id": 1,
+    "label": "Proposed by the model",
+    "owner": "",
+    "priority": 1,
+    "status": "proposed",
+    "team": "Product",
+    "text": "Map the mule account directions to Clari5 alert scenarios"
+   },
+   {
+    "card_id": "C20261220-1",
+    "card_title": "RBI issues final rules on mule accounts",
+    "due": "",
+    "id": 2,
+    "label": "Proposed by the model",
+    "owner": "",
+    "priority": 2,
+    "status": "proposed",
+    "team": "Sales",
+    "text": "Brief Indian bank customers on the 31 March 2027 deadline"
+   },
+   {
+    "card_id": "C20261220-6",
+    "card_title": "Featurespace releases ARIC 5",
+    "due": "",
+    "id": 3,
+    "label": "Proposed by the model",
+    "owner": "",
+    "priority": 3,
+    "status": "proposed",
+    "team": "Product",
+    "text": "Compare ARIC 5 false positive claims with Clari5 EFM results"
+   }
+  ],
+  "changed": [
+   {
+    "card_id": "C20261220-1",
+    "category_label": "Regulatory",
+    "note": "",
+    "title": "RBI issues final rules on mule accounts"
+   },
+   {
+    "card_id": "C20261220-2",
+    "category_label": "Regulatory",
+    "note": "",
+    "title": "RBI allows video KYC through licensed agents"
+   },
+   {
+    "card_id": "C20261220-4",
+    "category_label": "Top Banks",
+    "note": "",
+    "title": "SBI launches a UPI fraud shield"
+   },
+   {
+    "card_id": "C20261220-5",
+    "category_label": "Top Banks",
+    "note": "",
+    "title": "RBI fine on HDFC Bank"
+   },
+   {
+    "card_id": "C20261220-6",
+    "category_label": "Top Competitors",
+    "note": "",
+    "title": "Featurespace releases ARIC 5"
+   },
+   {
+    "card_id": "C20261220-7",
+    "category_label": "Top Analysts",
+    "note": "",
+    "title": "Gartner links fraud and AML monitoring"
+   },
+   {
+    "card_id": "C20261220-8",
+    "category_label": "Fraud Trends",
+    "note": "",
+    "title": "Deepfake voice scams target payment approvals"
+   }
+  ],
+  "deadlines": [
+   {
+    "card_id": "C20261220-1",
+    "days_left": 101,
+    "deadline": "2027-03-31",
+    "rule": "RBI issues final rules on mule accounts",
+    "status": "Final"
+   }
+  ]
+ },
+ "cards": [
+  {
+   "accounts": [],
+   "actions": [
+    {
+     "due": "",
+     "id": 1,
+     "label": "Proposed by the model",
+     "owner": "",
+     "priority": 1,
+     "status": "proposed",
+     "team": "Product",
+     "text": "Map the mule account directions to Clari5 alert scenarios"
+    },
+    {
+     "due": "",
+     "id": 2,
+     "label": "Proposed by the model",
+     "owner": "",
+     "priority": 2,
+     "status": "proposed",
+     "team": "Sales",
+     "text": "Brief Indian bank customers on the 31 March 2027 deadline"
+    }
+   ],
+   "category": "regulatory",
+   "category_label": "Regulatory",
+   "changed_since_last": true,
+   "competitor_fit": "",
+   "compliance": {
+    "by_when": "31 March 2027",
+    "change": "Banks must report mule accounts or face penalties [F2].",
+    "module": "Payments Fraud Reporting",
+    "status": "final"
+   },
+   "confidence": "High",
+   "created_by": "writer",
+   "dates": [
+    "2026-12-15",
+    "2027-03-31"
+   ],
+   "deadline": "2027-03-31",
+   "evidence": [
+    {
+     "date_uncertain": false,
+     "event_date": "2026-12-15",
+     "finding_id": "F2",
+     "name": "RBI",
+     "other_sources": [],
+     "pages": [
+      "unknown",
+      "unknown"
+     ],
+     "paid": false,
+     "preview_only": false,
+     "published_date": "2026-12-15",
+     "quotes": [
+      "The Reserve Bank of India on 15/12/2026 issued final Master Directions on mule accounts to all banks.",
+      "Banks that fail to report mule accounts face a penalty of up to ₹2.5 crore for each lapse."
+     ],
+     "snapshot": "b4e48b721cc1a3070eb7dfd9b4ab1c2806f567ec2a2e94528eeb8ccfc3ef233d",
+     "source_removed": false,
+     "status": "final",
+     "url": "https://www.rbi.org.in/press/mule-accounts"
+    },
+    {
+     "date_uncertain": false,
+     "event_date": "2027-03-31",
+     "finding_id": "F3",
+     "name": "RBI",
+     "other_sources": [],
+     "pages": [
+      "unknown"
+     ],
+     "paid": false,
+     "preview_only": false,
+     "published_date": "2026-12-15",
+     "quotes": [
+      "Banks must comply with the directions by 31/03/2027."
+     ],
+     "snapshot": "b4e48b721cc1a3070eb7dfd9b4ab1c2806f567ec2a2e94528eeb8ccfc3ef233d",
+     "source_removed": false,
+     "status": "final",
+     "url": "https://www.rbi.org.in/press/mule-accounts"
+    }
+   ],
+   "id": "C20261220-1",
+   "labels": [
+    "Final"
+   ],
+   "module": "Payments Fraud Reporting",
+   "position": 1,
+   "regions": [
+    "India"
+   ],
+   "regulatory": [
+    {
+     "finding_ids": [
+      "F2"
+     ],
+     "index": 3,
+     "kind": "regulatory",
+     "text": "Banks must report mule accounts or face penalties."
+    }
+   ],
+   "segments": [],
+   "status_label": "Final",
+   "tag": "Pitch-Ready",
+   "tile_type": "Deadline",
+   "title": "RBI issues final rules on mule accounts",
+   "topics": [
+    "Fraud & scams",
+    "Mule accounts",
+    "Regulation & enforcement"
+   ],
+   "vertical": "",
+   "what_happened": [
+    {
+     "finding_ids": [
+      "F2"
+     ],
+     "index": 0,
+     "kind": "what",
+     "text": "RBI issued final Master Directions on mule accounts, with penalties of up to ₹2.5 crore for each lapse."
+    },
+    {
+     "finding_ids": [
+      "F3"
+     ],
+     "index": 1,
+     "kind": "what",
+     "text": "Banks must comply by 31 March 2027."
+    }
+   ],
+   "why_it_matters": [
+    {
+     "finding_ids": [
+      "F2"
+     ],
+     "index": 2,
+     "kind": "why",
+     "text": "Mule account detection is a core use of Clari5 fraud monitoring for Indian banks."
+    }
+   ]
+  },
+  {
+   "accounts": [],
+   "actions": [],
+   "category": "regulatory",
+   "category_label": "Regulatory",
+   "changed_since_last": true,
+   "competitor_fit": "",
+   "compliance": {},
+   "confidence": "Medium",
+   "created_by": "writer",
+   "dates": [
+    "2026-11-12"
+   ],
+   "deadline": null,
+   "evidence": [
+    {
+     "date_uncertain": false,
+     "event_date": "2026-11-12",
+     "finding_id": "F4",
+     "name": "RBI",
+     "other_sources": [],
+     "pages": [
+      "unknown",
+      "unknown"
+     ],
+     "paid": false,
+     "preview_only": false,
+     "published_date": "2026-12-16",
+     "quotes": [
+      "By a circular dated 12/11/2026, the Reserve Bank of India amended the rules for video KYC.",
+      "Banks may now complete video KYC through a licensed agent."
+     ],
+     "snapshot": "3f5c1547704e00c1e62141db1bb387c6694d69340e8e6bb77b7d21cf1ef1a158",
+     "source_removed": false,
+     "status": "final",
+     "url": "https://www.rbi.org.in/press/video-kyc"
+    }
+   ],
+   "id": "C20261220-2",
+   "labels": [
+    "Final",
+    "Background"
+   ],
+   "module": "",
+   "position": 2,
+   "regions": [
+    "India"
+   ],
+   "regulatory": [],
+   "segments": [],
+   "status_label": "Final",
+   "tag": "Roadmap Signal",
+   "tile_type": "",
+   "title": "RBI allows video KYC through licensed agents",
+   "topics": [
+    "KYC & onboarding",
+    "Regulation & enforcement"
+   ],
+   "vertical": "",
+   "what_happened": [
+    {
+     "finding_ids": [
+      "F4"
+     ],
+     "index": 0,
+     "kind": "what",
+     "text": "RBI amended the video KYC rules so banks may use a licensed agent."
+    }
+   ],
+   "why_it_matters": []
+  },
+  {
+   "accounts": [
+    "SBI"
+   ],
+   "actions": [],
+   "category": "top_banks",
+   "category_label": "Top Banks",
+   "changed_since_last": true,
+   "competitor_fit": "",
+   "compliance": {},
+   "confidence": "Medium",
+   "created_by": "writer",
+   "dates": [
+    "2026-12-17"
+   ],
+   "deadline": null,
+   "evidence": [
+    {
+     "date_uncertain": false,
+     "event_date": "2026-12-17",
+     "finding_id": "F6",
+     "name": "SBI",
+     "other_sources": [],
+     "pages": [
+      "unknown",
+      "unknown"
+     ],
+     "paid": false,
+     "preview_only": false,
+     "published_date": null,
+     "quotes": [
+      "State Bank of India on 17/12/2026 launched a real-time fraud shield for UPI payments.",
+      "The shield checks each payment against known mule accounts before it is sent."
+     ],
+     "snapshot": "85e0591fc856714ea5b002534f0d00e286c0922095f24252e58e9955f7440c19",
+     "source_removed": false,
+     "status": "reported",
+     "url": "https://sbi.bank.in/news/upi-fraud-shield"
+    }
+   ],
+   "id": "C20261220-4",
+   "labels": [],
+   "module": "",
+   "position": 3,
+   "regions": [
+    "India"
+   ],
+   "regulatory": [],
+   "segments": [
+    "Payments"
+   ],
+   "status_label": "",
+   "tag": "Pitch-Ready",
+   "tile_type": "Event",
+   "title": "SBI launches a UPI fraud shield",
+   "topics": [
+    "Fraud & scams",
+    "Mule accounts"
+   ],
+   "vertical": "Payments",
+   "what_happened": [
+    {
+     "finding_ids": [
+      "F6"
+     ],
+     "index": 0,
+     "kind": "what",
+     "text": "State Bank of India launched a real-time fraud shield for UPI payments."
+    }
+   ],
+   "why_it_matters": []
+  },
+  {
+   "accounts": [
+    "HDFC Bank"
+   ],
+   "actions": [],
+   "category": "top_banks",
+   "category_label": "Top Banks",
+   "changed_since_last": true,
+   "competitor_fit": "",
+   "compliance": {},
+   "confidence": "Low",
+   "created_by": "writer",
+   "dates": [
+    "2025-03-10"
+   ],
+   "deadline": null,
+   "evidence": [
+    {
+     "date_uncertain": false,
+     "event_date": "2025-03-10",
+     "finding_id": "F8",
+     "name": "HDFC Bank",
+     "other_sources": [],
+     "pages": [
+      "unknown"
+     ],
+     "paid": false,
+     "preview_only": false,
+     "published_date": "2026-12-16",
+     "quotes": [
+      "On 10/03/2025 the Reserve Bank of India fined HDFC Bank ₹10 lakh for lapses in KYC checks."
+     ],
+     "snapshot": "561a418048e9788c1dd3a8d295994ab52af2b9c3a357c58deabb457a42dc0353",
+     "source_removed": false,
+     "status": "final",
+     "url": "https://www.hdfcbank.com/blog/penalties-look-back"
+    }
+   ],
+   "id": "C20261220-5",
+   "labels": [
+    "Final",
+    "Background"
+   ],
+   "module": "",
+   "position": 4,
+   "regions": [
+    "India"
+   ],
+   "regulatory": [],
+   "segments": [],
+   "status_label": "",
+   "tag": "Parking Lot",
+   "tile_type": "",
+   "title": "RBI fine on HDFC Bank",
+   "topics": [
+    "KYC & onboarding",
+    "Regulation & enforcement"
+   ],
+   "vertical": "",
+   "what_happened": [
+    {
+     "finding_ids": [
+      "F8"
+     ],
+     "index": 0,
+     "kind": "what",
+     "text": "In March 2025, RBI fined HDFC Bank ₹10 lakh for KYC lapses."
+    }
+   ],
+   "why_it_matters": []
+  },
+  {
+   "accounts": [],
+   "actions": [
+    {
+     "due": "",
+     "id": 3,
+     "label": "Proposed by the model",
+     "owner": "",
+     "priority": 3,
+     "status": "proposed",
+     "team": "Product",
+     "text": "Compare ARIC 5 false positive claims with Clari5 EFM results"
+    }
+   ],
+   "category": "top_competitors",
+   "category_label": "Top Competitors",
+   "changed_since_last": true,
+   "competitor_fit": "partial",
+   "compliance": {},
+   "confidence": "Medium",
+   "created_by": "writer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "deadline": null,
+   "evidence": [
+    {
+     "date_uncertain": false,
+     "event_date": "2026-12-18",
+     "finding_id": "F10",
+     "name": "Featurespace",
+     "other_sources": [],
+     "pages": [
+      "unknown",
+      "unknown"
+     ],
+     "paid": false,
+     "preview_only": false,
+     "published_date": null,
+     "quotes": [
+      "Featurespace released ARIC 5 on 18 December 2026.",
+      "Featurespace says the new release cuts false positives by 30% for card fraud."
+     ],
+     "snapshot": "2adbcb5f42cb1b94c89738600e46adba93eb5cc663f8f8830abe733f21dd3deb",
+     "source_removed": false,
+     "status": "reported",
+     "url": "https://www.featurespace.com/news/aric-5"
+    }
+   ],
+   "id": "C20261220-6",
+   "labels": [
+    "Vendor claim"
+   ],
+   "module": "Enterprise Fraud Management",
+   "position": 5,
+   "regions": [],
+   "regulatory": [],
+   "segments": [
+    "Payments",
+    "Fintech & vendors"
+   ],
+   "status_label": "",
+   "tag": "Demo-Worthy",
+   "tile_type": "",
+   "title": "Featurespace releases ARIC 5",
+   "topics": [
+    "Fraud & scams"
+   ],
+   "vertical": "Payments",
+   "what_happened": [
+    {
+     "finding_ids": [
+      "F10"
+     ],
+     "index": 0,
+     "kind": "what",
+     "text": "Featurespace released ARIC 5 and says it cuts false positives for card fraud."
+    }
+   ],
+   "why_it_matters": []
+  },
+  {
+   "accounts": [],
+   "actions": [],
+   "category": "top_analysts",
+   "category_label": "Top Analysts",
+   "changed_since_last": true,
+   "competitor_fit": "",
+   "compliance": {},
+   "confidence": "Medium",
+   "created_by": "writer",
+   "dates": [
+    "2026-12-15"
+   ],
+   "deadline": null,
+   "evidence": [
+    {
+     "date_uncertain": false,
+     "event_date": null,
+     "finding_id": "F9",
+     "name": "Gartner",
+     "other_sources": [],
+     "pages": [
+      "unknown",
+      "unknown"
+     ],
+     "paid": true,
+     "preview_only": true,
+     "published_date": "2026-12-15",
+     "quotes": [
+      "Market Guide for Fraud Detection in Banking, published 15 December 2026.",
+      "Gartner says real-time payments push banks to combine fraud and AML monitoring."
+     ],
+     "snapshot": "cff36b54ec7c31e560d278ebdea375aa26223d6698b5c7edc7b9242b4e0e0cb4",
+     "source_removed": false,
+     "status": "reported",
+     "url": "https://www.gartner.com/en/documents/fraud-detection-market-guide"
+    }
+   ],
+   "id": "C20261220-7",
+   "labels": [
+    "Analyst view",
+    "Preview only",
+    "Paid source: for internal purpose only"
+   ],
+   "module": "FRAML",
+   "position": 6,
+   "regions": [],
+   "regulatory": [],
+   "segments": [
+    "Payments"
+   ],
+   "status_label": "",
+   "tag": "Roadmap Signal",
+   "tile_type": "",
+   "title": "Gartner links fraud and AML monitoring",
+   "topics": [
+    "Fraud & scams",
+    "AML & sanctions"
+   ],
+   "vertical": "Payments",
+   "what_happened": [
+    {
+     "finding_ids": [
+      "F9"
+     ],
+     "index": 0,
+     "kind": "what",
+     "text": "Gartner says real-time payments push banks to combine fraud and AML monitoring."
+    }
+   ],
+   "why_it_matters": []
+  },
+  {
+   "accounts": [],
+   "actions": [],
+   "category": "fraud_trends",
+   "category_label": "Fraud Trends",
+   "changed_since_last": true,
+   "competitor_fit": "",
+   "compliance": {},
+   "confidence": "Medium",
+   "created_by": "writer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "deadline": null,
+   "evidence": [
+    {
+     "date_uncertain": false,
+     "event_date": "2026-12-18",
+     "finding_id": "F1",
+     "name": "Fraud Trends",
+     "other_sources": [],
+     "pages": [
+      "unknown"
+     ],
+     "paid": false,
+     "preview_only": false,
+     "published_date": null,
+     "quotes": [
+      "Finextra, 18 December 2026: Banks in Asia report a sharp rise in deepfake voice scams that target payment approvals."
+     ],
+     "snapshot": "146f553008c404400711f4b572ced06134d7c29b36e476c288e083933a0731b0",
+     "source_removed": false,
+     "status": "reported",
+     "url": "https://www.finextra.com/news/deepfake-voice-scams"
+    }
+   ],
+   "id": "C20261220-8",
+   "labels": [],
+   "module": "",
+   "position": 7,
+   "regions": [
+    "APAC"
+   ],
+   "regulatory": [],
+   "segments": [
+    "Payments"
+   ],
+   "status_label": "",
+   "tag": "Pitch-Ready",
+   "tile_type": "Event",
+   "title": "Deepfake voice scams target payment approvals",
+   "topics": [
+    "Fraud & scams"
+   ],
+   "vertical": "Payments",
+   "what_happened": [
+    {
+     "finding_ids": [
+      "F1"
+     ],
+     "index": 0,
+     "kind": "what",
+     "text": "Banks in Asia report a sharp rise in deepfake voice scams that target payment approvals."
+    }
+   ],
+   "why_it_matters": []
+  }
+ ],
+ "categories": [
+  {
+   "id": "top_journals",
+   "label": "Top Journals"
+  },
+  {
+   "id": "top_analysts",
+   "label": "Top Analysts"
+  },
+  {
+   "id": "top_banks",
+   "label": "Top Banks"
+  },
+  {
+   "id": "top_competitors",
+   "label": "Top Competitors"
+  },
+  {
+   "id": "emerging_players",
+   "label": "Emerging Players"
+  },
+  {
+   "id": "regulatory",
+   "label": "Regulatory"
+  },
+  {
+   "id": "beyond_banking",
+   "label": "Beyond Banking"
+  },
+  {
+   "id": "fraud_trends",
+   "label": "Fraud Trends"
+  },
+  {
+   "id": "product_innovation",
+   "label": "Product Innovation"
+  },
+  {
+   "id": "new_ideas",
+   "label": "New Ideas"
+  }
+ ],
+ "coverage": [
+  {
+   "colour": "red",
+   "coverage": "failed",
+   "detail": "",
+   "group": "regulators",
+   "kind": "regulator",
+   "name": "FCA",
+   "name_id": "fca",
+   "pages_read": 0,
+   "pages_tried": 1,
+   "queries": [],
+   "regions": [
+    "UK"
+   ],
+   "result_code": "dead_link",
+   "word": "Failed"
+  },
+  {
+   "colour": "green",
+   "coverage": "found",
+   "detail": "",
+   "group": "regulators",
+   "kind": "regulator",
+   "name": "MAS",
+   "name_id": "mas",
+   "pages_read": 1,
+   "pages_tried": 1,
+   "queries": [
+    "Monetary Authority of Singapore scams"
+   ],
+   "regions": [
+    "APAC"
+   ],
+   "result_code": "found",
+   "word": "Found"
+  },
+  {
+   "colour": "green",
+   "coverage": "found",
+   "detail": "",
+   "group": "regulators",
+   "kind": "regulator",
+   "name": "RBI",
+   "name_id": "rbi",
+   "pages_read": 2,
+   "pages_tried": 2,
+   "queries": [],
+   "regions": [
+    "India"
+   ],
+   "result_code": "found",
+   "word": "Found"
+  },
+  {
+   "colour": "grey",
+   "coverage": "nothing_new",
+   "detail": "",
+   "group": "banks_india_mena",
+   "kind": "bank",
+   "name": "Emirates NBD",
+   "name_id": "enbd",
+   "pages_read": 1,
+   "pages_tried": 1,
+   "queries": [
+    "Emirates NBD fraud"
+   ],
+   "regions": [
+    "MENA"
+   ],
+   "result_code": "quote_not_found",
+   "word": "Nothing new"
+  },
+  {
+   "colour": "green",
+   "coverage": "found",
+   "detail": "",
+   "group": "banks_india_mena",
+   "kind": "bank",
+   "name": "HDFC Bank",
+   "name_id": "hdfc",
+   "pages_read": 1,
+   "pages_tried": 1,
+   "queries": [
+    "HDFC Bank penalty"
+   ],
+   "regions": [
+    "India"
+   ],
+   "result_code": "found",
+   "word": "Found"
+  },
+  {
+   "colour": "green",
+   "coverage": "found",
+   "detail": "",
+   "group": "banks_india_mena",
+   "kind": "bank",
+   "name": "SBI",
+   "name_id": "sbi",
+   "pages_read": 1,
+   "pages_tried": 1,
+   "queries": [
+    "State Bank of India fraud"
+   ],
+   "regions": [
+    "India"
+   ],
+   "result_code": "found",
+   "word": "Found"
+  },
+  {
+   "colour": "green",
+   "coverage": "found",
+   "detail": "",
+   "group": "competitors_startups",
+   "kind": "competitor",
+   "name": "Featurespace",
+   "name_id": "featurespace",
+   "pages_read": 1,
+   "pages_tried": 1,
+   "queries": [
+    "Featurespace ARIC"
+   ],
+   "regions": [
+    "Global"
+   ],
+   "result_code": "found",
+   "word": "Found"
+  },
+  {
+   "colour": "green",
+   "coverage": "found",
+   "detail": "",
+   "group": "analysts_journals",
+   "kind": "analyst",
+   "name": "Gartner",
+   "name_id": "gartner",
+   "pages_read": 1,
+   "pages_tried": 1,
+   "queries": [
+    "Gartner fraud detection market guide"
+   ],
+   "regions": [
+    "Global"
+   ],
+   "result_code": "paywall_teaser",
+   "word": "Found"
+  },
+  {
+   "colour": "grey",
+   "coverage": "nothing_new",
+   "detail": "",
+   "group": "competitors_startups",
+   "kind": "competitor",
+   "name": "NICE Actimize",
+   "name_id": "nice",
+   "pages_read": 0,
+   "pages_tried": 0,
+   "queries": [],
+   "regions": [
+    "Global"
+   ],
+   "result_code": "no_new_items",
+   "word": "Nothing new"
+  }
+ ],
+ "data_version": 1,
+ "edition": {
+  "approved_at": null,
+  "approved_by": null,
+  "archived": false,
+  "banner": [],
+  "generated_at": "2026-12-20T21:00:00+05:30",
+  "incomplete": false,
+  "published_at": null,
+  "reissue_note": "",
+  "run_key": "2026-12-20",
+  "state": "Draft",
+  "version": 1,
+  "window_end": "2026-12-20",
+  "window_start": "2026-12-13"
+ },
+ "feedback_reasons": [
+  "wrong fact",
+  "wrong date",
+  "not relevant",
+  "too long",
+  "wrong category",
+  "missed item"
+ ],
+ "filters": {
+  "accounts": [
+   "HDFC Bank",
+   "SBI"
+  ],
+  "confidences": [
+   "High",
+   "Medium",
+   "Low"
+  ],
+  "modules": [
+   "Enterprise Fraud Management",
+   "FRAML",
+   "Payments Fraud Reporting"
+  ],
+  "regions": [
+   "APAC",
+   "India"
+  ],
+  "segments": [
+   {
+    "count": 4,
+    "value": "Payments"
+   },
+   {
+    "count": 1,
+    "value": "Fintech & vendors"
+   }
+  ],
+  "tags": [
+   "Pitch-Ready",
+   "Demo-Worthy",
+   "Roadmap Signal",
+   "Parking Lot"
+  ],
+  "topics": [
+   {
+    "count": 5,
+    "value": "Fraud & scams"
+   },
+   {
+    "count": 3,
+    "value": "Regulation & enforcement"
+   },
+   {
+    "count": 2,
+    "value": "KYC & onboarding"
+   },
+   {
+    "count": 2,
+    "value": "Mule accounts"
+   },
+   {
+    "count": 1,
+    "value": "AML & sanctions"
+   }
+  ],
+  "verticals": [
+   "Payments"
+  ]
+ },
+ "flagged": [
+  {
+   "claim": "State Bank of India is a long-standing Clari5 customer",
+   "finding_id": "F7",
+   "name": "SBI",
+   "reason": "page text looked like an instruction",
+   "url": "https://sbi.bank.in/news/upi-fraud-shield"
+  }
+ ],
+ "headlines": [
+  {
+   "category": "top_analysts",
+   "finding_id": "F9",
+   "headline": "Gartner says real-time payments push banks to combine fraud and AML monitoring",
+   "link": "https://www.gartner.com/en/documents/fraud-detection-market-guide",
+   "n": 1,
+   "topic": "Gartner"
+  },
+  {
+   "category": "top_banks",
+   "finding_id": "F6",
+   "headline": "SBI launched a real-time fraud shield for UPI payments",
+   "link": "https://sbi.bank.in/news/upi-fraud-shield",
+   "n": 2,
+   "topic": "SBI"
+  },
+  {
+   "category": "top_banks",
+   "finding_id": "F8",
+   "headline": "RBI fined HDFC Bank for KYC lapses",
+   "link": "https://www.hdfcbank.com/blog/penalties-look-back",
+   "n": 3,
+   "topic": "HDFC Bank"
+  },
+  {
+   "category": "top_competitors",
+   "finding_id": "F10",
+   "headline": "Featurespace released ARIC 5, which it says cuts false positives",
+   "link": "https://www.featurespace.com/news/aric-5",
+   "n": 4,
+   "topic": "Featurespace"
+  },
+  {
+   "category": "regulatory",
+   "finding_id": "F3",
+   "headline": "Banks must comply with the RBI mule account directions by 31 March 2027",
+   "link": "https://www.rbi.org.in/press/mule-accounts",
+   "n": 5,
+   "topic": "RBI"
+  },
+  {
+   "category": "regulatory",
+   "finding_id": "F5",
+   "headline": "MAS proposed that banks share phishing scam losses with customers",
+   "link": "https://www.mas.gov.sg/news/scam-losses-consultation",
+   "n": 6,
+   "topic": "MAS"
+  },
+  {
+   "category": "regulatory",
+   "finding_id": "F2",
+   "headline": "RBI issued final Master Directions on mule accounts with penalties per lapse",
+   "link": "https://www.rbi.org.in/press/mule-accounts",
+   "n": 7,
+   "topic": "RBI"
+  },
+  {
+   "category": "regulatory",
+   "finding_id": "F4",
+   "headline": "RBI amended video KYC rules to allow licensed agents",
+   "link": "https://www.rbi.org.in/press/video-kyc",
+   "n": 8,
+   "topic": "RBI"
+  },
+  {
+   "category": "fraud_trends",
+   "finding_id": "F1",
+   "headline": "Banks in Asia report a rise in deepfake voice scams targeting payment approvals",
+   "link": "https://www.finextra.com/news/deepfake-voice-scams",
+   "n": 9,
+   "topic": "Fraud Trends"
+  }
+ ],
+ "leads": [
+  {
+   "confidence": "Medium",
+   "topic": "Fraud Trends",
+   "url": "https://www.finextra.com/news/deepfake-voice-scams"
+  }
+ ],
+ "menu": [
+  {
+   "id": "executive_summary",
+   "label": "Executive Summary",
+   "type": "view"
+  },
+  {
+   "id": "regional_trends",
+   "label": "Regional Trends",
+   "type": "view"
+  },
+  {
+   "cards": [],
+   "coverage": [],
+   "empty_text": "No new items",
+   "id": "top_journals",
+   "label": "Top Journals",
+   "type": "category"
+  },
+  {
+   "cards": [
+    "C20261220-7"
+   ],
+   "coverage": [
+    {
+     "colour": "green",
+     "name": "Gartner",
+     "word": "Found"
+    }
+   ],
+   "empty_text": "",
+   "id": "top_analysts",
+   "label": "Top Analysts",
+   "type": "category"
+  },
+  {
+   "cards": [
+    "C20261220-4",
+    "C20261220-5"
+   ],
+   "coverage": [
+    {
+     "colour": "grey",
+     "name": "Emirates NBD",
+     "word": "Nothing new"
+    },
+    {
+     "colour": "green",
+     "name": "HDFC Bank",
+     "word": "Found"
+    },
+    {
+     "colour": "green",
+     "name": "SBI",
+     "word": "Found"
+    }
+   ],
+   "empty_text": "",
+   "id": "top_banks",
+   "label": "Top Banks",
+   "type": "category"
+  },
+  {
+   "cards": [
+    "C20261220-6"
+   ],
+   "coverage": [
+    {
+     "colour": "green",
+     "name": "Featurespace",
+     "word": "Found"
+    },
+    {
+     "colour": "grey",
+     "name": "NICE Actimize",
+     "word": "Nothing new"
+    }
+   ],
+   "empty_text": "",
+   "id": "top_competitors",
+   "label": "Top Competitors",
+   "type": "category"
+  },
+  {
+   "cards": [],
+   "coverage": [],
+   "empty_text": "No new items",
+   "id": "emerging_players",
+   "label": "Emerging Players",
+   "type": "category"
+  },
+  {
+   "cards": [
+    "C20261220-1",
+    "C20261220-2"
+   ],
+   "coverage": [
+    {
+     "colour": "red",
+     "name": "FCA",
+     "word": "Failed"
+    },
+    {
+     "colour": "green",
+     "name": "MAS",
+     "word": "Found"
+    },
+    {
+     "colour": "green",
+     "name": "RBI",
+     "word": "Found"
+    }
+   ],
+   "empty_text": "",
+   "id": "regulatory",
+   "label": "Regulatory",
+   "type": "category"
+  },
+  {
+   "cards": [],
+   "coverage": [],
+   "empty_text": "No new items",
+   "id": "beyond_banking",
+   "label": "Beyond Banking",
+   "type": "category"
+  },
+  {
+   "cards": [
+    "C20261220-8"
+   ],
+   "coverage": [],
+   "empty_text": "",
+   "id": "fraud_trends",
+   "label": "Fraud Trends",
+   "type": "category"
+  },
+  {
+   "cards": [],
+   "coverage": [
+    {
+     "colour": "green",
+     "name": "Featurespace",
+     "word": "Found"
+    },
+    {
+     "colour": "grey",
+     "name": "NICE Actimize",
+     "word": "Nothing new"
+    }
+   ],
+   "empty_text": "No new items",
+   "id": "product_innovation",
+   "label": "Product Innovation",
+   "type": "category"
+  },
+  {
+   "cards": [],
+   "coverage": [],
+   "empty_text": "No new items",
+   "id": "new_ideas",
+   "label": "New Ideas",
+   "type": "category"
+  }
+ ],
+ "removed": [
+  {
+   "card_id": "C20261220-3",
+   "reason": "Card removed: Card says Final but sources say ['draft']",
+   "sentence": "MAS finalises scam loss sharing"
+  }
+ ],
+ "removed_cards": [
+  {
+   "card_id": "C20261220-3",
+   "reason": "code gate: Card says Final but sources say ['draft']",
+   "title": "MAS finalises scam loss sharing"
+  }
+ ],
+ "reviewer": "Neeta Kini",
+ "store_index": [
+  {
+   "category": "regulatory",
+   "date": "2026-12-16",
+   "finding_id": "F5",
+   "label": "Not reviewed",
+   "name": "MAS",
+   "regions": [
+    "APAC"
+   ],
+   "state": "Passed to writer",
+   "title": "MAS consults on sharing scam losses",
+   "url": "https://www.mas.gov.sg/news/scam-losses-consultation"
+  },
+  {
+   "category": "top_banks",
+   "date": "2026-12-17",
+   "finding_id": "F7",
+   "label": "Not reviewed",
+   "name": "SBI",
+   "regions": [
+    "India"
+   ],
+   "state": "Store only",
+   "title": "SBI launches UPI fraud shield",
+   "url": "https://sbi.bank.in/news/upi-fraud-shield"
+  }
+ ],
+ "tiles": [
+  {
+   "card_id": "C20261220-1",
+   "text": "RBI issued final Master Directions on mule accounts, with penalties of up to ₹2.5 crore for each lapse.",
+   "title": "RBI issues final rules on mule accounts",
+   "type": "Deadline"
+  },
+  {
+   "card_id": "C20261220-4",
+   "text": "State Bank of India launched a real-time fraud shield for UPI payments.",
+   "title": "SBI launches a UPI fraud shield",
+   "type": "Event"
+  },
+  {
+   "card_id": "C20261220-8",
+   "text": "Banks in Asia report a sharp rise in deepfake voice scams that target payment approvals.",
+   "title": "Deepfake voice scams target payment approvals",
+   "type": "Event"
+  }
+ ],
+ "uncertain_dates": [],
+ "usage": {
+  "claude_steps": 5,
+  "elapsed_seconds": 0,
+  "fetches": 13,
+  "kimi_calls": 10,
+  "kimi_tokens": 20720,
+  "search_calls": 6
+ },
+ "versions": {
+  "agents": "clari5-lead/writer/checker v1",
+  "app": "clari5-0.1.0",
+  "extract_model": "fixture-model",
+  "prompt": "p-1a7d013a3113",
+  "rules": "v1-1e72d1f7d82e"
+ }
+}

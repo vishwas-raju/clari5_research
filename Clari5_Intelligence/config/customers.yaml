@@ -1,0 +1,3 @@
+# Allow-list of bank names that may appear as Clari5 customers (R14).
+# Product and legal owners decide this list. Empty until confirmed: no bank may be called a Clari5 customer.
+customers: []

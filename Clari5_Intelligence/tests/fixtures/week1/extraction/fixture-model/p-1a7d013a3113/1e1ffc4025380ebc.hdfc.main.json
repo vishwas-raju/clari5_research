@@ -1,0 +1,7 @@
+{
+ "answer": "{\"findings\": [{\"claim\": \"RBI fined HDFC Bank for KYC lapses\", \"quotes\": [\"On 10/03/2025 the Reserve Bank of India fined HDFC Bank ₹10 lakh for lapses in KYC checks.\"], \"event_date_text\": \"10/03/2025\", \"published_date_text\": \"16/12/2026\", \"number_texts\": [\"₹10 lakh\"], \"status\": \"final\", \"category\": \"top_banks\", \"relevance\": 3, \"relevance_reason\": \"enforcement_action\", \"asks_reader_to_act\": false}]}",
+ "tokens_in": 1800,
+ "tokens_out": 400,
+ "refused": false,
+ "error": ""
+}

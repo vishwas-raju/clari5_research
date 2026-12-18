@@ -1,0 +1,148 @@
+entries:
+- id: rbi
+  name: RBI
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 1
+  aliases:
+  - Reserve Bank of India
+  domains:
+  - rbi.org.in
+  feeds:
+  - https://www.rbi.org.in/feed.xml
+- id: mas
+  name: MAS
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - APAC
+  locale: APAC
+  source_rank: 1
+  aliases:
+  - Monetary Authority of Singapore
+  domains:
+  - mas.gov.sg
+  queries:
+  - Monetary Authority of Singapore scams
+- id: fca
+  name: FCA
+  group: regulators
+  pass: A
+  kind: regulator
+  type: both
+  tier: 1
+  regions:
+  - UK
+  locale: UK
+  source_rank: 1
+  aliases:
+  - Financial Conduct Authority
+  domains:
+  - fca.org.uk
+  listing_pages:
+  - https://www.fca.org.uk/news
+- id: sbi
+  name: SBI
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - State Bank of India
+  domains:
+  - sbi.bank.in
+  queries:
+  - State Bank of India fraud
+- id: hdfc
+  name: HDFC Bank
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - India
+  locale: IN
+  source_rank: 2
+  aliases:
+  - HDFC
+  domains:
+  - hdfcbank.com
+  queries:
+  - HDFC Bank penalty
+- id: enbd
+  name: Emirates NBD
+  group: banks_india_mena
+  pass: B
+  kind: bank
+  type: watchlist
+  tier: 1
+  regions:
+  - MENA
+  locale: MENA
+  source_rank: 2
+  aliases:
+  - ENBD
+  domains:
+  - emiratesnbd.com
+  queries:
+  - Emirates NBD fraud
+- id: featurespace
+  name: Featurespace
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: UK
+  source_rank: 3
+  domains:
+  - featurespace.com
+  queries:
+  - Featurespace ARIC
+- id: nice
+  name: NICE Actimize
+  group: competitors_startups
+  pass: C
+  kind: competitor
+  type: watchlist
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 3
+  domains:
+  - niceactimize.com
+  feeds:
+  - https://www.niceactimize.com/feed.xml
+- id: gartner
+  name: Gartner
+  group: analysts_journals
+  pass: C
+  kind: analyst
+  type: source
+  tier: 1
+  regions:
+  - Global
+  locale: US
+  source_rank: 2
+  domains:
+  - gartner.com
+  queries:
+  - Gartner fraud detection market guide

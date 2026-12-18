@@ -1,0 +1,7 @@
+{
+ "answer": "{\"findings\": [{\"claim\": \"Banks in Asia report a rise in deepfake voice scams targeting payment approvals\", \"quotes\": [\"Finextra, 18 December 2026: Banks in Asia report a sharp rise in deepfake voice scams that target payment approvals.\"], \"event_date_text\": \"18 December 2026\", \"published_date_text\": null, \"number_texts\": [], \"status\": \"reported\", \"category\": \"fraud_trends\", \"relevance\": 4, \"relevance_reason\": \"fraud_method\", \"asks_reader_to_act\": false}]}",
+ "tokens_in": 1800,
+ "tokens_out": 400,
+ "refused": false,
+ "error": ""
+}

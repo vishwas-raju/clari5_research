@@ -1,0 +1,53 @@
+# Run settings (architecture spec Â§8). Times are in the timezone below.
+# Paths are relative to the Clari5_Intelligence folder. Env overrides: CLARI5_DATA_DIR, CLARI5_VAULT_DIR.
+data_dir: ../data
+vault_dir: ../vault
+timezone: Asia/Kolkata
+
+schedule:
+  run_weekday: 6          # Sunday (Monday = 0)
+  pre_run_check: "20:30"
+  start: "21:00"
+  resume: "04:00"
+  research_cutoff: "05:00"
+  draft_due: "07:00"
+
+workers:
+  batches: 6              # batch worker threads (tests use 1); was 2, raised 2026-12-14
+  fetch_total: 8          # fetches at the same time in total (still 1 per host)
+  fetch_per_host: 1
+  host_delay_seconds: 10
+  pdf_processes: 1
+  extract_concurrency: 6
+
+people:
+  reviewer: Neeta Kini
+  backup: ""               # open item: backup person
+
+search:
+  provider: brave          # brave | tavily (open item); key in data/.env
+  queries_per_name: 2
+
+openalex:
+  mailto: ""               # optional polite-pool email
+
+research:
+  fetch_retries: 2           # retries after the first try, for 429 and 5xx only; a paywall is never retried
+  reread_known_urls: false   # differential: an article read in an earlier run is not fetched or extracted again
+  refused_skip_days: 30      # sign-in, CAPTCHA and paywall pages are not tried again for this many days
+  uncertain_date_floor: "2026-01-01"   # Findings whose date is uncertain and before this are ignored
+
+# Claude models by CLI alias. An alias always means the newest model of that family.
+# Research extraction: OpenRouter models (OPENROUTER_MODELS in data/.env), then Claude Haiku.
+# Lead and writer steps and research mode: Claude Opus, then Claude Sonnet. Checker: Claude Sonnet, then Claude Opus.
+models:
+  steps: opus
+  steps_fallback: sonnet
+  checker: sonnet           # checker step: Claude Sonnet, then Claude Opus
+  checker_fallback: opus
+  step_timeout_seconds: 3600  # one Claude step; the writer took over 30 minutes with three readers
+  extract_fallback: haiku
+  extract_mode: panel       # panel: every OpenRouter model reads every page, Findings merged | chain: first model still open
+  extract_effort: medium    # OpenRouter thinking effort (low | medium | high); medium tested best on 2026-12-14
+
+user_agent: "Clari5-Intelligence/0.1 (internal research bot)"

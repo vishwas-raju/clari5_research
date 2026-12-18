@@ -1,0 +1,29 @@
+[
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-4",
+   "sentence_index": 0,
+   "verdict": "supported",
+   "note": ""
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-5",
+   "sentence_index": 0,
+   "verdict": "supported",
+   "note": ""
+  }
+ },
+ {
+  "tool": "record_check",
+  "args": {
+   "card_id": "C20261220-6",
+   "sentence_index": 0,
+   "verdict": "supported",
+   "note": ""
+  }
+ }
+]

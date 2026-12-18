@@ -1,0 +1,26 @@
+[
+ {
+  "tool": "rewrite_sentence",
+  "args": {
+   "card_id": "C20261220-4",
+   "sentence_index": 0,
+   "text": "State Bank of India launched a real-time fraud shield for UPI payments [F6]."
+  }
+ },
+ {
+  "tool": "rewrite_sentence",
+  "args": {
+   "card_id": "C20261220-5",
+   "sentence_index": 0,
+   "text": "In March 2025, RBI fined HDFC Bank {{value:F8:0}} for KYC lapses [F8]."
+  }
+ },
+ {
+  "tool": "rewrite_sentence",
+  "args": {
+   "card_id": "C20261220-6",
+   "sentence_index": 0,
+   "text": "Featurespace released ARIC 5 and says it cuts false positives for card fraud [F10]."
+  }
+ }
+]

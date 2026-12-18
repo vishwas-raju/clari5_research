@@ -1,0 +1,26 @@
+# Card filters "Segment" and "Topic" on the Card dashboard (replaces the single "Banking" vertical).
+# Code tags each Card by matching these words (case-insensitive, whole words) in its title, sentences,
+# Finding claims and source names. A Card can have several. No model is used, so it costs nothing.
+# Edit freely: add a value or a word, then re-render (clari5 apply-changes, or the next run).
+
+segments:
+  Retail banking: [retail bank, consumer, customers, savings, deposit, account holders, SMS alert, branch, voice-cloning, voice cloning]
+  Corporate & transaction banking: [corporate, trade finance, treasury, cash management, institutional, business clients, correspondent]
+  Payments: [payment, payments, UPI, NPCI, card, cards, real-time payment, RTP, instant payment, wallet, remittance, merchant, Visa, Mastercard, SWIFT, chargeback]
+  Lending & NBFC: [loan, loans, lending, lender, NBFC, credit, BNPL, microfinance, mortgage]
+  Insurance: [insurance, insurer, IRDAI, reinsurance, claims]
+  Capital markets: [securities, SEBI, broker, brokers, stock exchange, trading, asset manager, fund, funds]
+  Digital assets: [crypto, cryptocurrency, stablecoin, blockchain, tokenized, tokenised, VASP, digital asset, CBDC]
+  Fintech & vendors: [fintech, startup, vendor, acquire, acquisition, funding, raises, platform, SaaS, BioCatch, SEON, Feedzai, NICE Actimize, Featurespace]
+  Government & law enforcement: [police, ED, Enforcement Directorate, CBI, I4C, court, arrested, prosecution, ministry, government]
+
+topics:
+  Fraud & scams: [fraud, scam, scams, phishing, deepfake, impersonation, social engineering, account takeover, APP fraud, voice-cloning, voice cloning]
+  Mule accounts: [mule, mules, mule account, mule accounts, money mule]
+  AML & sanctions: [AML, money laundering, laundering, sanctions, FATF, AMLA, CFT, terrorist financing, PEP, suspicious transaction]
+  KYC & onboarding: [KYC, onboarding, customer due diligence, CDD, identity verification, video KYC, eKYC, remote onboarding]
+  Cyber & incidents: [cyber, CERT-In, incident, breach, ransomware, vulnerability, intrusion, malware, DDoS, KEV]
+  AI & agents: [AI, artificial intelligence, AI agent, AI agents, agentic, machine learning, LLM, generative AI]
+  Open banking & APIs: [open banking, API, APIs, account aggregator, open finance]
+  Regulation & enforcement: [regulation, regulator, directions, circular, guidelines, framework, fine, fined, penalty, penalties, enforcement, consultation]
+  Customer protection: [compensation, refund, liability, complaint, grievance, ombudsman, dispute, disputes]
