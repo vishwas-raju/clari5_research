@@ -6,6 +6,7 @@ Queries hold only public terms: a name, alias or domain and dates. Never profile
 from __future__ import annotations
 
 import json
+import time
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -29,6 +30,47 @@ class SearchUnavailable(Exception):
     """The search key does not work. The run uses feeds and listing pages only."""
 
 
+class SearchError(Exception):
+    """One search call failed for a passing reason (rate limit, server error, timeout, bad answer).
+
+    Only that query is lost; the key still works, so search stays on for the run.
+    """
+
+
+# Waits in seconds before each retry of a rate-limited (429), 5xx or timed-out call.
+RETRY_WAITS: tuple[float, ...] = (2.0, 5.0)
+
+
+def _send(provider: str, request: Callable[[], httpx.Response], bad_key: tuple[int, ...],
+          waits: tuple[float, ...] | None = None) -> dict:
+    """Make one search call with short retries; return the JSON answer.
+
+    Raises SearchUnavailable when the key is refused and SearchError for everything else.
+    """
+    waits = RETRY_WAITS if waits is None else waits
+    why = ""
+    for attempt in range(len(waits) + 1):
+        if attempt:
+            time.sleep(waits[attempt - 1])
+        try:
+            r = request()
+        except httpx.HTTPError as e:  # timeouts, connection and protocol errors
+            why = f"{type(e).__name__}"
+            continue
+        if r.status_code in bad_key:
+            raise SearchUnavailable(f"{provider} HTTP {r.status_code}")
+        if r.status_code == 429 or r.status_code >= 500:
+            why = f"HTTP {r.status_code}"
+            continue
+        if r.is_error:
+            raise SearchError(f"{provider} HTTP {r.status_code}")
+        try:
+            return r.json()
+        except ValueError as e:
+            raise SearchError(f"{provider} answer is not JSON") from e
+    raise SearchError(f"{provider} {why} after {len(waits) + 1} tries")
+
+
 class SearchClient(Protocol):
     name: str
 
@@ -42,6 +84,7 @@ HttpGet = Callable[..., httpx.Response]
 
 class BraveSearch:
     name = "brave"
+    retry_waits: tuple[float, ...] | None = None  # None: RETRY_WAITS
     URL = "https://api.search.brave.com/res/v1/web/search"
 
     def __init__(self, api_key: str, client: httpx.Client | None = None):
@@ -49,13 +92,11 @@ class BraveSearch:
         self.client = client or httpx.Client(timeout=20)
 
     def search(self, query: str, since: date, until: date, count: int = 10) -> list[Candidate]:
-        r = self.client.get(self.URL, params={"q": query, "count": count, "freshness": f"{since.isoformat()}to{until.isoformat()}"},
-                            headers={"X-Subscription-Token": self.api_key, "Accept": "application/json"})
-        if r.status_code in (401, 403, 422):
-            raise SearchUnavailable(f"brave HTTP {r.status_code}")
-        r.raise_for_status()
+        data = _send("brave", lambda: self.client.get(
+            self.URL, params={"q": query, "count": count, "freshness": f"{since.isoformat()}to{until.isoformat()}"},
+            headers={"X-Subscription-Token": self.api_key, "Accept": "application/json"}), (401, 403, 422), self.retry_waits)
         out = []
-        for item in (r.json().get("web") or {}).get("results", []):
+        for item in (data.get("web") or {}).get("results", []):
             out.append(Candidate(item.get("url", ""), item.get("title", ""), item.get("page_age") or item.get("age"),
                                  "search", item.get("description", "")))
         return out
@@ -70,6 +111,7 @@ class BraveSearch:
 
 class TavilySearch:
     name = "tavily"
+    retry_waits: tuple[float, ...] | None = None  # None: RETRY_WAITS
     URL = "https://api.tavily.com/search"
 
     def __init__(self, api_key: str, client: httpx.Client | None = None):
@@ -77,14 +119,12 @@ class TavilySearch:
         self.client = client or httpx.Client(timeout=30)
 
     def search(self, query: str, since: date, until: date, count: int = 10) -> list[Candidate]:
-        r = self.client.post(self.URL, json={"query": query, "max_results": count, "start_date": since.isoformat(),
-                                             "end_date": until.isoformat(), "search_depth": "basic"},
-                             headers={"Authorization": f"Bearer {self.api_key}"})
-        if r.status_code in (401, 403, 432):
-            raise SearchUnavailable(f"tavily HTTP {r.status_code}")
-        r.raise_for_status()
+        data = _send("tavily", lambda: self.client.post(
+            self.URL, json={"query": query, "max_results": count, "start_date": since.isoformat(),
+                            "end_date": until.isoformat(), "search_depth": "basic"},
+            headers={"Authorization": f"Bearer {self.api_key}"}), (401, 403, 432), self.retry_waits)
         return [Candidate(i.get("url", ""), i.get("title", ""), i.get("published_date"), "search", i.get("content", ""))
-                for i in r.json().get("results", [])]
+                for i in data.get("results", [])]
 
     def check(self) -> bool:
         try:

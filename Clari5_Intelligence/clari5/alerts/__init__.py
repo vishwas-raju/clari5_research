@@ -7,6 +7,7 @@ configured internal recipients and are recorded in the Store.
 from __future__ import annotations
 
 import smtplib
+import ssl
 from email.message import EmailMessage
 from typing import Protocol
 
@@ -76,7 +77,8 @@ class SmtpAlerter(_Base):
         msg["To"] = ", ".join(self.recipients)
         msg.set_content(body)
         with smtplib.SMTP(host, port, timeout=30) as s:
-            s.starttls()
+            # Verify the server certificate and host name before the password is sent.
+            s.starttls(context=ssl.create_default_context())
             if user:
                 s.login(user, self.secrets.get("SMTP_PASSWORD"))
             s.send_message(msg)

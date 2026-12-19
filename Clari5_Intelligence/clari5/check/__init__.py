@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Callable
 
+from clari5.search import SearchError
+
 MIN_DISK_BYTES = 5 * 1024**3
 
 
@@ -113,7 +115,11 @@ def extract_check(svc, client=None) -> tuple[bool, str]:
 def search_check(svc) -> tuple[bool, str]:
     if svc.search is None:
         return False, "SEARCH_API_KEY missing in data/.env"
-    return (True, "") if svc.search.check() else (False, "search API refused the key")
+    try:
+        ok = svc.search.check()
+    except SearchError as e:  # rate limit, server error or timeout: the key was not refused
+        return True, f"search API did not answer ({e}); search stays on and each query is retried in the run"
+    return (True, "") if ok else (False, "search API refused the key")
 
 
 def run_prerun(

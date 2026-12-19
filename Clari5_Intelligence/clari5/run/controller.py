@@ -23,7 +23,11 @@ from clari5.run.extract_step import ExtractContext, process_document
 from clari5.run.lock import RunLock
 from clari5.run.services import Services
 from clari5.run.window import compute_window, cutoff_time, run_key_for
-from clari5.search import Candidate, SearchUnavailable
+from clari5.search import Candidate, SearchError, SearchUnavailable
+
+# After this many names in a row lose their search to SearchError, search is turned off for the run
+# (the provider is down), so the rest of the run does not wait out retries for every name.
+SEARCH_ERRORS_BEFORE_OFF = 5
 from clari5.search.sources import (
     KEV_URL, crossref_url, listing_new_items, oldest_useful, openalex_url, read_crossref, read_feed, read_kev,
     read_openalex,
@@ -58,6 +62,7 @@ class RunController:
         self._stop = threading.Event()
         self._stop_why = ""
         self._search_off = False
+        self._search_errors = 0  # names in a row whose search failed with SearchError
 
     # ---- entry points ------------------------------------------------------------
     def start(self, started_by: str = "scheduler", prerun: list | None = None, run_key: date | None = None,
@@ -326,10 +331,20 @@ class RunController:
                         queries.append(q)
                         cands += self.svc.search.search(q, ws - timedelta(days=self.rules.window.slack_days), we)
                     search_finished = True
+                    self._search_errors = 0
                 except SearchUnavailable:
                     self._search_off = True
                     self.store.merge_run_json(key, "notes", {"search_unavailable": True})
                     codes.append("search_unavailable")
+                except SearchError as e:
+                    # A passing failure (429, 5xx, timeout): this name loses its search, the run goes on.
+                    codes.append("search_unavailable")
+                    self._search_errors += 1
+                    if self._search_errors >= SEARCH_ERRORS_BEFORE_OFF and not self._search_off:
+                        self._search_off = True
+                        self.store.merge_run_json(key, "notes", {"search_unavailable": True})
+                        self.store.log(key, f"search turned off after {self._search_errors} names in a row "
+                                            f"failed; last error: {e}", "warning")
                 except CapReached:
                     codes.append("cap_reached")
         # one URL once

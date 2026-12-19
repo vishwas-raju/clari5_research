@@ -4,7 +4,7 @@ from datetime import date
 import httpx
 import pytest
 
-from clari5.search import BraveSearch, FakeSearch, SearchUnavailable, TavilySearch
+from clari5.search import BraveSearch, FakeSearch, SearchError, SearchUnavailable, TavilySearch
 from clari5.search.sources import listing_new_items, read_crossref, read_feed, read_kev, read_openalex
 
 RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>RBI</title>
@@ -68,6 +68,67 @@ def test_brave_and_tavily_parse_and_bad_key():
     t = TavilySearch("k", mock_client(200, {"results": [{"url": "https://b.org/y", "title": "U"}]}))
     assert t.search("q", date(2026, 12, 13), date(2026, 12, 20))[0].title == "U"
     assert not TavilySearch("bad", mock_client(401, {})).check()
+
+
+def scripted_client(*answers):
+    """Answer each request with the next item: an int status (JSON {}), a (status, payload) pair, or an exception."""
+    calls = []
+
+    def handler(req):
+        a = answers[len(calls)]
+        calls.append(req)
+        if isinstance(a, Exception):
+            raise a
+        status, payload = a if isinstance(a, tuple) else (a, {})
+        return httpx.Response(status, json=payload)
+
+    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+
+
+@pytest.mark.parametrize("cls", [BraveSearch, TavilySearch])
+def test_search_retries_429_then_succeeds(cls):
+    ok = {"web": {"results": [{"url": "https://a.org/x"}]}, "results": [{"url": "https://a.org/x"}]}
+    client, calls = scripted_client(429, 503, (200, ok))
+    s = cls("k", client)
+    s.retry_waits = (0, 0)
+    assert s.search("q", date(2026, 12, 13), date(2026, 12, 20))[0].url == "https://a.org/x"
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize("answers", [
+    (429, 429, 429),
+    (500, 502, 503),
+    (httpx.ReadTimeout("slow"), httpx.ConnectError("down"), httpx.ReadTimeout("slow")),
+    (400,),
+])
+def test_search_passing_failures_raise_search_error(answers):
+    client, calls = scripted_client(*answers)
+    s = BraveSearch("k", client)
+    s.retry_waits = (0, 0)
+    with pytest.raises(SearchError):
+        s.search("q", date(2026, 12, 13), date(2026, 12, 20))
+    assert len(calls) == len(answers)
+
+
+def test_search_bad_key_is_not_retried():
+    client, calls = scripted_client(401)
+    s = BraveSearch("bad", client)
+    s.retry_waits = (0, 0)
+    with pytest.raises(SearchUnavailable):
+        s.search("q", date(2026, 12, 13), date(2026, 12, 20))
+    assert len(calls) == 1
+
+
+def test_search_check_keeps_search_on_when_provider_is_down():
+    from types import SimpleNamespace
+
+    from clari5.check import search_check
+
+    client, _ = scripted_client(503, 503, 503)
+    s = BraveSearch("k", client)
+    s.retry_waits = (0, 0)
+    ok, reason = search_check(SimpleNamespace(search=s))
+    assert ok and "did not answer" in reason
 
 
 def test_fake_search():

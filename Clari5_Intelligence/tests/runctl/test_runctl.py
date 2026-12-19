@@ -154,6 +154,24 @@ def test_search_key_invalid_uses_feeds_only(tmp_path, clock):
     assert svc.store.get_run("2026-12-20")["notes"]["search_unavailable"] is True
 
 
+def test_search_error_loses_one_name_not_the_run(tmp_path, clock):
+    from clari5.search import FakeSearch, SearchError
+
+    class FlakySearch(FakeSearch):  # the provider answers 429 / 5xx / timeout for every query
+        def search(self, query, since, until, count=10):
+            raise SearchError("brave HTTP 503 after 3 tries")
+
+    rc, svc = controller(tmp_path, clock, search=FlakySearch())
+    res = rc.start("scheduler")
+    assert res.status == "draft_ready", svc.store.events("2026-12-20")
+    cov = {c["name_id"]: c for c in svc.store.coverage("2026-12-20")}
+    assert set(cov) == {"rbi", "mas", "sbi"}
+    assert cov["rbi"]["coverage"] == "found"
+    assert cov["mas"]["coverage"] == "failed" and cov["mas"]["result_code"] == "search_unavailable"
+    # one failed name does not turn search off for the whole run
+    assert not (svc.store.get_run("2026-12-20")["notes"] or {}).get("search_unavailable")
+
+
 def test_writer_waits_without_claude(tmp_path, clock):
     rc, svc = controller(tmp_path, clock, claude=None)
     res = rc.start()
