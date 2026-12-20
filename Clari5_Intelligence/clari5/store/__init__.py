@@ -122,7 +122,11 @@ class Store:
         class _Tx:
             def __enter__(self_):
                 store._lock.acquire()
-                store.db.execute("BEGIN IMMEDIATE")
+                try:
+                    store.db.execute("BEGIN IMMEDIATE")
+                except BaseException:
+                    store._lock.release()  # a failed BEGIN (e.g. database locked) must not keep the lock
+                    raise
                 return store
 
             def __exit__(self_, exc_type, exc, tb):
@@ -418,17 +422,21 @@ class Store:
         domain = domain.lower().removeprefix("www.")
         snaps = self.all("SELECT * FROM snapshots WHERE removed = 0 AND (host = ? OR host LIKE ?)", [domain, f"%.{domain}"])
         files = 0
-        for s in snaps:
-            for rel in (s["path"], s.get("text_path")):
-                if rel:
-                    p = self.snapshots_dir / rel
-                    if p.exists():
-                        os.chmod(p, stat.S_IWRITE)
-                        p.unlink()
-                        files += 1
-            self.update("snapshots", {"hash": s["hash"]}, {"removed": 1})
-            self.x("UPDATE findings SET source_removed = 1 WHERE snapshot_hash = ?", [s["hash"]])
-        self.insert("takedowns", {"domain": domain, "files": files, "by": by, "at": self.now()})
+        with self.transaction():
+            for s in snaps:
+                for rel in (s["path"], s.get("text_path")):
+                    if rel:
+                        p = self.snapshots_dir / rel
+                        if p.exists():
+                            os.chmod(p, stat.S_IWRITE)
+                            p.unlink()
+                            files += 1
+                self.update("snapshots", {"hash": s["hash"]}, {"removed": 1})
+                self.x("UPDATE findings SET source_removed = 1 WHERE snapshot_hash = ?", [s["hash"]])
+                # The quoted source text must stop being searchable too, not just the stored copy.
+                self.x("UPDATE findings_fts SET quotes = '' WHERE id IN "
+                       "(SELECT id FROM findings WHERE snapshot_hash = ?)", [s["hash"]])
+            self.insert("takedowns", {"domain": domain, "files": files, "by": by, "at": self.now()})
         return files
 
     def lookback_since(self, days: int) -> str:

@@ -106,3 +106,28 @@ def test_source_takedown(store):
     assert store.get_finding(fid)["source_removed"] is True
     assert store.get_text(h) is None
     assert store.one("SELECT * FROM takedowns")["domain"] == "risk.net"
+
+
+def test_takedown_removes_quotes_from_search(store):
+    h = store.put_snapshot(b"paid article", "https://www.risk.net/a", "https://www.risk.net/a", "text/html", "html", "risk.net")
+    store.add_finding(finding_row(snapshot_hash=h, claim="plain claim", quotes=[{"text": "zebrafish secret", "snapshot": h}]))
+    assert store.search("zebrafish")
+    store.delete_source("risk.net", by="legal")
+    assert not store.search("zebrafish")
+
+
+def test_transaction_releases_lock_when_begin_fails(store):
+    import threading
+    store.db.execute("BEGIN")  # make the next BEGIN fail
+    try:
+        try:
+            with store.transaction():
+                pass
+        except Exception:
+            pass
+    finally:
+        store.db.execute("ROLLBACK")
+    got = []
+    t = threading.Thread(target=lambda: got.append(store._lock.acquire(timeout=1)))
+    t.start(); t.join()
+    assert got == [True]

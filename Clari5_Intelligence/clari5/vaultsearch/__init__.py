@@ -477,6 +477,14 @@ def _allowed(origin: str | None) -> bool:
     return host in ("127.0.0.1", "localhost")
 
 
+def _host_ok(host_header: str | None) -> bool:
+    """Refuse any Host that is not this machine; blocks DNS-rebinding pages that resolve to 127.0.0.1."""
+    if not host_header:
+        return False
+    host = host_header.rsplit(":", 1)[0] if not host_header.startswith("[") else host_header.split("]")[0] + "]"
+    return host.lower() in ("127.0.0.1", "localhost", "[::1]")
+
+
 def make_handler(index: VaultIndex, vault_name: str):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *a):  # quiet
@@ -494,7 +502,7 @@ def make_handler(index: VaultIndex, vault_name: str):
             self.wfile.write(body)
 
         def do_OPTIONS(self):
-            if not _allowed(self.headers.get("Origin")):
+            if not _host_ok(self.headers.get("Host")) or not _allowed(self.headers.get("Origin")):
                 return self._send(403, {"error": "origin not allowed"})
             self.send_response(204)
             self.send_header("Access-Control-Allow-Origin", self.headers.get("Origin", "null"))
@@ -503,7 +511,7 @@ def make_handler(index: VaultIndex, vault_name: str):
             self.end_headers()
 
         def do_GET(self):
-            if not _allowed(self.headers.get("Origin")):
+            if not _host_ok(self.headers.get("Host")) or not _allowed(self.headers.get("Origin")):
                 return self._send(403, {"error": "origin not allowed"})
             u = urlparse(self.path)
             q = {k: v[0] for k, v in parse_qs(u.query).items()}

@@ -6,12 +6,15 @@ configured internal recipients and are recorded in the Store.
 
 from __future__ import annotations
 
+import logging
 import smtplib
 import ssl
 from email.message import EmailMessage
 from typing import Protocol
 
 import httpx
+
+log = logging.getLogger(__name__)
 
 
 class Alerter(Protocol):
@@ -50,9 +53,17 @@ class RecordingAlerter(_Base):
 
     channel = "record"
 
-    def __init__(self, store):
+    def __init__(self, store, undelivered_reason: str = ""):
         super().__init__(store)
         self.sent: list[tuple[str, str]] = []
+        # Set when this is a fallback for a channel that is not set up: nobody will read the alert.
+        self.undelivered_reason = undelivered_reason
+
+    def send(self, kind: str, message: str, run_key: str = "") -> bool:
+        if self.undelivered_reason:
+            log.warning("alert %r was only recorded, not delivered: %s", kind, self.undelivered_reason)
+            message = f"{message} [not delivered: {self.undelivered_reason}]"
+        return super().send(kind, message, run_key)
 
     def _deliver(self, subject: str, body: str) -> None:
         self.sent.append((subject, body))
@@ -107,4 +118,10 @@ def make_alerter(settings, store) -> Alerter:
         return TeamsAlerter(store, sec)
     if channel == "email" and sec.has("SMTP_HOST"):
         return SmtpAlerter(store, sec, recipients)
-    return RecordingAlerter(store)
+    if channel == "teams":
+        why = "ALERT_CHANNEL is teams but TEAMS_WEBHOOK_URL is not set"
+    elif channel == "email":
+        why = "ALERT_CHANNEL is email but SMTP_HOST is not set"
+    else:
+        why = f"unknown ALERT_CHANNEL {channel!r}"
+    return RecordingAlerter(store, undelivered_reason=why)
