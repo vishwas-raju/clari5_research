@@ -326,6 +326,31 @@ def headlines(
 
 
 @app.command()
+def rerender(
+    ctx: typer.Context,
+    run_key: Optional[str] = typer.Option(None, help="Run key (Sunday date). Default: the current week."),
+    all_active: bool = typer.Option(False, "--all", help="Every active edition."),
+) -> None:
+    """Write the HTML Report again from its data file with the current template. No research, no Claude."""
+    from clari5.render import _store_numbers, edition_dir, rerender_html
+
+    c = _ctx(ctx)
+    s = c.settings()
+    if all_active:
+        dirs = sorted(p for p in (s.editions_dir / "active").iterdir() if p.is_dir()) if (s.editions_dir / "active").exists() else []
+    else:
+        dirs = [edition_dir(s, _run_key(c, run_key))]
+    numbers = _store_numbers(c.store())
+    done = 0
+    for d in dirs:
+        for data_path in sorted(d.glob("clari5-weekly-*-v*.json")):
+            typer.echo(f"written: {rerender_html(data_path, numbers)}")
+            done += 1
+    if not done:
+        _fail("no edition data file found" + ("" if all_active else f" in {dirs[0]}"))
+
+
+@app.command()
 def vault(ctx: typer.Context) -> None:
     """Export every edition, Finding and name in the Store to the Obsidian vault (no duplicates)."""
     from clari5.vault import export_vault

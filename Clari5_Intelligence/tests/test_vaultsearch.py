@@ -64,6 +64,27 @@ def test_new_and_deleted_notes_picked_up_and_only_new_embedded(tmp_path):
     assert again.refresh()["embedded"] == 0
 
 
+def test_each_card_in_an_edition_note_is_its_own_result(tmp_path):
+    v, ix = make(tmp_path)
+    (v / "E").mkdir()
+    (v / "E/2026-12-20.md").write_text(
+        "---\ntype: clari5-edition\nedition: '2026-12-20'\n---\n\n# Clari5 Weekly Intelligence 2026-12-20\n\n## Cards (2)\n\n"
+        "### Insider fraud cases at Indian banks surface\n\n*Fraud Trends | India | confidence Medium*\n\n"
+        "- An employee used other officials' passwords to move customer funds.\n\n"
+        "### Cash caps for business\n\n*Regulatory | India | confidence High*\n\n- Business cash payments are capped.\n\n"
+        "## Findings (0)\n\n| # | Category |\n", encoding="utf-8")
+    res = ix.search("Insider fraud cases at Indian banks", edition="2026-12-20")
+    assert res[0]["type"] == "clari5-card" and res[0]["title"] == "Insider fraud cases at Indian banks surface"
+    assert res[0]["category"] == "Fraud Trends" and res[0]["path"] == "E/2026-12-20.md"  # opens the real note
+    assert [r["title"] for r in ix.search("cash", kind="clari5-card")] == ["Cash caps for business"]
+    assert ix.refresh()["embedded"] == 0  # Cards are cached like notes
+
+
+def test_question_filler_is_not_searched():
+    from clari5.vaultsearch import understand
+    assert understand("are there any updates on Insider fraud cases at Indian banks", {})["query"] == "Insider fraud cases at Indian banks"
+
+
 def test_keyword_only_without_embedder(tmp_path):
     v = tmp_path / "vault"
     note(v, "F1.md", "Regulatory", "2026-12-13", "Mule rules", "Mule accounts held.")

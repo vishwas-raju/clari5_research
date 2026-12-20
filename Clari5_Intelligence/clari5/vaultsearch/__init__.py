@@ -111,6 +111,30 @@ class Doc:
     tags: list[str]
     url: str
     body: str
+    file: str = ""  # the note on disk, when this Doc is one Card inside an edition note (path is then "<note>#card-N")
+
+
+_CARD_SEC = re.compile(r"^## Cards \(\d+\)\s*$(.*?)(?=^## |\Z)", re.S | re.M)
+_CARD_META = re.compile(r"^\*([^|*]+?)\s*\|", re.M)
+
+
+def _card_docs(ed: Doc) -> list[Doc]:
+    """Each Card in an edition note as its own searchable Doc. Cards have no note of their own, and the edition note
+    is a hub (penalised, capped passages), so without this a Card could never be a result."""
+    m = _CARD_SEC.search(ed.body)
+    if not m:
+        return []
+    parts = re.split(r"^### (.+)$", m.group(1), flags=re.M)
+    out = []
+    for n in range(1, len(parts) - 1, 2):
+        title, body = parts[n].strip(), parts[n + 1].strip()
+        meta = _CARD_META.search(body)
+        # what happened, why it matters and the quotes; not the label line or the action checklist
+        body = "\n".join(ln for ln in body.splitlines() if not ln.startswith(("*", "- [ ]", "- [x]")))
+        out.append(Doc(path=f"{ed.path}#card-{n // 2 + 1}", mtime=ed.mtime, size=ed.size, title=title,
+                       kind="clari5-card", edition=ed.edition, name="", category=meta.group(1).strip() if meta else "",
+                       tags=["clari5/card"], url="", body=f"# {title}\n\n{body}", file=ed.path))
+    return out
 
 
 def _read_doc(root: Path, p: Path) -> Doc:
@@ -228,7 +252,9 @@ class VaultIndex:
     def refresh(self) -> dict:
         """Pick up new, changed and deleted notes. Returns counts."""
         with self._lock:
-            old = {d.path: (d, self.passages[i]) for i, d in enumerate(self.docs)}
+            old: dict[str, list] = {}  # note on disk -> its Docs (the note, plus its Cards for an edition note)
+            for i, d in enumerate(self.docs):
+                old.setdefault(d.file or d.path, []).append((d, self.passages[i]))
             docs, plist, reuse, todo = [], [], {}, []
             for p in sorted(self.root.rglob("*.md")):
                 rel = p.relative_to(self.root)
@@ -237,19 +263,22 @@ class VaultIndex:
                 st = p.stat()
                 key = rel.as_posix()
                 prev = old.get(key)
-                if prev and prev[0].mtime == st.st_mtime and prev[0].size == st.st_size:
-                    d, ps = prev
+                if prev and prev[0][0].mtime == st.st_mtime and prev[0][0].size == st.st_size:
+                    items = prev
                 else:
                     d = _read_doc(self.root, p)
-                    ps = _passages(d)
-                docs.append(d)
-                plist.append(ps)
-                c = self._cached.get(key)
-                if c and c[0] == d.mtime and c[1] == d.size and len(c[2]) == len(ps):
-                    reuse[key] = c[2]
-                else:
-                    todo.append(len(docs) - 1)
-            removed = len(set(old) - {d.path for d in docs})
+                    items = [(d, _passages(d))]
+                    if d.kind == "clari5-edition":
+                        items += [(c, _passages(c)) for c in _card_docs(d)]
+                for d, ps in items:
+                    docs.append(d)
+                    plist.append(ps)
+                    c = self._cached.get(d.path)
+                    if c and c[0] == d.mtime and c[1] == d.size and len(c[2]) == len(ps):
+                        reuse[d.path] = c[2]
+                    else:
+                        todo.append(len(docs) - 1)
+            removed = len(set(old) - {d.file or d.path for d in docs})
             texts = [f"{docs[i].title}. {s}" for i in todo for s in plist[i]]
             new = self._embed(texts) if todo else None
             by_path = dict(reuse)
@@ -365,7 +394,7 @@ class VaultIndex:
         out = []
         for i in order:
             d = self.docs[i]
-            out.append({"path": d.path, "title": d.title, "category": d.category, "edition": d.edition, "type": d.kind,
+            out.append({"path": d.file or d.path, "title": d.title, "category": d.category, "edition": d.edition, "type": d.kind,
                         "name": d.name, "tags": d.tags, "url": d.url, "score": round(final[i], 4),
                         "snippet": _snippet(self.passages[i][best_p[i]], terms)})
         return out
@@ -396,6 +425,7 @@ _CAT_ALIASES = {  # words people use -> category key (matched after _cat_key)
 }
 _CAT_TRIGGER = r"(?:in|under|from|within|only|category|section|top|inside)"
 _FILLER = re.compile(r"^(?:please\s+)?(?:can you\s+)?(?:show|find|search|get|give|list|tell)(?:\s+me)?(?:\s+(?:for|all|the|any))*\s+"
+                     r"|^(?:(?:are|is|were|was)\s+there\s+)?(?:any|all|some)\s+(?:new\s+|recent\s+|latest\s+)?(?:news|updates?|notes?|findings?|cards?)?\s*(?:about|on|of|for|regarding|around)?\s*"
                      r"|^(?:what(?:'s| is| are| was| were)|any|all)\s+(?:the\s+)?(?:news|updates?|notes?|findings?)?\s*(?:about|on|of|for)?\s*"
                      r"|^(?:news|updates?|notes?|findings?)\s+(?:about|on|of|for|from)\s+", re.I)
 

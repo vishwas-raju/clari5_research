@@ -169,3 +169,37 @@ def test_top_actions_rule_is_in_the_template():
     t = (Path(__file__).resolve().parents[1] / "templates" / "report.html.j2").read_text(encoding="utf-8")
     assert "actionGroups" in t and "oneLine(g.items)" in t
     assert 'teams.length > 1 ? "Multi"' in t
+
+
+def test_compliance_value_references_are_filled(svc):
+    """Regression (2026-12-18 edition): compliance notes showed raw {{value:...}} placeholders."""
+    svc.store.update_card("C20261220-1", compliance={"change": "Banks must report quickly [F1].",
+                                                       "by_when": "Penalties up to {{value:F1:0}}.", "status": "final",
+                                                       "module": "Enterprise Fraud Management"})
+    comp = build_data(svc, RK)["cards"][0]["compliance"]
+    assert comp["by_when"] == "Penalties up to ₹2.5 crore."
+    assert comp["change"] == "Banks must report quickly [F1]."  # citations stay in the data file
+
+
+def test_rerender_from_data_file(svc, tmp_path):
+    from clari5.render import _store_numbers, rerender_html
+
+    data = build_data(svc, RK)
+    data["cards"][0]["compliance"] = {"by_when": "Due {{value:F1:0}} and {{value:F9:0}}."}
+    p = tmp_path / f"clari5-weekly-{RK}-v1.json"
+    p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    html = rerender_html(p, _store_numbers(svc.store))
+    assert html.name == f"clari5-weekly-{RK}-v1.html" and html.exists()
+    saved = json.loads(p.read_text(encoding="utf-8"))
+    assert saved["cards"][0]["compliance"]["by_when"] == "Due ₹2.5 crore and {{value:F9:0}}."  # unknown stays as is
+    text = html.read_text(encoding="utf-8")
+    assert 'id="edition-data"' in text and "default-src 'none'" in text
+
+
+def test_report_has_every_view_and_tool(svc):
+    html = render_html(build_data(svc, RK))
+    for needle in ['id="view-head"', 'id="view-search"', 'id="btn-head"', 'id="btn-search"', 'id="diag-drawer"',
+                   'id="jump-modal"', 'id="btn-review"', 'id="review-panel"', 'id="vs-q"', 'id="coverage"']:
+        assert needle in html, needle
+    # the page never shows an unfilled value reference
+    assert "[value]" in html and "\\{\\{\\s*value" in html

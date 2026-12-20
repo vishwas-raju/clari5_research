@@ -103,6 +103,40 @@ def _evidence(store, fid: str) -> dict | None:
     }
 
 
+def fill_refs(text: str, number_texts: "callable") -> str:
+    """Fill ``{{value:F:i}}`` references with the Finding's number text. Everything else is left as it is
+    (``[F..]`` citations stay in the data file; the page hides them).
+
+    ``number_texts(fid)`` returns the Finding's number texts (or None). A reference that cannot be filled
+    is left unchanged; the page shows it as ``[value]``, never raw.
+    """
+    if not isinstance(text, str) or "{{" not in text:
+        return text
+
+    def repl(m: re.Match) -> str:
+        texts = number_texts(m.group(1)) or []
+        idx = int(m.group(2))
+        return texts[idx] if idx < len(texts) else m.group(0)
+
+    return VALUE_RE.sub(repl, text)
+
+
+def _store_numbers(store):
+    def get(fid: str):
+        f = store.get_finding(fid)
+        return (f or {}).get("number_texts") or []
+    return get
+
+
+def fill_compliance(compliance: dict | None, number_texts) -> dict:
+    """Compliance notes are written by the writer with value references like sentences; fill them the same way."""
+    out = dict(compliance or {})
+    for k in ("change", "by_when", "status", "module"):
+        if isinstance(out.get(k), str):
+            out[k] = fill_refs(out[k], number_texts)
+    return out
+
+
 def _card_data(svc, card: dict, actions: list[dict]) -> dict:
     store, rules = svc.store, svc.rules
     sentences = []
@@ -128,7 +162,7 @@ def _card_data(svc, card: dict, actions: list[dict]) -> dict:
         "labels": card["labels"], "status_label": card["status_label"], "regions": card["regions"],
         "accounts": card["accounts"], "vertical": card["vertical"] or "", "tag": card["tag"],
         "confidence": card["confidence"], "tile_type": card["tile_type"], "competitor_fit": card["competitor_fit"],
-        "module": card["module"], "compliance": card["compliance"], "deadline": deadline,
+        "module": card["module"], "compliance": fill_compliance(card["compliance"], _store_numbers(store)), "deadline": deadline,
         "changed_since_last": card["changed_since_last"], "created_by": card["created_by"],
         "evidence": evidence,
         "dates": sorted({e["event_date"] or e["published_date"] for e in evidence if e["event_date"] or e["published_date"]}),
@@ -296,6 +330,27 @@ def write_edition(svc, run_key: str, data: dict | None = None) -> dict:
 
     save(svc.store, run_key, data.get("headlines", []))
     return {"html": html_path, "data": data_path, "dir": out}
+
+
+def rerender_html(data_path: Path, number_texts=None) -> Path:
+    """Write the HTML Report again from an existing data file, e.g. after a template change.
+
+    The data file stays the source; only value references left unfilled in compliance notes are
+    filled (when ``number_texts`` is given) and the data file is updated to match.
+    """
+    data_path = Path(data_path)
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+    if number_texts is not None:
+        changed = False
+        for c in data.get("cards", []):
+            filled = fill_compliance(c.get("compliance"), number_texts)
+            if filled != (c.get("compliance") or {}):
+                c["compliance"], changed = filled, True
+        if changed:
+            data_path.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    html_path = data_path.with_suffix(".html")
+    html_path.write_text(render_html(data), encoding="utf-8")
+    return html_path
 
 
 def render_draft(svc, run_key: str) -> dict:
