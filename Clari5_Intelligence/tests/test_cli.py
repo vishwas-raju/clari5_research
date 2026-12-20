@@ -1,6 +1,7 @@
 """CLI smoke tests on a scripted week (no network)."""
 
 import json
+import re
 
 from typer.testing import CliRunner
 
@@ -14,7 +15,8 @@ COMMANDS = ["check", "run", "resume", "status", "apply-changes", "approve", "pub
 
 
 def test_help_lists_all_commands():
-    out = CliRunner().invoke(app, ["--help"], terminal_width=200).output
+    out = CliRunner().invoke(app, ["--help"], terminal_width=200, color=False).output
+    out = re.sub(r"\x1b\[[0-9;]*m", "", out)  # CI forces colour; the command names are styled
     for c in COMMANDS:
         assert f" {c} " in out, c
 

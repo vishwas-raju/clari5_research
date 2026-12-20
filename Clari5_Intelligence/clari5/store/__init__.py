@@ -131,7 +131,12 @@ class Store:
 
             def __exit__(self_, exc_type, exc, tb):
                 try:
-                    store.db.execute("ROLLBACK" if exc_type else "COMMIT")
+                    try:
+                        store.db.execute("ROLLBACK" if exc_type else "COMMIT")
+                    except BaseException:
+                        if store.db.in_transaction:  # a failed COMMIT must not leave the shared connection mid-transaction
+                            store.db.execute("ROLLBACK")
+                        raise
                 finally:
                     store._lock.release()
                 return False
@@ -221,10 +226,11 @@ class Store:
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
-        if not self.one("SELECT hash FROM snapshots WHERE hash = ?", [h]):
-            self.insert("snapshots", {"hash": h, "url": url, "final_url": final_url, "content_type": content_type,
-                                      "kind": kind, "fetched_at": self.now(),
-                                      "path": str(path.relative_to(self.snapshots_dir)), "host": host})
+        with self._lock:  # check and insert as one step: six batch threads can store the same page
+            if not self.one("SELECT hash FROM snapshots WHERE hash = ?", [h]):
+                self.insert("snapshots", {"hash": h, "url": url, "final_url": final_url, "content_type": content_type,
+                                          "kind": kind, "fetched_at": self.now(),
+                                          "path": str(path.relative_to(self.snapshots_dir)), "host": host})
         return h
 
     def get_snapshot(self, h: str) -> dict | None:
@@ -252,9 +258,10 @@ class Store:
         return self.one("SELECT * FROM url_state WHERE url = ?", [url])
 
     def set_url_state(self, url: str, **vals: Any) -> None:
-        cur = self.url_state(url) or {"url": url, "seen_items": []}
-        cur.update(vals)
-        self.insert("url_state", cur, replace=True)
+        with self._lock:  # read-merge-write as one step so two threads do not lose each other's fields
+            cur = self.url_state(url) or {"url": url, "seen_items": []}
+            cur.update(vals)
+            self.insert("url_state", cur, replace=True)
 
     def log_page(self, run_key: str, name_id: str, url: str, code: str, snapshot_hash: str | None = None,
                  detail: str = "") -> None:

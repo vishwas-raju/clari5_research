@@ -266,8 +266,12 @@ class Extractor:
         resp = self.client.call(tier, req) if tier is not None else self.client.complete(req)
         self.budget.spend("kimi_tokens", resp.tokens_in + resp.tokens_out, check_first=False)
         self.store.add_usage(self.run_key, kimi_calls=1)
-        self.store.log_usage(self.run_key, "kimi", resp.tokens_in, resp.tokens_out, resp.model or self.client.model,
-                             self.prompt_version, f"{req.name_id} {req.attempt} {req.doc_hash[:12]}")
+        # Log under the configured model id: the budget of a resumed run is summed by that id, and the
+        # provider may answer with a dated or routed name. The answered name goes in the detail.
+        configured = getattr(tier, "model", None) or self.client.model
+        answered = f" answered_by={resp.model}" if resp.model and resp.model != configured else ""
+        self.store.log_usage(self.run_key, "kimi", resp.tokens_in, resp.tokens_out, configured,
+                             self.prompt_version, f"{req.name_id} {req.attempt} {req.doc_hash[:12]}{answered}")
         return resp
 
     def extract(self, doc: DocumentText, name_id: str, name: str, aliases: list[str], window_start: date,

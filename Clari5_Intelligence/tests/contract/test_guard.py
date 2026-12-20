@@ -108,6 +108,7 @@ def test_commit_msg_hook_in_a_repo(tmp_path):
     py = sys.executable.replace("\\", "/")
     src = str(ROOT / "scripts" / "git-hooks" / "commit-msg").replace("\\", "/")
     (hooks / "commit-msg").write_text(f'#!/bin/sh\nexec "{py}" "{src}" "$1"\n', encoding="utf-8", newline="\n")
+    (hooks / "commit-msg").chmod(0o755)  # git skips a hook that is not executable (Linux, macOS)
     git("config", "core.hooksPath", "hooks")
     (tmp_path / "clari5" / "gates").mkdir(parents=True)
     (tmp_path / "clari5" / "gates" / "x.py").write_text("x = 1\n")

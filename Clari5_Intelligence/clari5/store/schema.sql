@@ -127,6 +127,7 @@ CREATE TABLE IF NOT EXISTS findings (
 );
 CREATE INDEX IF NOT EXISTS ix_findings_run ON findings(run_key, state);
 CREATE INDEX IF NOT EXISTS ix_findings_name ON findings(name_id, created_at);
+CREATE INDEX IF NOT EXISTS ix_findings_snapshot ON findings(snapshot_hash);
 
 CREATE VIRTUAL TABLE IF NOT EXISTS findings_fts USING fts5(
     id UNINDEXED, name, title, claim, quotes, tokenize = 'unicode61'
@@ -302,3 +303,7 @@ CREATE TABLE IF NOT EXISTS vault_notes (
     updated_at TEXT NOT NULL,
     PRIMARY KEY (kind, key)
 );
+
+-- lookup keys on tables that grow every week (created after their tables)
+CREATE INDEX IF NOT EXISTS ix_usage_run_model ON usage_log(run_key, model);
+CREATE INDEX IF NOT EXISTS ix_dup_log_finding ON dup_log(finding);

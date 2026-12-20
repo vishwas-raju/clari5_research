@@ -11,7 +11,7 @@ import hashlib
 import json
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 
 from clari5.fetch import CapReached, Fetcher, FetchResult
@@ -435,7 +435,7 @@ class RunController:
             self.store.log_page(key, entry.id, c.url, "unchanged", res.snapshot_hash, "same text as an earlier run")
             fetcher.commit(res)
             return "unchanged"
-        ctx.batch_id = batch_id
+        ctx = replace(ctx, batch_id=batch_id)  # a copy: six threads share the one context
         out = process_document(ctx, entry, doc, res.snapshot_hash, res.final_url or c.url, paid=res.paid,
                                preview_only=res.preview_only, published_hint=c.published_text or doc.published or None,
                                source_kind=c.source)

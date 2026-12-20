@@ -131,3 +131,15 @@ def test_transaction_releases_lock_when_begin_fails(store):
     t = threading.Thread(target=lambda: got.append(store._lock.acquire(timeout=1)))
     t.start(); t.join()
     assert got == [True]
+
+
+def test_indexes_exist_for_lookup_keys(store):
+    names = {r["name"] for r in store.all("SELECT name FROM sqlite_master WHERE type = 'index'")}
+    assert {"ix_findings_snapshot", "ix_usage_run_model", "ix_dup_log_finding"} <= names
+
+
+def test_set_url_state_keeps_earlier_fields(store):
+    store.set_url_state("https://x.test/a", processed_run="2026-12-20")
+    store.set_url_state("https://x.test/a", text_hash="abc")
+    st = store.url_state("https://x.test/a")
+    assert st["processed_run"] == "2026-12-20" and st["text_hash"] == "abc"

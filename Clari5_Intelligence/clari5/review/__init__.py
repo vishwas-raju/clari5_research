@@ -251,6 +251,18 @@ def apply_changes(svc, change_list: dict) -> ApplyResult:
     if int(change_list.get("edition_version", ed["version"])) != ed["version"]:
         raise ReviewError(f"the change list is for version {change_list.get('edition_version')}, "
                           f"the edition is at version {ed['version']}: download a new change list")
+    # Check every entry before writing anything, so a bad entry cannot leave half a list applied.
+    for n, ch in enumerate(change_list.get("changes", []), 1):
+        if not isinstance(ch, dict):
+            raise ReviewError(f"change {n} is not an object; nothing was applied")
+        for field in {"edit_sentence": ("index",), "action": ("action_id",), "reorder": ("position",)}.get(
+                ch.get("type"), ()):
+            if field in ch:
+                try:
+                    int(ch[field])
+                except (TypeError, ValueError):
+                    raise ReviewError(f"change {n} ({ch.get('type')}): {field} must be a number, got "
+                                      f"{ch[field]!r}; nothing was applied") from None
     res = ApplyResult()
     pending: list[tuple[str, int, dict]] = []   # (card_id, sentence index, previous sentence state or None)
     promoted: list[str] = []
@@ -322,7 +334,7 @@ def apply_changes(svc, change_list: dict) -> ApplyResult:
             fid = ch.get("finding_id", "")
             f = store.get_finding(fid)
             cat = ch.get("category") or (f or {}).get("category")
-            if not f or f["run_key"] != key or f["state"] in ("on_card", "duplicate") or cat not in svc.rules.category_ids:
+            if not f or f["run_key"] != key or f["state"] in ("on_card", "duplicate", "promoted") or cat not in svc.rules.category_ids:
                 log(ch, fid, False, "cannot promote this Finding")
                 continue
             new_id = _promote(store, key, fid, cat, "promoted")

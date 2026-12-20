@@ -539,7 +539,8 @@ def make_handler(index: VaultIndex, vault_name: str):
                     return self._send(200, {"ok": True, "vault": vault_name, "notes": len(index.docs),
                                             "semantic": index.semantic, **index.facets()})
             except Exception as e:  # keep the service up
-                return self._send(500, {"error": str(e)})
+                print(f"vault-serve error: {e!r}", file=sys.stderr)  # the detail stays in this window, not the browser
+                return self._send(500, {"error": "internal error"})
             self._send(404, {"error": "not found"})
 
     return Handler

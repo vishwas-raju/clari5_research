@@ -28,8 +28,9 @@ New-Item -ItemType Directory -Force $vault | Out-Null
 
 $env:CLARI5_ROLE = "research"
 Remove-Item Env:CLARI5_RUN_KEY -ErrorAction SilentlyContinue
-foreach ($k in @("OPENROUTER_API_KEY", "SEARCH_API_KEY", "SMTP_PASSWORD", "TEAMS_WEBHOOK_URL")) {
-    Remove-Item "Env:$k" -ErrorAction SilentlyContinue
+# Same prefixes the Python steps strip (SECRET_ENV_PREFIXES in clari5/claude/__init__.py).
+Get-ChildItem Env: | Where-Object { $_.Name -match '^(OPENROUTER|EXTRACT|SEARCH|SMTP|TEAMS|PERPLEXITY|GEMINI)_' } | ForEach-Object {
+    Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue
 }
 
 if ($Topic.Trim() -ne "") {
