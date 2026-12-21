@@ -37,6 +37,20 @@ research:
   refused_skip_days: 30      # sign-in, CAPTCHA and paywall pages are not tried again for this many days
   uncertain_date_floor: "2026-01-01"   # Findings whose date is uncertain and before this are ignored
 
+# What the next Report learns from this week's review. The reviewer's change list is the only input:
+# vault notes, reader comments and untouched Cards teach nothing. Code gates and rules are never changed by it.
+learning:
+  enabled: true
+  editions: 8            # recent editions the digest reads
+  min_hits: 1            # a pattern needs this many accepted changes ... (1: one review teaches at once)
+  min_editions: 1        # ... spread over at least this many editions (raise both to need a repeat)
+  max_boost: 1.0         # cap on the ordering nudge; it reorders Findings, never admits or blocks one
+  max_sources: 20        # links added with "Add a page the run missed" that are then watched every week
+  retire_after: 3        # removals from a learned source before it is proposed for removal
+  auto_ingest: true      # Send to Clari5 applies the review itself: ingest, then learn, in the background.
+                         # false: Send only saves the change list and the reviewer runs `clari5 ingest`.
+  auto_timeout_seconds: 1800   # a background ingest or learn is given up on after this
+
 # Claude models by CLI alias. An alias always means the newest model of that family.
 # Research extraction: OpenRouter models (OPENROUTER_MODELS in data/.env), then Claude Haiku.
 # Lead and writer steps and research mode: Claude Opus, then Claude Sonnet. Checker: Claude Sonnet, then Claude Opus.

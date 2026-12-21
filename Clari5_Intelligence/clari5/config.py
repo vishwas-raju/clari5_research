@@ -61,6 +61,23 @@ class ResearchCfg(BaseModel):
     uncertain_date_floor: str = "2026-01-01"  # Findings with an uncertain date before this are ignored
 
 
+class LearningCfg(BaseModel):
+    """What the system learns from the reviewer's change lists. Nothing else teaches it.
+
+    A pattern counts only after ``min_hits`` occurrences in at least ``min_editions`` editions, over the
+    last ``editions`` editions, so one unusual week cannot skew the next Report.
+    """
+    enabled: bool = True
+    editions: int = 8            # how many recent editions the digest reads
+    min_hits: int = 3            # a pattern needs this many accepted changes
+    min_editions: int = 2        # ... spread over this many editions
+    max_boost: float = 1.0       # cap on the ordering nudge: it reorders Findings, never admits or blocks one
+    max_sources: int = 20        # links added in the review that are watched every week
+    retire_after: int = 3        # removals of Cards from a learned source before it is proposed for removal
+    auto_ingest: bool = True     # Send applies the review itself (ingest, then learn); off: the reviewer runs them
+    auto_timeout_seconds: int = 1800   # a background ingest or learn is given up on after this
+
+
 class ModelsCfg(BaseModel):
     """Claude models, by CLI alias: an alias always means the newest model of that family."""
     steps: str = "opus"               # lead and writer steps, research mode
@@ -87,6 +104,7 @@ class RunConfig(BaseModel):
     search: SearchCfg = SearchCfg()
     openalex: OpenAlexCfg = OpenAlexCfg()
     research: ResearchCfg = ResearchCfg()
+    learning: LearningCfg = LearningCfg()
     models: ModelsCfg = ModelsCfg()
     user_agent: str = "Clari5-Intelligence/0.1"
 
@@ -170,8 +188,19 @@ class Settings:
     def env_path(self) -> Path:
         return self.data_dir / ".env"
 
+    @property
+    def inbox_dir(self) -> Path:
+        """Change lists sent from the Report page, until ``clari5 ingest`` applies them."""
+        return self.data_dir / "inbox"
+
+    @property
+    def learning_dir(self) -> Path:
+        """What the reviewer's accepted changes have taught: learned sources and the digest."""
+        return self.data_dir / "learning"
+
     def ensure_dirs(self) -> None:
-        for p in (self.data_dir, self.snapshots_dir, self.runs_dir, self.editions_dir, self.vault_dir):
+        for p in (self.data_dir, self.snapshots_dir, self.runs_dir, self.editions_dir, self.vault_dir,
+                  self.inbox_dir, self.learning_dir):
             p.mkdir(parents=True, exist_ok=True)
 
 

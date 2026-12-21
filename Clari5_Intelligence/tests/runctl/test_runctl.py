@@ -228,3 +228,28 @@ def test_reread_failed_pages_before_writing(tmp_path, clock):
     svc.store.set_run_state("2026-12-20", "research")
     assert rc2.reread_failed("2026-12-20")["pages"] == 0         # nothing left to re-read
     assert any("re-read" in e["message"] for e in svc.store.events("2026-12-20"))
+
+
+def test_a_page_is_dated_by_the_runs_own_day_not_the_machines(tmp_path, clock, monkeypatch):
+    """A saved page must parse the same way whenever it is replayed.
+
+    Until 2026-12-21 the date reader bounded itself by the machine's own clock, so a page with no
+    metadata date took one from its text as soon as the calendar passed that date. The recorded fixture
+    week drifted five days after it was recorded. The run's clock bounds it now.
+    """
+    import clari5.run.controller as controller_module
+
+    real, seen = controller_module.parse_html, []
+
+    def spy(raw, url="", max_date=""):
+        seen.append(max_date)
+        return real(raw, url, max_date)
+
+    monkeypatch.setattr(controller_module, "parse_html", spy)
+    rc, svc = controller(tmp_path, clock)
+    assert rc.start("scheduler").status == "draft_ready"
+    assert seen and set(seen) == {"2026-12-20"}, "every page is dated by the run's own day"
+
+    # the SBI page states 17/12/2026 in its text and carries no metadata date
+    sbi = [f for f in svc.store.findings("2026-12-20") if f["name_id"] == "sbi"]
+    assert sbi and str(sbi[0]["published_date"]) == "2026-12-17"

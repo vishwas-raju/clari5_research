@@ -360,6 +360,7 @@ body.reviewing .reviewer-bar{display:block}
 .rv-list{margin:8px 0;padding-left:22px;font-size:13.5px}
 .rv-list li{margin-bottom:4px}
 .rv-list button{margin-left:8px}
+.rv-sent{margin:8px 0 0;padding:8px 10px;max-height:220px;overflow:auto;white-space:pre-wrap;font-size:12.5px;line-height:1.5;background:var(--bg-soft,#f6f7f9);border:1px solid var(--line,#dcdfe4);border-radius:6px}
 .rv-missed{margin:12px 0;font-size:13.5px}
 .rv-missed summary{cursor:pointer;font-weight:600}
 .rv-missed-row{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:8px}
@@ -576,12 +577,19 @@ body{background:#fff}
     <span class="rv-status" id="rv-status" role="status" aria-live="polite"></span>
     <button type="button" class="btn quiet small" id="clr">Clear all</button>
     <button type="button" class="btn small" id="cp">Copy</button>
-    <button type="button" class="btn primary small" id="dl">Download change list</button>
-    <button type="button" class="btn quiet small" id="rv-exit">Exit review</button>
+{% if send.url %}    <button type="button" class="btn primary small" id="send">Send to Clari5</button>
+    <button type="button" class="btn small" id="dl">Download change list</button>
+{% else %}    <button type="button" class="btn primary small" id="dl">Download change list</button>
+{% endif %}    <button type="button" class="btn quiet small" id="rv-exit">Exit review</button>
   </div>
   <div class="rv-drawer hidden" id="rv-drawer">
-    <p class="kv" style="margin:0">Changes stay in this browser until you download them. Run <code>clari5 apply-changes</code> on the file to build the next Draft.
+{% if send.url %}    <p class="kv" style="margin:0"><b>Send to Clari5</b> hands the change list straight to the project (it needs <code>clari5 vault-serve</code> running), which applies it and builds the next Draft on its own.
+      Edited text goes through the same gates and checker, so it takes a few minutes; an edit that fails keeps the old text. What it did appears here when it is done.
+      If the server is not running, use <b>Download change list</b> and run <code>clari5 apply-changes</code> on the file.</p>
+    <pre class="rv-sent" id="send-out" hidden></pre>
+{% else %}    <p class="kv" style="margin:0">Changes stay in this browser until you download them. Run <code>clari5 apply-changes</code> on the file to build the next Draft.
       Edited text goes through the same gates and checker; an edit that fails keeps the old text.</p>
+{% endif %}
     <ol id="rv-list" class="rv-list"></ol>
     <details class="rv-missed"><summary>Add a page the run missed</summary>
       <p class="kv">The page is read like any other. Give a number, date or phrase from it so the right Finding is used; if that text is not on the page, nothing is added.</p>
@@ -643,10 +651,14 @@ body{background:#fff}
 </footer>
 
 <script type="application/json" id="edition-data">{{ data|tojson }}</script>
+<script type="application/json" id="send-config">{{ send|tojson }}</script>
 <script>{% raw %}
 (function(){
 "use strict";
 const D = JSON.parse(document.getElementById("edition-data").textContent);
+// Where the Send button posts a change list, and the token for this data folder. Empty = download only.
+const SEND = (function(){ const n = document.getElementById("send-config");
+  try { return (n && JSON.parse(n.textContent)) || {}; } catch (e) { return {}; } })();
 D.cards = D.cards || []; D.headlines = D.headlines || []; D.coverage = D.coverage || []; D.store_index = D.store_index || [];
 D.menu = D.menu || []; D.categories = D.categories || []; D.tiles = D.tiles || []; D.usage = D.usage || {};
 D.brief = D.brief || {actions: [], deadlines: [], changed: []}; D.filters = D.filters || {};
@@ -1477,6 +1489,52 @@ $("#dl").addEventListener("click", () => {
   say("Downloaded " + plural(changes.length, "change", "changes") + ".");
 });
 $("#cp").addEventListener("click", () => copyText(JSON.stringify(changeList(), null, 1), "Copied the change list."));
+/* Send the change list straight to the project. Unless auto-ingest is off, the project applies it in the
+   background (ingest, then learn) and we follow along here: the checker re-reads edited text, so minutes. */
+const sendBtn = $("#send");
+const POLL_MS = 3000, POLL_MAX = 800;   /* ~40 minutes, past the server's own 30-minute limit */
+
+function sendOutcome(last) {
+  const out = $("#send-out");
+  if (!out) return;
+  const lines = (last && last.steps || []).reduce((a, s) => a.concat(s.lines || []), []);
+  out.textContent = lines.join("\n");
+  out.hidden = !lines.length;
+}
+
+function followIngest(statusUrl, tries) {
+  return fetch(statusUrl, {headers: {"X-Clari5-Token": SEND.token || ""}})
+    .then(r => r.json())
+    .then(s => {
+      if (s.state === "working") {
+        if (tries >= POLL_MAX) { say("Still applying. The window running clari5 vault-serve shows how far it is."); return; }
+        return new Promise(res => setTimeout(res, POLL_MS)).then(() => followIngest(statusUrl, tries + 1));
+      }
+      const last = s.last;
+      if (!last) { say("Sent. The project did not report back; run clari5 ingest to see where it stands.", true); return; }
+      sendOutcome(last);
+      if (last.ok) { say("Applied. " + last.detail); toast("Review applied"); }
+      else { say(last.detail, true); }
+    });
+}
+
+if (sendBtn) sendBtn.addEventListener("click", () => {
+  if (!$("#reviewer").value.trim()) { say("Add your name as reviewer first.", true); $("#reviewer").focus(); return; }
+  if (!changes.length) { say("There are no changes to send yet.", true); return; }
+  sendBtn.disabled = true; say("Sending ..."); sendOutcome(null);
+  fetch(SEND.url, {method: "POST", headers: {"Content-Type": "application/json", "X-Clari5-Token": SEND.token || ""},
+                   body: JSON.stringify(changeList())})
+    .then(r => r.json().then(b => ({ok: r.ok, body: b})))
+    .then(({ok, body}) => {
+      if (!ok) throw new Error(body && body.error ? body.error : "refused");
+      if (!body.auto) { say("Sent " + plural(changes.length, "change", "changes") + ". Run: clari5 ingest");
+                        toast("Sent to Clari5. Run: clari5 ingest"); return; }
+      say("Applying your review. The checker re-reads anything you edited, so this takes a few minutes ...");
+      return followIngest(new URL(body.status || "/review/status", SEND.url).href, 0);
+    })
+    .catch(e => say("Could not send (" + e.message + "). Use Download change list instead.", true))
+    .finally(() => { sendBtn.disabled = false; });
+});
 let clearArmed = null;
 $("#clr").addEventListener("click", () => {
   if (!changes.length) { say("Nothing to clear."); return; }

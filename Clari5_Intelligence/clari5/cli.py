@@ -232,6 +232,62 @@ def apply_changes_cmd(ctx: typer.Context, change_list: Path = typer.Argument(...
 
 
 @app.command()
+def ingest(ctx: typer.Context) -> None:
+    """Apply the change lists the Report's Send button left in data/inbox, oldest first.
+
+    A file already applied is skipped, so sending twice changes nothing. Each list that applies makes a new
+    Draft version, exactly as `apply-changes` does.
+    """
+    from clari5.learning import ingest as do
+
+    c = _ctx(ctx)
+    results = do(c.services())
+    if not results:
+        typer.echo("inbox empty")
+        return
+    for r in results:
+        colour = {"applied": typer.colors.GREEN, "skipped": typer.colors.BLUE}.get(r.status, typer.colors.YELLOW)
+        typer.secho(f"{r.status:8} {r.path.name}: {r.detail}", fg=colour)
+        for a in r.accepted:
+            typer.echo(f"    accepted     {a}")
+        for x in r.rejected:
+            typer.secho(f"    not accepted {x}", fg=typer.colors.YELLOW)
+        if r.html:
+            typer.echo(f"    report       {r.html}")
+    if any(r.status == "refused" for r in results):
+        raise typer.Exit(1)
+
+
+@app.command()
+def learn(ctx: typer.Context, show: bool = typer.Option(False, "--show", help="Print the digest as well.")) -> None:
+    """Build what the reviews have taught, from the reviewer's accepted changes only.
+
+    Reads the feedback log of the recent editions and writes data/learning/preferences.json (read by the
+    writer step and the Finding order), preferences.md and proposals.md. Code gates and config/rules.yaml
+    are never changed by this.
+    """
+    from clari5.learning.digest import build, write as write_digest
+
+    c = _ctx(ctx)
+    svc = c.services()
+    if not svc.settings.run.learning.enabled:
+        _fail("learning from reviews is off (learning.enabled in config/run.yaml)")
+    digest = build(svc)
+    paths = write_digest(svc, digest)
+    editions = digest.get("editions") or []
+    typer.echo(f"read {sum(digest.get('counts', {}).values())} changes from {len(editions)} "
+               f"{'edition' if len(editions) == 1 else 'editions'}: {', '.join(editions) or 'none yet'}")
+    for note in digest.get("notes", []):
+        typer.echo(f"  - {note}")
+    if not digest.get("notes"):
+        typer.echo(f"  nothing to teach yet ({digest.get('rule', '')})")
+    for k, v in paths.items():
+        typer.echo(f"  {k}: {v}")
+    if show:
+        typer.echo(json.dumps(digest, indent=1, ensure_ascii=False))
+
+
+@app.command()
 def approve(ctx: typer.Context, reviewer: str = typer.Option(..., "--reviewer", help="Name of the approver."),
             run_key: Optional[str] = typer.Option(None),
             accept_incomplete: bool = typer.Option(False, "--accept-incomplete",
@@ -286,12 +342,35 @@ def search(ctx: typer.Context, query: str = typer.Argument(...),
 
 
 @app.command("vault-serve")
-def vault_serve(ctx: typer.Context, port: int = typer.Option(8765, "--port", help="Local port (127.0.0.1 only).")) -> None:
-    """Local plain-language search over the Obsidian vault, used by the report's Search tab. Read-only."""
+def vault_serve(ctx: typer.Context, port: int = typer.Option(8765, "--port", help="Local port (127.0.0.1 only)."),
+                auto_ingest: Optional[bool] = typer.Option(
+                    None, "--auto-ingest/--no-auto-ingest",
+                    help="Apply a sent review at once. Default: learning.auto_ingest.")) -> None:
+    """Local plain-language search over the Obsidian vault, used by the report's Search tab.
+
+    Search is read-only. The Report's Send button also posts a review here; unless auto-ingest is off, it is
+    applied in the background (`ingest`, then `learn`) and this window shows how it went.
+    """
     from clari5.vaultsearch import serve
 
-    s = _ctx(ctx).settings()
-    serve(s.vault_dir, s.data_dir / "vault_index", port)
+    c = _ctx(ctx)
+    s = c.settings()
+    lc = s.run.learning
+    on = lc.auto_ingest if auto_ingest is None else auto_ingest
+    runner = _auto_runner(c, s) if (on and lc.enabled) else None
+    serve(s.vault_dir, s.data_dir / "vault_index", port, settings=s, runner=runner)
+
+
+def _auto_runner(c: Ctx, s):
+    """The background runner for a sent review, told the same data folder this command was given."""
+    from clari5.learning.auto import AutoRunner
+
+    options: list[str] = []
+    for flag, value in (("--data-dir", c.data_dir), ("--vault-dir", c.vault_dir), ("--fixture", c.fixture),
+                        ("--clock", c.clock_at)):
+        if value:
+            options += [flag, str(value)]
+    return AutoRunner(s.project_dir, options, timeout=s.run.learning.auto_timeout_seconds)
 
 
 @app.command()

@@ -57,7 +57,8 @@ def lead_prompt(svc, key: str) -> str:
 
 
 def writer_prompt(svc, key: str) -> str:
-    return (f"Write the draft Cards for run {key}. Call get_profile, then list_findings. "
+    return (f"Write the draft Cards for run {key}. Call get_profile, then get_reviewer_preferences, then "
+            "list_findings. "
             f"Select at most {svc.rules.limits.max_cards} Findings that matter most to Clari5 and write one Card each "
             "with write_draft_card. Every sentence cites its Finding IDs like [F12]. Use value references like "
             "{{value:F12:0}} for every number; never type a number. Propose up to 3 actions per Card, each with a team.")

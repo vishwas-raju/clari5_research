@@ -313,8 +313,24 @@ def _env() -> Environment:
     return env
 
 
-def render_html(data: dict) -> str:
-    return _env().get_template("report.html.j2").render(data=data, e=data["edition"])
+def send_config(svc) -> dict:
+    """What the Report's Send button needs: where to post a change list and the token for this data folder.
+
+    It is rendered into the page, not into the data file, so the data file stays the record of the edition
+    alone. Without it the page still works and the reviewer downloads the file as before.
+    """
+    try:
+        from clari5.learning import send_token
+
+        settings = svc.settings
+        settings.learning_dir.mkdir(parents=True, exist_ok=True)
+        return {"url": "http://127.0.0.1:8765/review", "token": send_token(settings)}
+    except Exception:  # pragma: no cover - the Report must render even if the token cannot be written
+        return {}
+
+
+def render_html(data: dict, send: dict | None = None) -> str:
+    return _env().get_template("report.html.j2").render(data=data, e=data["edition"], send=send or {})
 
 
 def write_edition(svc, run_key: str, data: dict | None = None) -> dict:
@@ -325,7 +341,7 @@ def write_edition(svc, run_key: str, data: dict | None = None) -> dict:
     data_path = out / f"{stem}.json"
     html_path = out / f"{stem}.html"
     data_path.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    html_path.write_text(render_html(data), encoding="utf-8")
+    html_path.write_text(render_html(data, send_config(svc)), encoding="utf-8")
     from clari5.headlines import save
 
     save(svc.store, run_key, data.get("headlines", []))

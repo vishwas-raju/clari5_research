@@ -239,6 +239,59 @@ def _read_missed_link(svc, key: str, ch: dict) -> tuple[bool, str, str, str]:
     return True, f"{url} read ({code}); Finding {f['id']} added as a Card", f["id"], cat
 
 
+def _note_source_removal(svc, url: str) -> str:
+    """A Card from a source the reviewer added earlier was removed as not relevant. Enough of those and the
+    source retires. Learning is optional: a failure here never stops a change list from being applied."""
+    try:
+        from clari5.learning.sources import note_removal
+
+        return note_removal(svc.settings, url)
+    except Exception as e:  # pragma: no cover - learning must never block the review
+        svc.store.log("", f"learned sources: removal not recorded ({e})", "warning")
+        return ""
+
+
+def _watch_reviewer_link(svc, key: str, url: str, category: str, reviewer: str) -> str:
+    """The reviewer's link passed the gates and the checker, so its site is watched from the next run on."""
+    try:
+        from clari5.learning.sources import add_source
+
+        _added, note = add_source(svc.settings, url, category, reviewer, key, svc.register)
+        return note
+    except Exception as e:  # pragma: no cover - learning must never block the review
+        svc.store.log(key, f"learned sources: {url} not watched ({e})", "warning")
+        return ""
+
+
+def _card_context(store, card_id: str) -> dict:
+    """What the Card was about, saved with the change so the digest still reads it once the edition is
+    archived: the watched name, the category and the site the evidence came from. No Card text."""
+    try:
+        if not card_id:
+            return {}
+        card = store.get_card(card_id)
+        if not card:
+            return {}
+        from clari5.learning.sources import domain_of
+
+        finding = store.get_finding(card["finding_ids"][0]) if card["finding_ids"] else None
+        return {"category": card["category"], "name": (finding or {}).get("name", ""),
+                "domain": domain_of((finding or {}).get("url", "")), "created_by": card["created_by"]}
+    except Exception:  # pragma: no cover - a change must apply even when its context cannot be read
+        return {}
+
+
+def _card_url(store, card_id: str) -> str:
+    """Where the Card's first Finding came from, for the learned-source check."""
+    try:
+        card = store.get_card(card_id) if card_id else None
+        if not card or not card["finding_ids"]:
+            return ""
+        return (store.get_finding(card["finding_ids"][0]) or {}).get("url", "") or ""
+    except Exception:  # pragma: no cover - a removal must apply even when its source cannot be read
+        return ""
+
+
 def apply_changes(svc, change_list: dict) -> ApplyResult:
     from clari5.claude.steps import gate_cards, run_checker
 
@@ -267,10 +320,11 @@ def apply_changes(svc, change_list: dict) -> ApplyResult:
     pending: list[tuple[str, int, dict]] = []   # (card_id, sentence index, previous sentence state or None)
     promoted: list[str] = []
 
-    def log(ch: dict, card_id: str = "", ok: bool = True, note: str = ""):
+    def log(ch: dict, card_id: str = "", ok: bool = True, note: str = "", context: dict | None = None):
         store.add_feedback(key, ch["type"], card_id=card_id, reason=ch.get("reason", "") or "", reviewer=reviewer,
                            detail={k: v for k, v in ch.items() if k not in ("type", "reason")} | {"accepted": ok,
-                                                                                                    "note": note})
+                                                                                                    "note": note}
+                           | {"context": context if context is not None else _card_context(store, card_id)})
         (res.accepted if ok else res.rejected).append(f"{ch['type']} {card_id}: {note}".strip(": "))
 
     for ch in change_list["changes"]:
@@ -285,8 +339,13 @@ def apply_changes(svc, change_list: dict) -> ApplyResult:
             log(ch, cid, False, "unknown Card")
             continue
         if t == "remove":
+            context = _card_context(store, cid)
+            url = _card_url(store, cid)
             store.update_card(cid, state="removed", removed_reason=f"reviewer: {ch.get('reason') or 'removed'}")
-            log(ch, cid)
+            note = ""
+            if (ch.get("reason") or "").strip().lower() in ("not relevant", ""):
+                note = _note_source_removal(svc, url)
+            log(ch, cid, True, note, context)
         elif t == "include":
             if card["state"] == "removed" and card["removed_reason"].startswith("reviewer"):
                 store.update_card(cid, state="checked", removed_reason="")
@@ -341,7 +400,8 @@ def apply_changes(svc, change_list: dict) -> ApplyResult:
             promoted.append(new_id)
             pending.append((new_id, 0, None))
             store.add_feedback(key, "promote", card_id=new_id, reason=ch.get("reason", ""), reviewer=reviewer,
-                               detail={"finding_id": fid, "category": cat})
+                               detail={"finding_id": fid, "category": cat,
+                                       "context": _card_context(store, new_id)})
         elif t == "action":
             aid = int(ch.get("action_id", 0))
             act = store.one("SELECT * FROM actions WHERE id = ? AND run_key = ?", [aid, key])
@@ -355,7 +415,7 @@ def apply_changes(svc, change_list: dict) -> ApplyResult:
             if "due" in ch:
                 vals["due"] = str(ch["due"])[:20]
             store.update_action(aid, **vals)
-            log(ch, act["card_id"])
+            log(ch, act["card_id"], True, "", _card_context(store, act["card_id"]) | {"team": act["team"]})
         elif t == "missed_item":
             ok, note, fid, cat = _read_missed_link(svc, key, ch)
             if not ok:
@@ -433,10 +493,17 @@ def _check_pending(svc, key, pending, promoted, res, reviewer, gate_cards, run_c
                 pos = len([x for x in store.cards(key) if x["state"] == "checked"]) + 1
                 vals.update(state="checked", position=pos)
                 store.update_finding(c["finding_ids"][0], state="on_card")
+                if c["created_by"] == "reviewer_link":
+                    finding = store.get_finding(c["finding_ids"][0]) or {}
+                    note = _watch_reviewer_link(svc, key, finding.get("url", ""), c["category"], reviewer)
+                    if note:
+                        store.log(key, f"learned source: {note}")
+                        res.accepted.append(f"{cid}: {note}")
             store.update_card(cid, **vals)
             if prev is not None:
                 store.add_feedback(key, "edit_sentence", card_id=cid, reviewer=reviewer,
-                                   detail={"index": i, "accepted": True, "before": prev["text"], "after": sents[i]["text"]})
+                                   detail={"index": i, "accepted": True, "before": prev["text"],
+                                           "after": sents[i]["text"], "context": _card_context(store, cid)})
             res.accepted.append(f"{cid} sentence {i}")
     # gate_cards may have flagged unrelated sentences only if they changed; clear stale rework notes
     for c in store.cards(key):

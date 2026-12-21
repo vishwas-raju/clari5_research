@@ -34,7 +34,8 @@ The Claude steps read and write the Store only through the
 ```
 C:\Projects\Clari5\
   Clari5_Intelligence\     this project (code, config, tests)
-  data\                    .env, store.db, snapshots\, editions\active|archive\, runs\ (not in Git)
+  data\                    .env, store.db, snapshots\, editions\active|archive\, runs\,
+                           inbox\ (reviews sent from the Report), learning\ (what they taught) (not in Git)
   vault\                   Obsidian vault; notes under "Clari5 Weekly\" are overwritten by each export
 ```
 
@@ -48,6 +49,7 @@ C:\Projects\Clari5\
 | `clari5\tools_server\`, `clari5\claude\` | evidence MCP server, Claude step runners and the writing phase |
 | `clari5\render\`, `templates\report.html.j2` | data file and the single offline HTML Report |
 | `clari5\review\`, `clari5\deck\`, `clari5\vault\`, `clari5\archive\` | review flow, deck, notes, 31-day archive |
+| `clari5\learning\` | the review feedback loop: inbox, learned sources, the digest the writer reads |
 | `clari5\check\`, `clari5\alerts\` | pre-run check and alerts (email or Teams) |
 | `clari5\evals\` | must-pass evals and the live eval harness |
 | `config\` | `rules.yaml` (**protected**, single source of rules), `register.yaml` (115 names), `run.yaml`, `profile.yaml`, `customers.yaml` |
@@ -137,6 +139,8 @@ uv run python -m clari5 late-check                 # 07:00 draft-late alert
 uv run python -m clari5 status                     # run state, batches, coverage, usage, edition
 uv run python -m clari5 review                     # Draft -> InReview
 uv run python -m clari5 apply-changes changes.json # change list downloaded from the Report page
+uv run python -m clari5 ingest                     # apply the change lists in data\inbox (Send does this for you)
+uv run python -m clari5 learn                      # build what the reviews have taught (data\learning\)
 uv run python -m clari5 approve --reviewer "Neeta Kini"
 uv run python -m clari5 publish                    # final Report, deck, vault notes
 uv run python -m clari5 reissue --note "Removed the MAS Card after the consultation closed."
@@ -156,12 +160,50 @@ before the command: `--data-dir`, `--vault-dir`, `--fixture <folder>`, `--clock 
 1. Open the draft `data\editions\active\<run key>\clari5-weekly-<run key>-v1.html`. The Leadership
    brief opens first; the Card dashboard is one click away. It works offline.
 2. Press **Review**. Include, remove, edit, reorder, recategorise or promote Cards; accept actions
-   with owner and due date; pick a one-click reason. Download the change list.
-3. `apply-changes <file>`: edited or promoted text goes through the same gates and checker. An edit
-   that fails is not accepted and the old text stays. Every change goes to the feedback log, and
-   each apply makes a new Draft version.
+   with owner and due date; pick a one-click reason. Then press **Send to Clari5** (it needs
+   `vault-serve` running), or download the change list if it is not.
+3. Nothing else to type: `vault-serve` applies what was sent (`ingest`, then `learn`) in the
+   background and the Report page shows what it did. The checker re-reads anything edited, so it
+   takes a few minutes; the window running `vault-serve` shows it happening. For a downloaded list,
+   run `apply-changes <file>` yourself.
+   Edited or promoted text goes through the same gates and checker. An edit that fails is not
+   accepted and the old text stays. Every change goes to the feedback log, and each apply makes a
+   new Draft version — open the new `-v<n>.html`, as the page you reviewed is now a version behind.
+   A list already applied is skipped, so sending twice changes nothing.
 4. `approve --reviewer "<name>"`, then `publish`. An edition whose regulator batches did not finish
    needs `--accept-incomplete` and keeps its red banner.
+
+Applying on Send can be switched off with `learning.auto_ingest: false` in `config\run.yaml`, or for
+one session with `vault-serve --no-auto-ingest`. Send then only saves the change list to `data\inbox`
+and `clari5 ingest` applies it. `ingest` and `learn` stay ordinary commands either way.
+
+### What the next Report learns from the review
+
+The reviewer's change list is the **only** input. Obsidian notes, comments after publish, approve and
+publish events and Cards left untouched teach nothing: silence is not approval. Only a change that was
+accepted teaches anything; one that failed a gate or the checker stays in the log for diagnosis only.
+
+| What the reviewer did | What changes next week |
+|---|---|
+| "Add a page the run missed", and its Card is accepted | The site is watched every week: its pages are read again **and** it is searched with `site:<domain>` |
+| Removed a Card, with a reason | A capped nudge down the Finding order for that name, category or source; the reason becomes a note for the writer |
+| Recategorised, reordered, rewrote a sentence | Guidance and a few before/after examples for the writer |
+| Accepted or dismissed an action | Which teams' actions are useful |
+| Removed Cards from a learned source `retire_after` times | That source drops to the rotating tier and is listed for removal |
+
+`learn` (run for you after each Send) builds `data\learning\preferences.json` (read by the writer step and the Finding order),
+`preferences.md` and `proposals.md`. A pattern counts after `learning.min_hits` accepted changes across
+`learning.min_editions` editions. Both are 1, so a single review teaches at once; the nudge is capped
+(`max_boost`) and only reorders Findings. Raise them (3 and 2 was the original) to need a repeat, so one
+unusual week or a mis-click cannot steer the next Report. Settings are
+under `learning:` in `config\run.yaml`; `learning.enabled: false` switches all of it off.
+
+Links the reviewer added live in `data\learning\review_sources.yaml` and are merged on top of the register
+when a live run starts. **`config\register.yaml`, `config\taxonomy.yaml` and `config\rules.yaml` are never
+edited by code**: ideas for them go to `proposals.md` for a person to apply. The digest reaches the Claude
+writer step only, through `get_reviewer_preferences`, inside an untrusted-data block, and never reaches the
+extraction model or the search API. The ordering nudge reorders Findings the gates already allowed; it can
+neither admit one they kept out nor hide one they let through.
 
 Publish writes files only. Share the Report inside Clari5; never with "anyone with the link".
 
@@ -192,7 +234,10 @@ uv run python -m pytest -m live tests\evals        # live OpenRouter/Haiku + Cla
 ```
 
 The pipeline test (`tests\pipeline`) compares the data file and coverage log with
-`tests\fixtures\week1\expected` exactly. Saved extraction answers are filed by model, prompt version and
+`tests\fixtures\week1\expected` exactly. A saved page is dated by the run's own clock, not the machine's,
+so a replay gives the same answer whenever it runs. (Before 2026-12-21 it did not: a page with no
+metadata date took one from its own text as soon as the real calendar passed that date, and the recorded
+week drifted five days after it was recorded.) Saved extraction answers are filed by model, prompt version and
 document hash. After a change to `config\rules.yaml` or the extraction prompt, the test fails with
 "re-record". Rebuild the fixture, then review the diff of `expected\` before you commit it:
 

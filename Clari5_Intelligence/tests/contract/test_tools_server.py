@@ -150,3 +150,64 @@ def test_checker_batches_cover_every_sentence(tools, store):
     run_checker(svc, RK, 1)
     checked = {(c["card_id"], c["sentence"]) for c in store.checks(RK)}
     assert len(checked) == 28
+
+
+# ---- what earlier reviews taught (clari5.learning) ----------------------------------------------
+
+PREFS = {
+    "max_boost": 1.0,
+    "notes": ["Cards were removed 4 times as too long: keep what_happened to two sentences."],
+    "style": [{"before": "A long sentence.", "after": "Short."}],
+    "prefer": {"categories": [{"value": "top_banks", "hits": 4, "editions": 2}], "names": [], "sources": []},
+    "avoid": {"names": [{"value": "RBI", "hits": 4, "editions": 2}], "categories": [], "sources": []},
+    "actions": {"not_useful_teams": [], "useful_teams": []},
+    "editions": ["2026-12-13", "2026-12-20"],
+    "boosts": {"names": {"RBI": -1.0}, "categories": {}, "sources": {}},
+}
+
+
+def body(out):
+    return json.loads(out[len(UNTRUSTED_DATA_OPEN):-len(UNTRUSTED_DATA_CLOSE) - 1])
+
+
+def test_reviewer_preferences_are_untrusted_data_and_guidance_only(store):
+    tools = EvidenceTools(store, load_rules(), load_profile(), "writer", RK, PREFS)
+    out = tools.call("get_reviewer_preferences")
+    assert out.startswith(UNTRUSTED_DATA_OPEN) and out.rstrip().endswith(UNTRUSTED_DATA_CLOSE)
+    prefs = body(out)["preferences"]
+    assert prefs["notes"] and "RBI" in prefs["avoid_names"]
+    assert "boosts" not in prefs, "the ordering nudge is code's business, not the writer's"
+
+
+def test_no_reviews_read_yet_says_so_plainly(tools):
+    out = tools("writer").call("get_reviewer_preferences")
+    assert body(out)["preferences"] is None
+
+
+def test_only_the_writer_sees_reviewer_preferences(tools):
+    for role in ("lead", "checker"):
+        with pytest.raises(ToolRefused):
+            tools(role).call("get_reviewer_preferences")
+
+
+def test_preferences_reorder_findings_but_never_add_or_hide_one(store):
+    store.create_run(RK, date(2026, 12, 13), date(2026, 12, 20), "t", {})
+    store.add_finding(finding_row(name_id="rbi", name="RBI", relevance=5))
+    store.add_finding(finding_row(name_id="sbi", name="SBI", category="top_banks", relevance=5,
+                                  url="https://sbi.bank.in/x"))
+    plain = EvidenceTools(store, load_rules(), load_profile(), "writer", RK)
+    taught = EvidenceTools(store, load_rules(), load_profile(), "writer", RK, PREFS)
+
+    before = [f["id"] for f in body(plain.call("list_findings"))["findings"]]
+    after = [f["id"] for f in body(taught.call("list_findings"))["findings"]]
+    assert before == ["F1", "F2"] and after == ["F2", "F1"], "the name the reviewer keeps removing drops"
+    assert sorted(before) == sorted(after), "the same Findings, only in another order"
+
+
+def test_without_preferences_the_order_is_exactly_what_it_was(store):
+    store.create_run(RK, date(2026, 12, 13), date(2026, 12, 20), "t", {})
+    for i, rel in enumerate((3, 5, 4)):
+        store.add_finding(finding_row(name_id=f"n{i}", name=f"N{i}", relevance=rel))
+    ids = [f["id"] for f in body(EvidenceTools(store, load_rules(), load_profile(), "writer", RK, {})
+                                 .call("list_findings"))["findings"]]
+    assert ids == ["F2", "F3", "F1"]

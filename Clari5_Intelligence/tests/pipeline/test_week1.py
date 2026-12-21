@@ -3,6 +3,9 @@
 The data file and coverage log must equal tests/fixtures/week1/expected exactly. If the rules,
 the extraction prompt or a saved page changes, replay fails with "re-record": run
 ``uv run python tests/fixtures/build_week1.py`` and review the diff of expected/.
+
+Nothing here reads the machine's clock: pages are dated by the run's FixedClock, so the recorded week
+cannot drift as the real calendar moves (see test_runctl.py, "dated by the run's own day").
 """
 
 import json

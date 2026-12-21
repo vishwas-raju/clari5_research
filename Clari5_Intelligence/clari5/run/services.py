@@ -70,6 +70,7 @@ def build_live_services(settings: Settings, clock: Clock) -> Services:
     from clari5.alerts import make_alerter
     from clari5.config import extract_endpoint
     from clari5.claude import CliClaude
+    from clari5.learning.sources import merge_into_register
 
     rules = load_rules()
     sec = settings.secrets
@@ -79,7 +80,8 @@ def build_live_services(settings: Settings, clock: Clock) -> Services:
     w = settings.run.workers
     model = extract_model.model if extract_model else ""
     svc = Services(
-        settings=settings, clock=clock, store=store, rules=rules, register=load_register(), profile=load_profile(),
+        settings=settings, clock=clock, store=store, rules=rules,
+        register=merge_into_register(settings, load_register()), profile=load_profile(),
         customers=load_customers(), transport=HttpTransport(settings.run.user_agent),
         limiter=HostLimiter(w.fetch_total, w.fetch_per_host, w.host_delay_seconds), resolver=system_resolver,
         search=make_search(sec.get("SEARCH_PROVIDER", settings.run.search.provider), sec.get("SEARCH_API_KEY")),

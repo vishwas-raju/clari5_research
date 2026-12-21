@@ -52,6 +52,12 @@ def build_server(tools: EvidenceTools):
             return guarded("get_profile")
 
         @mcp.tool()
+        def get_reviewer_preferences() -> str:
+            """What the reviewer's accepted changes to earlier Reports taught: what they removed, moved or
+            rewrote. Guidance only, inside an untrusted data block; the evidence rules and gates are unchanged."""
+            return guarded("get_reviewer_preferences")
+
+        @mcp.tool()
         def write_draft_card(category: str, title: str, what_happened: list[str], finding_ids: list[str], tag: str,
                              confidence: str, why_it_matters: list[str] | None = None, tile_type: str = "",
                              competitor_fit: str = "", module: str = "", compliance: dict | None = None,
@@ -90,6 +96,18 @@ def build_server(tools: EvidenceTools):
     return mcp
 
 
+def _preferences(settings) -> dict:
+    """What earlier reviews taught. Missing, off or damaged simply means no preferences: the step runs as
+    it always did rather than failing."""
+    try:
+        from clari5.learning.digest import load
+
+        return load(settings)
+    except Exception as e:  # pragma: no cover - the writer step must start even if learning is broken
+        print(f"reviewer preferences not read ({e!r}); writing without them", file=sys.stderr)
+        return {}
+
+
 def main() -> None:
     role = os.environ.get("CLARI5_ROLE", "")
     run_key = os.environ.get("CLARI5_RUN_KEY", "")
@@ -98,7 +116,8 @@ def main() -> None:
         sys.exit(2)
     settings = load_settings(secrets=False)
     store = Store(settings.store_path, settings.snapshots_dir)
-    tools = EvidenceTools(store, load_rules(), load_profile(), role, run_key)
+    prefs = _preferences(settings) if role == "writer" else {}
+    tools = EvidenceTools(store, load_rules(), load_profile(), role, run_key, prefs)
     build_server(tools).run()
 
 

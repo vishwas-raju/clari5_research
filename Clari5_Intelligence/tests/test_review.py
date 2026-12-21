@@ -213,3 +213,65 @@ def test_read_link_runs_the_normal_page_path(svc):
     assert entry.id and len(svc.store.findings(RK)) >= before
     rows = svc.store.all("SELECT * FROM pages WHERE run_key = ? AND url = ? ORDER BY id", [RK, f["url"]])
     assert rows and rows[-1]["name_id"] == entry.id
+
+
+# ---- what the review teaches the next run (clari5.learning) -------------------------------------
+
+def test_a_reviewers_link_is_watched_once_its_card_is_accepted(svc):
+    from clari5.learning.sources import load_sources
+    from clari5.register import Register
+
+    f = svc.store.get_finding("F3")
+    point = " ".join(f["quotes"][0]["text"].split()[1:4])
+    svc.claude.root["checker-2-0"] = [ok("C20261220-3", 0)]
+    svc.register = Register(entries=[e for e in svc.register.entries if "sbi.bank.in" not in e.domains])
+
+    res = apply_changes(svc, changes({"type": "missed_item", "url": f["url"], "data_point": point,
+                                      "category": "top_banks"}))
+    assert res.ok, res.rejected
+    [source] = load_sources(svc.settings)
+    assert source.domain == "sbi.bank.in" and source.added_by == "Neeta Kini" and source.added_run == RK
+    assert source.seed_urls == [f["url"]]
+
+
+def test_a_link_to_a_name_already_watched_teaches_nothing_new(svc):
+    from clari5.learning.sources import load_sources
+
+    f = svc.store.get_finding("F3")
+    point = " ".join(f["quotes"][0]["text"].split()[1:4])
+    svc.claude.root["checker-2-0"] = [ok("C20261220-3", 0)]
+    assert apply_changes(svc, changes({"type": "missed_item", "url": f["url"], "data_point": point,
+                                       "category": "top_banks"})).ok
+    assert load_sources(svc.settings) == [], "sbi.bank.in is already in the register"
+
+
+def test_a_link_whose_card_fails_the_checker_is_not_watched(svc):
+    from clari5.learning.sources import load_sources
+    from clari5.register import Register
+
+    f = svc.store.get_finding("F3")
+    point = " ".join(f["quotes"][0]["text"].split()[1:4])
+    svc.claude.root["checker-2-0"] = [{"tool": "record_check", "args": {
+        "card_id": "C20261220-3", "sentence_index": 0, "verdict": "not supported"}}]
+    svc.register = Register(entries=[e for e in svc.register.entries if "sbi.bank.in" not in e.domains])
+
+    res = apply_changes(svc, changes({"type": "missed_item", "url": f["url"], "data_point": point,
+                                      "category": "top_banks"}))
+    assert not res.ok
+    assert load_sources(svc.settings) == [], "only an accepted change teaches anything"
+
+
+def test_every_change_records_what_the_card_was_about(svc):
+    apply_changes(svc, changes({"type": "remove", "card_id": "C20261220-2", "reason": "not relevant"}))
+    [row] = [f for f in svc.store.feedback(RK) if f["change_type"] == "remove"]
+    ctx = json.loads(row["detail"])["context"] if isinstance(row["detail"], str) else row["detail"]["context"]
+    assert ctx["category"] == "regulatory" and ctx["name"] == "MAS" and ctx["domain"] == "mas.gov.sg"
+
+
+def test_removing_cards_from_a_learned_source_retires_it(svc):
+    from clari5.learning.sources import add_source, load_sources
+
+    add_source(svc.settings, "https://mas.gov.sg/p/1", "regulatory", "Neeta Kini", RK, register=None)
+    svc.settings.run.learning.retire_after = 1
+    apply_changes(svc, changes({"type": "remove", "card_id": "C20261220-2", "reason": "not relevant"}))
+    assert load_sources(svc.settings)[0].retired, "the reviewer kept removing it, so it stops running weekly"

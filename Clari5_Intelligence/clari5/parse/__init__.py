@@ -22,15 +22,23 @@ def _fallback_text(html: str) -> str:
     return re.sub(r"\n\s*\n+", "\n\n", t).strip()
 
 
-def parse_html(raw: bytes, url: str = "") -> DocumentText:
-    """Main text and title of an HTML page. Navigation and boilerplate are left out."""
+def parse_html(raw: bytes, url: str = "", max_date: str = "") -> DocumentText:
+    """Main text and title of an HTML page. Navigation and boilerplate are left out.
+
+    ``max_date`` (YYYY-MM-DD) is the latest date a page may claim to be published on: the run's own day.
+    Pass it always. Without it the date reader uses the real clock of the machine, which makes the same
+    saved page parse differently as the calendar moves and a replay drift from what it recorded.
+    """
     html = raw.decode("utf-8", "replace")
     text = trafilatura.extract(html, url=url or None, include_comments=False, include_tables=True,
                                favor_precision=True, deduplicate=True) or ""
     title = published = ""
     try:
-        # the publish date the page itself states in its metadata (meta tags, JSON-LD); no guessing from the text
-        meta = trafilatura.extract_metadata(html, extensive=False)
+        # The publish date the page states in its metadata (meta tags, JSON-LD); with none, the date reader
+        # falls back to dates printed in the page itself, so a date it cannot have been published on
+        # (later than max_date) is refused rather than believed.
+        config = {"max_date": max_date} if max_date else None
+        meta = trafilatura.extract_metadata(html, extensive=False, date_config=config)
         title = (meta.title if meta else "") or ""
         published = (meta.date if meta else "") or ""
     except Exception:

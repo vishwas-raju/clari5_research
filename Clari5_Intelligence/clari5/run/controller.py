@@ -413,7 +413,9 @@ class RunController:
                     if pr.code == "too_large":
                         code_after_parse = "too_large"
                 elif res.kind in ("html",):
-                    doc = parse_html(self.store.read_snapshot(res.snapshot_hash), res.final_url)
+                    # the run's own day, not the machine's: a saved page must parse the same way in a replay
+                    doc = parse_html(self.store.read_snapshot(res.snapshot_hash), res.final_url,
+                                     max_date=self.clock.now().date().isoformat())
                 else:
                     self.store.log_page(key, entry.id, c.url, "parse_failed", res.snapshot_hash, f"kind {res.kind}")
                     return "parse_failed"

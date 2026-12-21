@@ -32,3 +32,34 @@ def test_fallback_for_tiny_pages():
 def test_metadata_text():
     d = parse_metadata_text("Title\n\nAbstract text", "Title")
     assert d.text.startswith("Title") and d.kind == "json"
+
+
+# ---- the published date a page claims -----------------------------------------------------------
+
+DATED = ("<html><head><title>T</title><meta property=\"article:published_time\" content=\"2026-12-10\"></head>"
+         "<body><p>A page long enough to keep, with plenty of words in it.</p></body></html>").encode()
+UNDATED = ("<html><head><title>T</title></head><body><article>"
+           "<p>State Bank of India on 17/12/2026 launched a real-time fraud shield for UPI payments.</p>"
+           "<p>The shield checks each payment against known mule accounts before it is sent.</p>"
+           "</article></body></html>").encode()
+
+
+def test_the_date_a_page_states_in_its_metadata_is_used():
+    assert parse_html(DATED, "https://example.org/a", max_date="2026-12-20").published == "2026-12-10"
+
+
+def test_a_page_cannot_be_published_after_the_run_that_read_it():
+    """The date reader falls back to dates printed in the page. One the page cannot have been published
+    on is refused, so the same saved page parses the same way whenever it is replayed (2026-12-21)."""
+    assert parse_html(UNDATED, max_date="2026-12-20").published == "2026-12-17"
+    assert parse_html(UNDATED, max_date="2026-12-10").published == ""
+
+
+def test_the_same_page_parses_the_same_way_however_long_ago_the_run_was():
+    for later in ("2026-12-20", "2027-06-01", "2030-01-01"):
+        assert parse_html(UNDATED, max_date=later).published == "2026-12-17"
+
+
+def test_a_page_with_no_date_anywhere_claims_none():
+    assert parse_html(b"<html><body><p>no date here at all, just text that is long enough to keep.</p></body></html>",
+                      max_date="2026-12-20").published == ""

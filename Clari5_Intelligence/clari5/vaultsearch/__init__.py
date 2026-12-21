@@ -515,7 +515,13 @@ def _host_ok(host_header: str | None) -> bool:
     return host.lower() in ("127.0.0.1", "localhost", "[::1]")
 
 
-def make_handler(index: VaultIndex, vault_name: str):
+def make_handler(index: VaultIndex, vault_name: str, settings=None, runner=None):
+    """``settings`` adds the Report's Send button: POST /review saves a change list to data/inbox.
+
+    Saving is all this server does itself. Applying runs the code gates and the Claude checker, which take
+    minutes, so a ``runner`` (``clari5.learning.auto.AutoRunner``) does it in the background and the page
+    asks GET /review/status how it went. Without a runner the reviewer runs ``clari5 ingest``.
+    """
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *a):  # quiet
             pass
@@ -536,9 +542,55 @@ def make_handler(index: VaultIndex, vault_name: str):
                 return self._send(403, {"error": "origin not allowed"})
             self.send_response(204)
             self.send_header("Access-Control-Allow-Origin", self.headers.get("Origin", "null"))
-            self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Clari5-Token")
             self.send_header("Access-Control-Allow-Private-Network", "true")
             self.end_headers()
+
+        def do_POST(self):
+            """The Report's Send button. The change list is saved, never applied here."""
+            from clari5.learning import (CHANGE_LIST_MAX_BYTES, InboxError, already_ingested, save_change_list,
+                                         token_ok)
+
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                length = -1
+            # Read the body before answering, even when refusing: a reply to an unread request reaches the
+            # browser as a dropped connection instead of the reason.
+            raw = self.rfile.read(length) if 0 < length <= CHANGE_LIST_MAX_BYTES else b""
+            if not _host_ok(self.headers.get("Host")) or not _allowed(self.headers.get("Origin")):
+                return self._send(403, {"error": "origin not allowed"})
+            if urlparse(self.path).path != "/review":
+                return self._send(404, {"error": "not found"})
+            if settings is None:
+                return self._send(503, {"error": "this server was started without a data folder"})
+            if length < 0:
+                return self._send(400, {"error": "bad Content-Length"})
+            if length <= 0 or length > CHANGE_LIST_MAX_BYTES:
+                return self._send(413, {"error": "change list missing or too large"})
+            if not token_ok(settings, self.headers.get("X-Clari5-Token", "")):
+                return self._send(403, {"error": "this Report was not made for this data folder"})
+            try:
+                path, sha = save_change_list(settings, raw)
+            except InboxError as e:
+                return self._send(400, {"error": str(e)})
+            except Exception as e:
+                print(f"vault-serve error: {e!r}", file=sys.stderr)
+                return self._send(500, {"error": "internal error"})
+            done = already_ingested(settings, sha)
+            if runner is None or done:
+                return self._send(200, {"ok": True, "file": path.name, "applied": done, "auto": False,
+                                        "next": "already applied" if done else "run: clari5 ingest"})
+            # Answer now and apply in the background: the checker takes minutes and the button must not wait.
+            try:
+                runner.submit(path.name)
+            except Exception as e:
+                print(f"vault-serve error: {e!r}", file=sys.stderr)
+                return self._send(200, {"ok": True, "file": path.name, "applied": False, "auto": False,
+                                        "next": "run: clari5 ingest"})
+            return self._send(200, {"ok": True, "file": path.name, "applied": False, "auto": True,
+                                    "status": "/review/status", "next": "applying your review"})
 
         def do_GET(self):
             if not _host_ok(self.headers.get("Host")) or not _allowed(self.headers.get("Origin")):
@@ -562,12 +614,23 @@ def make_handler(index: VaultIndex, vault_name: str):
                                                                           if a.startswith({"category": "category", "edition": "edition", "type": "name"}[k]))]
                     return self._send(200, {"vault": vault_name, "semantic": index.semantic, "results": res[:limit],
                                             "understood": u2, "chips": suggest(res, chosen)})
+                if u.path == "/review/status":
+                    # How the background ingest is going. Behind the same token as sending a review:
+                    # it carries the reasons changes were refused, which are the reviewer's business.
+                    from clari5.learning import token_ok
+
+                    if runner is None:
+                        return self._send(200, {"state": "off", "waiting": 0, "last": None})
+                    if settings is None or not token_ok(settings, self.headers.get("X-Clari5-Token", "")):
+                        return self._send(403, {"error": "this Report was not made for this data folder"})
+                    return self._send(200, runner.status())
                 if u.path == "/refresh":
                     return self._send(200, index.refresh())
                 if u.path == "/health":
                     index.refresh()
                     return self._send(200, {"ok": True, "vault": vault_name, "notes": len(index.docs),
-                                            "semantic": index.semantic, **index.facets()})
+                                            "semantic": index.semantic, "review_inbox": settings is not None,
+                                            "auto_ingest": runner is not None, **index.facets()})
             except Exception as e:  # keep the service up
                 print(f"vault-serve error: {e!r}", file=sys.stderr)  # the detail stays in this window, not the browser
                 return self._send(500, {"error": "internal error"})
@@ -576,13 +639,20 @@ def make_handler(index: VaultIndex, vault_name: str):
     return Handler
 
 
-def serve(vault_dir: Path, cache_dir: Path, port: int = 8765, embedder="default", reranker="default") -> None:
+def serve(vault_dir: Path, cache_dir: Path, port: int = 8765, embedder="default", reranker="default",
+          settings=None, runner=None) -> None:
     index = VaultIndex(vault_dir, cache_dir, embedder, reranker)
     print(f"indexing {vault_dir} ...", flush=True)
     info = index.refresh()
     mode = "plain-language + keyword" if info["semantic"] else "keyword only (model not available)"
     print(f"{info['notes']} notes ready ({mode}). Listening on http://127.0.0.1:{port}  (Ctrl+C to stop)", flush=True)
-    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(index, Path(vault_dir).resolve().name))
+    if settings is not None and runner is not None:
+        print(f"the Report's Send button writes to {settings.inbox_dir} and is applied here "
+              f"(ingest, then learn). Progress appears in this window.", flush=True)
+    elif settings is not None:
+        print(f"the Report's Send button writes to {settings.inbox_dir}; apply it with: clari5 ingest", flush=True)
+    srv = ThreadingHTTPServer(("127.0.0.1", port),
+                              make_handler(index, Path(vault_dir).resolve().name, settings, runner))
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
