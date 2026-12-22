@@ -348,11 +348,12 @@ def write_edition(svc, run_key: str, data: dict | None = None) -> dict:
     return {"html": html_path, "data": data_path, "dir": out}
 
 
-def rerender_html(data_path: Path, number_texts=None) -> Path:
+def rerender_html(data_path: Path, number_texts=None, send: dict | None = None) -> Path:
     """Write the HTML Report again from an existing data file, e.g. after a template change.
 
     The data file stays the source; only value references left unfilled in compliance notes are
-    filled (when ``number_texts`` is given) and the data file is updated to match.
+    filled (when ``number_texts`` is given) and the data file is updated to match. ``send`` is the
+    ``send_config`` result; without it the page has no Send button.
     """
     data_path = Path(data_path)
     data = json.loads(data_path.read_text(encoding="utf-8"))
@@ -365,7 +366,7 @@ def rerender_html(data_path: Path, number_texts=None) -> Path:
         if changed:
             data_path.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     html_path = data_path.with_suffix(".html")
-    html_path.write_text(render_html(data), encoding="utf-8")
+    html_path.write_text(render_html(data, send), encoding="utf-8")
     return html_path
 
 

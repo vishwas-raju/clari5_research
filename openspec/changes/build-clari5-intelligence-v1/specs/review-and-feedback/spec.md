@@ -14,7 +14,7 @@ An edition SHALL move through Draft, InReview, Approved, Published and Archived.
 - **THEN** the command fails and the edition stays InReview
 
 ### Requirement: Change list
-The Report page SHALL let the reviewer include, remove, edit, reorder and promote Cards, set owner and due date for actions, and give a one-click reason (wrong fact, wrong date, not relevant, too long, wrong category, missed item), then copy or download a change list. Applying a change list SHALL re-run all gates and the checker for edited or promoted text and produce a new Draft version.
+The Report page SHALL let the reviewer edit, recategorise, remove and promote Cards, add a page the run missed, mark actions accepted or not useful, and undo each change, then send the change list to Clari5 under the reviewer's name. Removing a Card SHALL take a one-click reason (wrong fact, wrong date, not relevant, too long); a category change and a missed page SHALL record their own reason (wrong category, missed item). The page SHALL offer the change list as a download only if sending fails or the Report was built with no Send address. A change list file MAY also reorder Cards and set owner and due date for actions; the page does not offer these. Applying a change list SHALL re-run all gates and the checker for edited or promoted text and produce a new Draft version.
 
 #### Scenario: Promote a Store item
 - **WHEN** the reviewer promotes a Store Finding to a Card

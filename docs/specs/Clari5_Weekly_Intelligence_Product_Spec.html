@@ -258,8 +258,8 @@ flowchart LR
 <h3>Refine, then generate</h3>
 <pre class="mermaid">
 flowchart LR
-  A[Draft report] --> B[Owner marks cards:<br/>include, remove, edit, reorder]
-  B --> C[Copy the change list]
+  A[Draft report] --> B[Owner marks cards:<br/>edit, recategorise, remove, add]
+  B --> C[Send the change list]
   C --> D[Claude Code applies changes<br/>and runs checks again]
   D --> E{Good?}
   E -- No --> B

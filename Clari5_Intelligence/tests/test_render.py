@@ -203,3 +203,37 @@ def test_report_has_every_view_and_tool(svc):
         assert needle in html, needle
     # the page never shows an unfilled value reference
     assert "[value]" in html and "\\{\\{\\s*value" in html
+
+
+SEND = {"url": "http://127.0.0.1:8765/review", "token": "t"}
+
+
+@pytest.mark.parametrize("send", [None, SEND], ids=["download-only", "with-send"])
+def test_review_mode_keeps_only_the_needed_controls(svc, send):
+    html = render_html(build_data(svc, RK), send)
+    for needle in ['id="rv-toggle"', 'id="reviewer"', 'id="rv-status"', 'id="dl"', 'id="rv-exit"', 'id="rv-drawer"', 'id="rv-list"',
+                   'id="missed-url"', 'id="missed-point"', 'id="missed-cat"', 'id="missed-add"',
+                   '"Edit text"', '"Remove"', '"Keep Card"', '"Accept"', '"Not useful"', '"Make a Card"']:
+        assert needle in html, needle
+    for gone in ['id="cp"', 'id="clr"', 'id="changes"', '$("#cp")', '$("#clr")', '$("#changes")', 'type: "number"', 'type="number"']:
+        assert gone not in html, gone
+
+
+def test_download_button_is_a_fallback_only_when_send_is_configured(svc):
+    data = build_data(svc, RK)
+
+    def dl_hidden(html):
+        return "hidden" in re.search(r'<button[^>]*id="dl"[^>]*>', html).group(0)
+
+    with_send, without = render_html(data, SEND), render_html(data)
+    assert 'id="send"' in with_send and 'id="send-out"' in with_send and dl_hidden(with_send)
+    assert 'id="send"' not in without and 'id="send-out"' not in without and not dl_hidden(without)
+
+def test_rerender_keeps_the_send_button(svc, tmp_path):
+    """Regression (2026-12-22): `rerender` dropped the Send address, so the page lost its Send button."""
+    from clari5.render import rerender_html
+
+    p = tmp_path / f"clari5-weekly-{RK}-v1.json"
+    p.write_text(json.dumps(build_data(svc, RK), ensure_ascii=False, default=str), encoding="utf-8")
+    html = rerender_html(p, send={"url": "http://127.0.0.1:8765/review", "token": "t"}).read_text(encoding="utf-8")
+    assert 'id="send"' in html

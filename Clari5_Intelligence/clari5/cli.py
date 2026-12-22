@@ -12,6 +12,7 @@ import sys
 from dataclasses import asdict
 from datetime import date, datetime
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Optional
 
 import typer
@@ -411,7 +412,7 @@ def rerender(
     all_active: bool = typer.Option(False, "--all", help="Every active edition."),
 ) -> None:
     """Write the HTML Report again from its data file with the current template. No research, no Claude."""
-    from clari5.render import _store_numbers, edition_dir, rerender_html
+    from clari5.render import _store_numbers, edition_dir, rerender_html, send_config
 
     c = _ctx(ctx)
     s = c.settings()
@@ -420,10 +421,11 @@ def rerender(
     else:
         dirs = [edition_dir(s, _run_key(c, run_key))]
     numbers = _store_numbers(c.store())
+    send = send_config(SimpleNamespace(settings=s))
     done = 0
     for d in dirs:
         for data_path in sorted(d.glob("clari5-weekly-*-v*.json")):
-            typer.echo(f"written: {rerender_html(data_path, numbers)}")
+            typer.echo(f"written: {rerender_html(data_path, numbers, send)}")
             done += 1
     if not done:
         _fail("no edition data file found" + ("" if all_active else f" in {dirs[0]}"))

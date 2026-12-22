@@ -159,9 +159,11 @@ before the command: `--data-dir`, `--vault-dir`, `--fixture <folder>`, `--clock 
 
 1. Open the draft `data\editions\active\<run key>\clari5-weekly-<run key>-v1.html`. The Leadership
    brief opens first; the Card dashboard is one click away. It works offline.
-2. Press **Review**. Include, remove, edit, reorder, recategorise or promote Cards; accept actions
-   with owner and due date; pick a one-click reason. Then press **Send to Clari5** (it needs
-   `vault-serve` running), or download the change list if it is not.
+2. Press **Review**. Edit, recategorise or remove Cards (removing takes a one-click reason); press
+   **Make a Card** on a Store search result, or add a page the run missed; mark actions Accept or
+   Not useful. Each change has an **Undo**. Then enter your name and press **Send to Clari5** (it needs
+   `vault-serve` running). **Download change list** appears only if sending fails, or if the Report
+   was built with no Send address.
 3. Nothing else to type: `vault-serve` applies what was sent (`ingest`, then `learn`) in the
    background and the Report page shows what it did. The checker re-reads anything edited, so it
    takes a few minutes; the window running `vault-serve` shows it happening. For a downloaded list,
@@ -187,7 +189,7 @@ accepted teaches anything; one that failed a gate or the checker stays in the lo
 |---|---|
 | "Add a page the run missed", and its Card is accepted | The site is watched every week: its pages are read again **and** it is searched with `site:<domain>` |
 | Removed a Card, with a reason | A capped nudge down the Finding order for that name, category or source; the reason becomes a note for the writer |
-| Recategorised, reordered, rewrote a sentence | Guidance and a few before/after examples for the writer |
+| Recategorised a Card or rewrote a sentence | Guidance and a few before/after examples for the writer |
 | Accepted or dismissed an action | Which teams' actions are useful |
 | Removed Cards from a learned source `retire_after` times | That source drops to the rotating tier and is listed for removal |
 

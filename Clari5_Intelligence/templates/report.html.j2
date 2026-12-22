@@ -252,15 +252,13 @@ code{font:12.5px var(--mono)}
 .icard-act-row.is-dismissed .icard-act-main{opacity:.55;text-decoration:line-through}
 .rv-act{display:none;flex-wrap:wrap;align-items:center;gap:6px}
 body.reviewing .rv-act{display:inline-flex}
-.rv-act input{padding:3px 6px;border:1px solid var(--rule);border-radius:4px;font-size:12.5px;max-width:140px}
 .rv-act .done{font-size:12px;font-weight:700;color:var(--green)}
 .rv-card-bar{display:none;flex-direction:column;gap:8px;padding:8px 12px;margin:-6px 0 12px;background:var(--amber-wash);border:1px dashed #d8b55b;border-radius:5px;font-size:13px}
 body.reviewing .rv-card-bar{display:flex}
 .rv-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .rv-tools .ttl{font-weight:700;color:var(--amber);margin-right:auto}
 .rv-tools label{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-soft)}
-.rv-tools select,.rv-tools input{padding:3px 6px;border:1px solid var(--rule);border-radius:4px;font-size:12.5px;background:#fff}
-.rv-tools input[type=number]{width:64px}
+.rv-tools select{padding:3px 6px;border:1px solid var(--rule);border-radius:4px;font-size:12.5px;background:#fff}
 .rv-why{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .rv-marks{display:flex;flex-wrap:wrap;gap:6px}
 .rv-mark{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e6c97a;border-radius:999px;padding:2px 4px 2px 10px;font-size:12px}
@@ -365,7 +363,6 @@ body.reviewing .reviewer-bar{display:block}
 .rv-missed summary{cursor:pointer;font-weight:600}
 .rv-missed-row{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:8px}
 .rv-missed-row .f-field{flex:1 1 180px}
-.rv-json{background:var(--ink);color:#e4ecee;padding:12px;border-radius:5px;font:12px/1.45 var(--mono);max-height:220px;overflow:auto;margin:8px 0 0;white-space:pre-wrap}
 .toast{position:fixed;bottom:24px;right:24px;z-index:90;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--radius);font-size:13.5px;font-weight:600;box-shadow:var(--shadow-md);max-width:min(460px,90vw)}
 body.reviewing .toast{bottom:84px}
 footer.site-footer{margin-top:auto;font-size:12.5px;color:var(--slate);padding:16px 28px;border-top:1px solid var(--rule);background:#ebefee}
@@ -575,17 +572,13 @@ body{background:#fff}
     <button type="button" class="btn quiet" id="rv-toggle" aria-expanded="false" aria-controls="rv-drawer"><b id="rv-n">0</b> <span id="rv-n-word">changes</span> <span aria-hidden="true">&#9652;</span></button>
     <label class="rv-who">Reviewer <input id="reviewer" value="" autocomplete="name"></label>
     <span class="rv-status" id="rv-status" role="status" aria-live="polite"></span>
-    <button type="button" class="btn quiet small" id="clr">Clear all</button>
-    <button type="button" class="btn small" id="cp">Copy</button>
 {% if send.url %}    <button type="button" class="btn primary small" id="send">Send to Clari5</button>
-    <button type="button" class="btn small" id="dl">Download change list</button>
+    <button type="button" class="btn small hidden" id="dl">Download change list</button>
 {% else %}    <button type="button" class="btn primary small" id="dl">Download change list</button>
 {% endif %}    <button type="button" class="btn quiet small" id="rv-exit">Exit review</button>
   </div>
   <div class="rv-drawer hidden" id="rv-drawer">
-{% if send.url %}    <p class="kv" style="margin:0"><b>Send to Clari5</b> hands the change list straight to the project (it needs <code>clari5 vault-serve</code> running), which applies it and builds the next Draft on its own.
-      Edited text goes through the same gates and checker, so it takes a few minutes; an edit that fails keeps the old text. What it did appears here when it is done.
-      If the server is not running, use <b>Download change list</b> and run <code>clari5 apply-changes</code> on the file.</p>
+{% if send.url %}    <p class="kv" style="margin:0"><b>Send to Clari5</b> applies your changes and builds the next Draft. Edited text is checked again, so it takes a few minutes; an edit that fails keeps the old text.</p>
     <pre class="rv-sent" id="send-out" hidden></pre>
 {% else %}    <p class="kv" style="margin:0">Changes stay in this browser until you download them. Run <code>clari5 apply-changes</code> on the file to build the next Draft.
       Edited text goes through the same gates and checker; an edit that fails keeps the old text.</p>
@@ -600,7 +593,6 @@ body{background:#fff}
         <button type="button" class="btn" id="missed-add">Add page</button>
       </div>
     </details>
-    <details><summary class="kv" style="cursor:pointer">Show the file</summary><pre class="rv-json" id="changes"></pre></details>
   </div>
 </section>
 
@@ -702,16 +694,6 @@ const allActions = D.cards.flatMap(c => c.actions.map(a => ({...a, card_id: c.id
 
 let toastTimer = null;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add("hidden"), 3600); }
-function copyText(text, ok){
-  const done = () => toast(ok || "Copied.");
-  const fallback = () => {
-    const ta = el("textarea", {style: "position:fixed;left:-9999px;top:0", "aria-hidden": "true"}); ta.value = text;
-    document.body.append(ta); ta.select();
-    let good = false; try { good = document.execCommand("copy"); } catch (e) { good = false; }
-    ta.remove(); if (good) done(); else toast("Copy is blocked here. Open “Show the file” and copy the text by hand.");
-  };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-}
 
 /* masthead dates and height (the sidebar and scroll targets sit under the sticky masthead) */
 $$("[data-date]").forEach(n => { const f = fmtDate(n.dataset.date); if (f && f !== n.dataset.date) n.textContent = n.tagName === "H1" ? "Week to " + f : f; });
@@ -1310,7 +1292,6 @@ function changeList(){
 const keyOf = ch => [ch.type === "include" || ch.type === "remove" ? "keep" : ch.type, ch.card_id || "", ch.index ?? "", ch.action_id || "", ch.finding_id || "", ch.url || ""].join("|");
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(changes)); localStorage.setItem("clari5-reviewer", $("#reviewer").value); } catch (e) {}
-  $("#changes").textContent = JSON.stringify(changeList(), null, 1);
   $("#rv-n").textContent = changes.length;
   $("#rv-n-word").textContent = changes.length === 1 ? "change" : "changes";
   const badge = $("#rv-badge"); if (badge) badge.textContent = changes.length || "";
@@ -1319,7 +1300,8 @@ function save(){
   changes.forEach((ch, i) => ol.append(el("li", {}, ch._label || ch.type,
     el("button", {type: "button", class: "btn small quiet", onclick: () => undo(i)}, "Undo"))));
 }
-function say(t, err){ const s = $("#rv-status"); s.textContent = t; s.classList.toggle("err", !!err); clearTimeout(say.t); say.t = setTimeout(() => { s.textContent = ""; }, 5000); }
+// errors and "still working" messages stay until the next message; the rest clear themselves
+function say(t, err, keep){ const s = $("#rv-status"); s.textContent = t; s.classList.toggle("err", !!err); clearTimeout(say.t); if (!err && !keep) say.t = setTimeout(() => { s.textContent = ""; }, 5000); }
 function add(ch, label){
   ch._label = label;
   const k = keyOf(ch), at = changes.findIndex(x => keyOf(x) === k);
@@ -1351,7 +1333,6 @@ function reviewControls(node, c){
   const saveBtn = el("button", {type: "button", class: "btn primary small hidden"}, "Save edits");
   const cancelBtn = el("button", {type: "button", class: "btn quiet small hidden"}, "Cancel");
   const cat = el("select", {"aria-label": "Category"}, D.categories.map(x => el("option", {value: x.id}, x.label)));
-  const pos = el("input", {type: "number", min: 1, max: Math.max(D.cards.length, 1), "aria-label": "Position in the Report"});
   const removeBtn = el("button", {type: "button", class: "btn small danger"}, "Remove");
   const why = el("div", {class: "rv-why hidden"}, el("span", {}, "Why remove it?"),
     D.feedback_reasons.filter(r => r !== "wrong category" && r !== "missed item").map(r =>
@@ -1362,13 +1343,6 @@ function reviewControls(node, c){
   cat.addEventListener("change", () => {
     if (cat.value === c.category) { const i = findChange(x => x.type === "recategorise" && x.card_id === c.id); if (i >= 0) undo(i); return; }
     add({type: "recategorise", card_id: c.id, category: cat.value, reason: "wrong category"}, "Move “" + short(c.title) + "” to " + catLabel(cat.value));
-  });
-  pos.addEventListener("change", () => {
-    const v = Math.round(Number(pos.value)), prev = changes.find(x => x.type === "reorder" && x.card_id === c.id);
-    if (!(v >= 1)) { pos.value = prev ? prev.position : c.position; return; }
-    if (v === c.position) { const i = findChange(x => x.type === "reorder" && x.card_id === c.id); if (i >= 0) undo(i); return; }
-    if (prev && prev.position === v) return;
-    add({type: "reorder", card_id: c.id, position: v}, "Show “" + short(c.title) + "” at position " + v);
   });
   removeBtn.addEventListener("click", () => {
     const i = findChange(x => x.type === "remove" && x.card_id === c.id);
@@ -1406,19 +1380,16 @@ function reviewControls(node, c){
   });
 
   bar.append(el("div", {class: "rv-tools"}, el("span", {class: "ttl"}, "Review · " + c.id), editBtn, saveBtn, cancelBtn,
-    el("label", {}, "Category", cat), el("label", {}, "Position", pos), removeBtn), why, marks);
+    el("label", {}, "Category", cat), removeBtn), why, marks);
 
-  // actions: accept with owner and date, or mark not useful
+  // actions: accept, or mark not useful
   const rows = $$(".icard-act-row[data-aid]", node).map(li => {
     const old = $(".rv-act", li); if (old) old.remove();
     const a = c.actions.find(x => String(x.id) === li.dataset.aid); if (!a) return null;
-    const set0 = changes.find(x => x.type === "action" && x.action_id === a.id);
     const done = el("span", {class: "done"});
-    const owner = el("input", {placeholder: "Owner", value: (set0 && set0.owner) || a.owner || "", "aria-label": "Owner"});
-    const due = el("input", {type: "date", value: (set0 && set0.due) || a.due || "", "aria-label": "Due date"});
-    li.append(el("div", {class: "rv-act"}, done, owner, due,
-      el("button", {type: "button", class: "btn small", onclick: () => add({type: "action", action_id: a.id, card_id: c.id, status: "accepted", owner: owner.value.trim(), due: due.value},
-        "Accept action “" + short(a.text) + "”" + (owner.value.trim() ? " for " + owner.value.trim() : ""))}, "Accept"),
+    li.append(el("div", {class: "rv-act"}, done,
+      el("button", {type: "button", class: "btn small", onclick: () => add({type: "action", action_id: a.id, card_id: c.id, status: "accepted"},
+        "Accept action “" + short(a.text) + "”")}, "Accept"),
       el("button", {type: "button", class: "btn small quiet", onclick: () => add({type: "action", action_id: a.id, card_id: c.id, status: "not useful", reason: "not relevant"},
         "Action not useful: “" + short(a.text) + "”")}, "Not useful")));
     return {li, a, done};
@@ -1433,8 +1404,6 @@ function reviewControls(node, c){
     if (removed) why.classList.add("hidden");
     const mv = changes.find(x => x.type === "recategorise" && x.card_id === c.id);
     if (document.activeElement !== cat) cat.value = mv ? mv.category : c.category;
-    const re = changes.find(x => x.type === "reorder" && x.card_id === c.id);
-    if (document.activeElement !== pos) pos.value = re ? re.position : c.position;
     marks.replaceChildren(...mine.map(([ch, i]) => el("span", {class: "rv-mark"}, ch._label || ch.type,
       el("button", {type: "button", onclick: () => undo(findChange(x => keyOf(x) === keyOf(ch)))}, "Undo"))));
     marks.classList.toggle("hidden", !mine.length);
@@ -1448,7 +1417,7 @@ function reviewControls(node, c){
       const set = changes.find(x => x.type === "action" && x.action_id === a.id);
       li.classList.toggle("is-accepted", !!set && set.status === "accepted");
       li.classList.toggle("is-dismissed", !!set && set.status === "not useful");
-      done.textContent = set ? (set.status === "accepted" ? "✓ Accepted" + (set.owner ? " · " + set.owner : "") : "Marked not useful") : "";
+      done.textContent = set ? (set.status === "accepted" ? "✓ Accepted" : "Marked not useful") : "";
     });
   }
   node._sync = sync;
@@ -1488,7 +1457,6 @@ $("#dl").addEventListener("click", () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   say("Downloaded " + plural(changes.length, "change", "changes") + ".");
 });
-$("#cp").addEventListener("click", () => copyText(JSON.stringify(changeList(), null, 1), "Copied the change list."));
 /* Send the change list straight to the project. Unless auto-ingest is off, the project applies it in the
    background (ingest, then learn) and we follow along here: the checker re-reads edited text, so minutes. */
 const sendBtn = $("#send");
@@ -1521,30 +1489,23 @@ function followIngest(statusUrl, tries) {
 if (sendBtn) sendBtn.addEventListener("click", () => {
   if (!$("#reviewer").value.trim()) { say("Add your name as reviewer first.", true); $("#reviewer").focus(); return; }
   if (!changes.length) { say("There are no changes to send yet.", true); return; }
-  sendBtn.disabled = true; say("Sending ..."); sendOutcome(null);
+  let sent = false;
+  sendBtn.disabled = true; say("Sending ...", false, true); sendOutcome(null);
   fetch(SEND.url, {method: "POST", headers: {"Content-Type": "application/json", "X-Clari5-Token": SEND.token || ""},
                    body: JSON.stringify(changeList())})
     .then(r => r.json().then(b => ({ok: r.ok, body: b})))
     .then(({ok, body}) => {
       if (!ok) throw new Error(body && body.error ? body.error : "refused");
+      sent = true;
       if (!body.auto) { say("Sent " + plural(changes.length, "change", "changes") + ". Run: clari5 ingest");
                         toast("Sent to Clari5. Run: clari5 ingest"); return; }
-      say("Applying your review. The checker re-reads anything you edited, so this takes a few minutes ...");
+      say("Applying your review. The checker re-reads anything you edited, so this takes a few minutes ...", false, true);
       return followIngest(new URL(body.status || "/review/status", SEND.url).href, 0);
     })
-    .catch(e => say("Could not send (" + e.message + "). Use Download change list instead.", true))
+    .catch(e => { if (sent) { say("Sent, but the page lost touch with the project. No need to send again; the window running clari5 vault-serve shows how far it is.", true); return; }
+                  $("#dl").classList.remove("hidden");   // the fallback shows only when it is needed
+                  say("Could not send (" + e.message + "). Your changes are kept. Start clari5 vault-serve and send again, or download the list and run clari5 apply-changes on it.", true); })
     .finally(() => { sendBtn.disabled = false; });
-});
-let clearArmed = null;
-$("#clr").addEventListener("click", () => {
-  if (!changes.length) { say("Nothing to clear."); return; }
-  if (!clearArmed) {
-    $("#clr").textContent = "Click again to clear " + changes.length; $("#clr").classList.add("danger");
-    clearArmed = setTimeout(() => { clearArmed = null; $("#clr").textContent = "Clear all"; $("#clr").classList.remove("danger"); }, 4000);
-    return;
-  }
-  clearTimeout(clearArmed); clearArmed = null; $("#clr").textContent = "Clear all"; $("#clr").classList.remove("danger");
-  const ids = uniq(changes.map(x => x.card_id)); changes = []; save(); ids.forEach(refreshCard); render(); say("Cleared all changes.");
 });
 D.categories.forEach(x => $("#missed-cat").append(el("option", {value: x.id}, x.label)));
 $("#missed-add").addEventListener("click", () => {
